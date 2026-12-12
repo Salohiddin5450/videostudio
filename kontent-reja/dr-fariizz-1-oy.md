@@ -16,7 +16,7 @@
 | Subtitr | **Majburiy.** Ko'pchilik ovozsiz ko'radi. CapCut → Auto captions |
 | Til | O'zbekcha, oddiy so'zlar bilan. Tibbiy atamani darhol tushuntiring |
 | CTA (oxiri) | "Saqlab qo'ying", "Do'stingizga yuboring" yoki "Direktga '+' yozing" |
-| Joylash vaqti | Har 6 kunda, soat **19:00–21:00** (Toshkent vaqti) |
+| Joylash vaqti | Har 6 kunda, soat **19:00–21:00** (mahalliy vaqt) |
 | Rozilik | Bemor ko'rinadigan har bir videoga **yozma rozilik** oling. Yuzini ko'rsatmasa ham ruxsat kerak |
 
 **Audio strategiyasi:**
@@ -132,13 +132,13 @@
 **Har bir joylashdan keyin:**
 1. Birinchi 1 soatda barcha izohlarga javob bering.
 2. Videoni Stories'ga ulashing, "Yangi video 👆" stikeri bilan.
-3. 3–4 ta hashtag yetarli: `#stomatolog #toshkent #tishdavolash #stomatologiya` (+ shahar nomi).
+3. 3–4 ta hashtag yetarli: `#stomatolog #jabborrasulov #tishdavolash #stomatologiya` (+ shahar nomi).
 4. Joylashuvni (location) albatta qo'shing, mahalliy mijozlar shu orqali topadi.
 
 ---
 
 ## Profilni tayyorlash (videolardan oldin)
-- **Ism maydoni:** `Dr. Fariz | Stomatolog Toshkent`. Bu qidiruvda chiqish uchun.
+- **Ism maydoni:** `Dr. Fariz | Stomatolog Jabbor Rasulov`. Bu qidiruvda chiqish uchun.
 - **Bio:**
   ```
   🦷 Terapevt-stomatolog | X yillik tajriba

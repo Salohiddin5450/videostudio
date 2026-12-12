@@ -101,7 +101,7 @@
 ---
 
 ## 5-video: Hazil / POV (yaqinlashtiradi)
-**Mavzu:** "POV: bemor kreslodan turib 'og'rimaydimi?' deb 10-marta so'raydi"
+**Mavzu:** "POV: bemor kresloda 'og'rimaydimi?' deb 10-marta so'raydi"
 **Davomiyligi:** ~10–15 s | **Audio:** trend hazil audio (Instagram'dagi mashhur "dialog" yoki kulgili trend)
 
 | Vaqt | Kadr | Ovoz / matn |

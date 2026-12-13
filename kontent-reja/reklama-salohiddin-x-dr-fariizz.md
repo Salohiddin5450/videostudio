@@ -1,25 +1,35 @@
 # Reklama video: @salohiddin.photo × @dr.fariizz
 
 > **Kim uchun:** Salohiddinning auditoriyasi (60 ming obunachi, asosan Jabbor Rasulov tumani).
-> **G'oya:** Bloger o'zi gapirib boshlaydi → klinikaga boradi → shifokorni gapirtiradi → o'zi ham ko'rikdan o'tadi → obunachilarga maxsus taklif aytadi.
+> **G'oya:** Bloger o'zi gapirib boshlaydi → klinikaga boradi → shifokorni gapirtiradi → o'zi ham ko'rikdan o'tadi → obunachilarga **30% chegirma** aytadi.
 > **Format:** Instagram Reels, **Collab post** (ikkala sahifada chiqadi) | 9:16 | **55–65 s**
 
 `[ ]` ichidagi joylarni klinika bilan aniqlab to'ldiring.
 
 ---
 
-## 1-qism. Bloger kameraga gapiradi (0–10 s)
-**Joy:** ko'cha, mashina ichi yoki uy. Telefon qo'lda (selfi), jonli va tabiiy.
+## 1-qism. Hook — Jabbor Rasulov + 30% (0–8 s)
+**Joy:** tumanning hamma taniydigan joyi fonida (markaz, bozor oldi, tanish ko'cha). Shunda odam birinchi kadrdanoq "bu bizning tuman-ku!" deb to'xtaydi. Telefon qo'lda (selfi), jonli va energiyali.
+**Rekvizit:** qo'lda katta **"-30%"** yozilgan qog'oz yoki karton (ixtiyoriy, lekin kuchli ishlaydi).
 
 > **SALOHIDDIN:**
-> "Jabbor Rasulovliklar, bir daqiqa to'xtang! 🖐
-> Tishingiz og'riyaptimi, kulishga uyalasizmi yoki bolangizni qayerga olib borishni bilmayapsizmi?
-> Bugun sizlarga tumanimizdagi zo'r stomatologni ko'rsataman. O'zim ham ko'rikdan o'taman. Ketdik!"
+> "**Jabbor Rasulovliklar, to'xtang!** ✋
+> Shu videoni oxirigacha ko'rsangiz, tishingizni **30% arzon** davolatasiz!
+> Tumanimizdagi stomatologga boryapman, o'zim ham ko'rikdan o'taman. Ketdik!"
 
-**Ekranda:** `Tumanimizdagi stomatolog 🦷 — o'zim tekshirib ko'rdim`
-**Maslahat:** "Jabbor Rasulovliklar" deb boshlash muhim. Odam o'z tumani nomini eshitsa, videoni o'tkazib yubormaydi.
+**Ekranda (birinchi soniyadan, katta harflar bilan):**
+`JABBOR RASULOVLIKLAR 📍`
+`TISH DAVOLASH −30% 🦷`
 
----
+**Nega ishlaydi:**
+1. Tuman nomi — odam o'zi haqida gap ketayotganini sezadi.
+2. **30%** — aniq raqam, pul tejash har kimni qiziqtiradi.
+3. "Oxirigacha ko'rsangiz" — chegirma qanday olinishi videoning oxirida aytiladi, shuning uchun odam oxirigacha ko'radi. Instagram buni yaxshi ko'radi.
+
+**Boshqa hook variantlari (dublda sinab ko'ring, eng yoqqanini oling):**
+- "Jabbor Rasulovda tish davolatish qimmatmi? Endi **30% arzon!** Qayerda ekanini ko'rsataman."
+- "Jabbor Rasulovliklar, tishi og'riyotganlar uchun yaxshi xabar: **30% chegirma!** Faqat mening obunachilarimga."
+- "Bu videoni tishi og'riyotgan qo'shningizga yuboring — Jabbor Rasulovda **30% chegirma** boshlandi!"
 
 ## 2-qism. Yo'l va manzil (10–17 s)
 **Kadrlar:** mashinada yoki piyoda kelish → klinika binosi tashqaridan → peshlavha → mo'ljal → eshikdan kirish.
@@ -64,20 +74,26 @@ Bu qism eng muhimi: bloger **o'zi sinab ko'rgani** obunachilarda ishonch uyg'ota
 
 ---
 
-## 5-qism. Taklif va chaqiriq (50–60 s)
+## 5-qism. 30% chegirma va chaqiriq (50–60 s)
 **Kadr:** ikkalasi yonma-yon, kameraga qarab.
 
-> **SALOHIDDIN:** "Mening obunachilarimga doktor maxsus sovg'a tayyorladi..."
-> **SHIFOKOR:** "...'Salohiddin'dan keldim desangiz, [ko'rik bepul / 10% chegirma]."
+> **SALOHIDDIN:** "Va'da qilgandim — mana chegirma!"
+> **SHIFOKOR:** "Kelib '**Salohiddindan keldim**' desangiz, davolashga **30% chegirma**. Faqat **[muddat: masalan, 31-dekabrgacha]**!"
+> **SALOHIDDIN:** "Shoshiling, Jabbor Rasulovliklar! Manzil pastda 👇"
 > **IKKALASI:** "Kutamiz!" 👋
+
+**Ekranda (chegirma aytilganda, "ding" tovushi bilan):** `−30% 🎁 "Salohiddindan keldim"`
+
+**Muddat muhim:** "faqat shu oy" yoki "31-dekabrgacha" deyilsa, odamlar keyinga qoldirmasdan tezroq keladi.
 
 **Yakuniy ekran (3 s):**
 ```
+🎁 −30% — "Salohiddindan keldim" deng
+⏳ [muddat]gacha
 🦷 @dr.fariizz
 📍 [Manzil], mo'ljal: [...]
 🕘 [Ish vaqti]
 📞 [Telefon]
-🎁 "Salohiddindan keldim" — [taklif]
 ```
 
 ---
@@ -92,7 +108,7 @@ Bu qism eng muhimi: bloger **o'zi sinab ko'rgani** obunachilarda ishonch uyg'ota
 
 ## Post matni (caption)
 ```
-Jabbor Rasulovliklar, bu post sizlar uchun! 🦷
+JABBOR RASULOVLIKLAR, TISH DAVOLASH −30%! 🦷🎁
 
 Tumanimizdagi stomatolog @dr.fariizz ning oldiga bordim va o'zim ko'rikdan o'tdim 👇
 
@@ -102,13 +118,14 @@ Tumanimizdagi stomatolog @dr.fariizz ning oldiga bordim va o'zim ko'rikdan o'tdi
 ✅ Tish olish, protez, implant
 ✅ Bolalar stomatologiyasi
 
+🎁 "Salohiddindan keldim" desangiz — 30% chegirma
+⏳ Faqat [muddat]gacha!
+
 📍 [Manzil], mo'ljal: [...]
 🕘 [Ish vaqti]
 📞 [Telefon]
 
-🎁 "Salohiddindan keldim" desangiz — [taklif]!
-
-Tishi og'riyotgan do'stingizni belgilang, ularga ham kerak bo'ladi 👇
+Tishi og'riyotgan do'stingizni belgilang, ular ham chegirmadan qolmasin 👇
 #reklama
 ```
 Hashtaglar: `#jabborrasulov #stomatolog #tishdavolash #reklama`
@@ -129,7 +146,8 @@ Hashtaglar: `#jabborrasulov #stomatolog #tishdavolash #reklama`
 ---
 
 ## Suratga olish kuni ro'yxati
-- [ ] 1-qism: blogerning kirish gapi (3–4 dubl oling, eng jonlisini tanlaysiz)
+- [ ] 1-qism: tumanning tanish joyi fonida kirish gapi, har bir hook variantidan 2–3 dubl
+- [ ] "−30%" yozilgan karton (rekvizit)
 - [ ] Yo'l, bino tashqaridan, peshlavha, mo'ljal, eshikdan kirish
 - [ ] Kabinet umumiy plani, lampa yonishi, asboblar
 - [ ] Suhbat: 2 ta kamera (umumiy plan + shifokor yaqin plani) yoki bitta kamerada har javobni alohida
@@ -144,4 +162,5 @@ Hashtaglar: `#jabborrasulov #stomatolog #tishdavolash #reklama`
 - [ ] Aniq manzil va mo'ljal
 - [ ] Ish vaqti va telefon
 - [ ] Xizmatlar ro'yxati (aniq qaysilari bor)
-- [ ] Obunachilar uchun taklif (bepul ko'rik yoki chegirma)
+- [ ] 30% chegirma qaysi xizmatlarga tegishli (hammasigami yoki faqat davolashga?)
+- [ ] Chegirma muddati (qachongacha)

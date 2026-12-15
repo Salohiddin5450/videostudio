@@ -1,0 +1,210 @@
+{
+ "title": "Zoom qilmang!",
+ "caption": "Zoom sifatni qanday o'ldiradi? 🔍\n\n❌ Barmoq bilan zoom — raqamli, xira\n✅ Oyoq bilan yaqinlashing — tiniq\n✅ Faqat optik linzalar: 0.5x · 1x · 3x/5x\n🎁 Bonus: 4K'da oling — montajda qirqsangiz ham tiniq\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Sifat",
+   "lines": [
+    "<em>Zoom</em>",
+    "qilma!"
+   ],
+   "sub": "Sifat qanday yo'qoladi — ko'r.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Barmoq bilan<br><em>zoom</em>",
+   "actors": [
+    {
+     "x": 280,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 1.4,
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.5,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "1x",
+     "keys": [
+      {
+       "t": 1.0,
+       "zoom": 3,
+       "blur": 4,
+       "label": "10x — XIRA",
+       "lc": "#ff453a"
+      }
+     ]
+    },
+    {
+     "type": "badge",
+     "t": 2.0,
+     "x": 280,
+     "y": 60,
+     "kind": "no",
+     "text": "RAQAMLI ZOOM"
+    }
+   ],
+   "sub": "Raqamli zoom — rasmni shunchaki cho'zadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Oyoq bilan<br><em>yaqinlash</em>",
+   "actors": [
+    {
+     "x": 150,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 0.4,
+       "to": 480,
+       "wd": 1.8
+      },
+      {
+       "t": 2.2,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.3,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "UZOQ",
+     "keys": [
+      {
+       "t": 0.6,
+       "zoom": 2.2,
+       "blur": 0,
+       "label": "TINIQ",
+       "lc": "#30d158"
+      }
+     ]
+    },
+    {
+     "type": "badge",
+     "t": 2.4,
+     "x": 480,
+     "y": 60,
+     "kind": "ok",
+     "text": "YAQINLASH"
+    }
+   ],
+   "sub": "Ikki qadam oldinga — sifat 100% saqlanadi."
+  },
+  {
+   "type": "tip",
+   "dur": 5.4,
+   "num": "3",
+   "title": "Faqat <em>optik</em><br>linzalar",
+   "sub": "Kamera ilovasidagi tugmalar.",
+   "rows": [
+    [
+     "0.5x",
+     "Keng — xona, manzara"
+    ],
+    [
+     "1x",
+     "Asosiy — eng tiniq"
+    ],
+    [
+     "3x · 5x",
+     "Portret, uzoq obyekt"
+    ]
+   ],
+   "icon": "lens"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "4K'da oling —<br><em>keyin</em> qirqing",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 1.4,
+       "arms": "yay",
+       "phone": null,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.4,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "4K",
+     "keys": [
+      {
+       "t": 1.2,
+       "zoom": 1.6,
+       "label": "QIRQILDI — TINIQ",
+       "lc": "#30d158"
+      }
+     ]
+    },
+    {
+     "type": "badge",
+     "t": 2.0,
+     "x": 300,
+     "y": 60,
+     "kind": "info",
+     "text": "4K"
+    }
+   ],
+   "sub": "Settings → Camera → Record Video → <b>4K</b>."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

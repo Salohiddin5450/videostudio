@@ -115,6 +115,49 @@ body{font-family:M,sans-serif;color:var(--fg)}
 .t-cta .btn.f{background:var(--acc);border-color:var(--acc);color:#111}
 .next{margin-top:70px;font:700 40px/1.35 M;color:var(--mut)}
 .next b{color:var(--fg)}
+/* animatsion odamchalar sahnasi */
+.t-char{padding-top:260px;justify-content:flex-start}
+.chead{display:flex;align-items:center;gap:30px;min-height:200px}
+.cnum{font:400 190px/0.8 B;color:transparent;-webkit-text-stroke:4px var(--acc);flex:none}
+.chead .mid{font-size:70px}
+.stagewrap{margin:0 -110px;height:900px}
+.stage{display:block}
+.t-char .sub{margin-top:10px;font-size:44px}
+@keyframes wv{0%{opacity:0;transform:translateX(-10px)}40%{opacity:1}100%{opacity:0;transform:translateX(20px)}}
+.wv{animation-duration:1s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+@keyframes blinkr{50%{opacity:.15}}
+.blinkr{animation-name:blinkr;animation-duration:1s;animation-iteration-count:infinite;animation-timing-function:steps(1)}
+@keyframes out{to{opacity:0}}
+.out{animation-name:out}
+.teaser{display:inline-flex;align-items:center;gap:20px;align-self:flex-start;margin-top:50px;background:var(--acc);color:#111;font:900 44px M;padding:22px 38px;border-radius:60px;transform:rotate(-2deg)}
+.teaser svg{width:52px;height:52px}
+/* izoh + obuna CTA */
+.t-cta2{padding-top:250px}
+.t-cta2 .mid{font-size:74px}
+.kw{display:inline-block;background:var(--acc);color:#111;padding:0 18px;border-radius:12px;transform:rotate(-2deg)}
+.ig{margin-top:40px;background:#1c1c1f;border-radius:34px;padding:30px;display:flex;flex-direction:column;gap:26px;border:2px solid #2c2c31}
+.ig-row{display:flex;align-items:center;gap:22px}
+.av{width:84px;height:84px;border-radius:50%;flex:none;background:linear-gradient(135deg,#6a6a75,#3a3a42)}
+.av.me{background:conic-gradient(var(--acc),var(--acc2),var(--acc));padding:6px}
+.av.me i{display:block;width:100%;height:100%;border-radius:50%;background:#111 radial-gradient(circle at 50% 55%,#2c2c33 0 32%,#555 33% 40%,#111 41%)}
+.ig-in{flex:1;position:relative;background:#2a2a2f;border-radius:44px;padding:22px 30px;font:700 42px M;color:#fff;min-height:92px;display:flex;align-items:center}
+.ig-in .ph{position:absolute;left:30px;color:#77777f;font-weight:400}
+.ig-in .ltr{display:inline-block}
+.ig-send{font:900 36px M;color:#3f9bff;position:relative}
+.ig-reply{display:flex;align-items:center;gap:22px;font:400 36px/1.3 M;color:#ddd}
+.ig-reply b{color:#fff}
+.fol{margin-top:34px;display:flex;align-items:center;gap:26px;background:#1c1c1f;border-radius:34px;padding:28px 30px;border:2px solid #2c2c31}
+.fol .nm{flex:1;font:900 40px M}.fol .nm small{display:block;font:400 30px M;color:#9a948a;margin-top:6px}
+.fbtn{position:relative;width:300px;height:88px;flex:none}
+.fbtn span{position:absolute;inset:0;border-radius:22px;display:flex;align-items:center;justify-content:center;font:900 34px M}
+.fbtn .b1{background:#0a84ff;color:#fff}.fbtn .b2{background:#34343a;color:#fff;opacity:0}
+.fbtn .tap{right:auto;left:50%;top:50%;margin:-45px 0 0 -45px}
+.btns{display:flex;gap:24px;margin-top:40px}
+.t-cta2 .btn{display:inline-flex;font:900 40px M;padding:26px 36px;border:5px solid var(--fg);border-radius:80px}
+.t-cta2 .btn.f{background:var(--acc);border-color:var(--acc);color:#111}
+.plus{position:absolute;right:-10px;top:-50px;font:900 48px M;color:var(--acc);opacity:0}
+@keyframes plus{0%{opacity:0;transform:translateY(20px)}30%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.plusa{animation-name:plus;animation-duration:1.2s}
 </style>
 </head>
 <body>
@@ -127,6 +170,7 @@ body{font-family:M,sans-serif;color:var(--fg)}
   <div class="flash" id="flash"></div>
   <div id="handle">@<span>salohiddin</span>.photo</div>
 </div>
+<script src="chars.js"></script>
 <script>
 // Episode JSON is injected as window.EPISODE by render.js (or loaded via ?ep= for preview).
 const FADE = 0.35;
@@ -188,7 +232,8 @@ function sceneHTML(s){
       ${s.kicker?`<div class="kicker a up" style="--d:.1">${s.kicker}</div>`:''}
       ${(()=>{let k=0;const longest=Math.max(...L.map(l=>Math.max(...words(l).map(w=>w.replace(/<[^>]+>/g,'').length))));
         const fs=longest>10?Math.floor(190*10/longest):190;return L.map(l=>`<div class="big" style="font-size:${fs}px">${words(l).map(w=>`<span class="w a wpop" style="--d:${.2+(k++)*.16}">${w}</span>`).join('')}</div>`).join('')})()}
-      ${s.sub?`<div class="sub a up" style="--d:${.5+L.join(' ').split(' ').length*.16}">${s.sub}</div>`:''}`;
+      ${s.sub?`<div class="sub a up" style="--d:${.5+L.join(' ').split(' ').length*.16}">${s.sub}</div>`:''}
+      ${s.teaser?`<div class="teaser a pop" style="--d:${.9+L.join(' ').split(' ').length*.16}"><svg viewBox="0 0 52 52"><rect x="6" y="20" width="40" height="28" rx="4" fill="#111"/><rect x="3" y="13" width="46" height="11" rx="3" fill="#111"/><rect x="23" y="13" width="6" height="35" fill="#fff" opacity=".9"/><path d="M26 13 C18 2 8 8 14 13 M26 13 C34 2 44 8 38 13" stroke="#111" stroke-width="4" fill="none"/></svg>${s.teaser}</div>`:''}`;
     case 'title': return `
       <div class="kicker a up" style="--d:.1">${s.kicker||''}</div>
       ${L.map((l,i)=>`<div class="big a up" style="--d:${.25+i*.2}">${l}</div>`).join('')}
@@ -222,6 +267,25 @@ function sceneHTML(s){
             ${(it.sw||it.check)?`<div class="tap a" style="--d:${td-.35};animation-duration:.8s"></div>`:''}</div>`}).join('')}</div>
       </div></div>
       ${s.sub?`<div class="sub a up" style="--d:.8">${s.sub}</div>`:''}`;
+    case 'char': return `
+      <div class="chead">${s.num?`<div class="cnum a pop" style="--d:.05">${s.num}</div>`:''}
+        <div><div class="kicker a up" style="--d:.1;margin-bottom:10px;font-size:34px">${s.kicker||''}</div><div class="mid a up" style="--d:.2">${s.title||''}</div></div></div>
+      <div class="stagewrap"></div>
+      ${s.sub?`<div class="sub a up" style="--d:${s.subAt||.6}">${s.sub}</div>`:''}`;
+    case 'cta2': { const kw = s.keyword||'SOZLAMA', t0 = 1.6;
+      return `
+      <div class="kicker a up" style="--d:.1">${s.kicker||'Bepul shpargalka'}</div>
+      <div class="mid a up" style="--d:.2">Izohga <span class="kw">${kw}</span><br>deb yozing</div>
+      <div class="sub a up" style="--d:.45;margin-top:20px">${s.sub||''}</div>
+      <div class="ig a up" style="--d:.8">
+        <div class="ig-row"><div class="av"></div><div class="ig-in"><span class="ph a out" style="--d:${t0-.1};animation-duration:.1s">Izoh qo'shing...</span>${[...kw].map((c,i)=>`<span class="ltr a fade" style="--d:${t0+i*.11};animation-duration:.05s">${c}</span>`).join('')}</div>
+          <div class="ig-send a fade" style="--d:${t0+kw.length*.11}">Yuborish<div class="tap a" style="--d:${t0+kw.length*.11+.25};animation-duration:.8s;right:10px;top:-10px"></div></div></div>
+        <div class="ig-reply a up" style="--d:${t0+kw.length*.11+1}"><div class="av me"><i></i></div><div><b>salohiddin.photo</b><br>${s.reply||"DM'ga yubordim ✓"}</div></div>
+      </div>
+      <div class="fol a up" style="--d:${t0+kw.length*.11+1.6}"><div class="av me"><i></i></div><div class="nm">salohiddin.photo<small>${s.follow||'Har kuni 1 ta foydali dars'}</small></div>
+        <div class="fbtn"><span class="b1 a out" style="--d:${t0+kw.length*.11+2.6};animation-duration:.15s">Obuna bo'lish</span><span class="b2 a fade" style="--d:${t0+kw.length*.11+2.6};animation-duration:.15s">Obunadasiz ✓</span>
+          <div class="tap a" style="--d:${t0+kw.length*.11+2.3};animation-duration:.8s"></div><div class="plus a plusa" style="--d:${t0+kw.length*.11+2.7}">+1</div></div></div>
+      <div class="btns"><div class="btn f a pop" style="--d:${t0+kw.length*.11+3.3}">SAQLAB QO'Y</div><div class="btn a pop" style="--d:${t0+kw.length*.11+3.5}">DO'STGA YUBOR</div></div>`; }
     case 'cta': return `
       <div class="kicker a up" style="--d:.1">${s.kicker||''}</div>
       ${L.map((l,i)=>`<div class="mid a up" style="--d:${.2+i*.2}">${l}</div>`).join('')}
@@ -238,6 +302,7 @@ function build(ep){
   const th = ep.theme!=null ? THEMES[ep.theme%THEMES.length] : THEMES[seed%THEMES.length];
   document.documentElement.style.setProperty('--acc', th.acc);
   document.documentElement.style.setProperty('--acc2', th.acc2);
+  CH.setTheme(th);
   buildBokeh(seed);
   let t = 0;
   ep.scenes.forEach(s=>{
@@ -245,6 +310,7 @@ function build(ep){
     el.className = 'scene t-' + s.type;
     el.innerHTML = sceneHTML(s).replaceAll('"var(--acc)"', `"${th.acc}"`); // SVG attributes can't read CSS vars
     root.appendChild(el);
+    if(s.type==='char') CH.mount(el, s, t, timeline.length);
     el.querySelectorAll('.a').forEach(a=>{
       const d = parseFloat(a.style.getPropertyValue('--d')||0);
       a.style.animationDelay = (t + d) + 's';
@@ -256,6 +322,7 @@ function build(ep){
 }
 function fmt(t){const s=Math.floor(t),f=Math.floor((t-s)*30);return `00:${String(s).padStart(2,'0')}:${String(f).padStart(2,'0')}`}
 window.render = function(t){
+  CH.update(t);
   document.getAnimations().forEach(a=>{a.pause();a.currentTime = t*1000});
   let flash = 0;
   timeline.forEach(({el,start,end,tr})=>{

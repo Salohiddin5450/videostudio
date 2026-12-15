@@ -1,0 +1,235 @@
+{
+ "title": "Quyosh qayerda bo'lishi kerak?",
+ "caption": "Yuz qorong'i chiqyaptimi? Quyoshga qarang! ☀️\n\n❌ Quyosh odamning orqasida — yuz qorong'i\n✅ Quyosh SIZNING orqangizda — yuz yorug'\n⏰ 12:00–15:00 — qattiq soya, soya ostiga o'ting\n🎁 Bonus: oltin soatda kontr-ajur — yuzga bosib ekspozitsiyani ko'taring\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Yorug'lik",
+   "lines": [
+    "Yuz",
+    "<em>qorong'i</em>",
+    "chiqyaptimi?"
+   ],
+   "sub": "Quyoshga e'tibor ber.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Quyosh odamning<br><em>orqasida</em>",
+   "actors": [
+    {
+     "x": 250,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      }
+     ],
+     "s": 0.95
+    },
+    {
+     "x": 780,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down",
+       "face": "flat"
+      }
+     ],
+     "s": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "t": 0.3,
+     "x": 930,
+     "y": 160,
+     "r": 60
+    },
+    {
+     "type": "preview",
+     "t": 1.2,
+     "x": 560,
+     "y": 180,
+     "w": 220,
+     "h": 170,
+     "label": "YUZ QORONG'I",
+     "dark": 0.6,
+     "lc": "#ff453a"
+    },
+    {
+     "type": "badge",
+     "t": 2.0,
+     "x": 250,
+     "y": 60,
+     "kind": "no",
+     "text": "XATO"
+    }
+   ],
+   "sub": "Telefon osmonga moslashadi — yuz qorayadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Quyosh <em>sening</em><br>orqangda",
+   "actors": [
+    {
+     "x": 330,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      }
+     ],
+     "s": 0.95
+    },
+    {
+     "x": 800,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down",
+       "face": "grin"
+      },
+      {
+       "t": 1.4,
+       "arms": "pose"
+      }
+     ],
+     "s": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "t": 0.3,
+     "x": 110,
+     "y": 160,
+     "r": 60
+    },
+    {
+     "type": "preview",
+     "t": 1.2,
+     "x": 560,
+     "y": 180,
+     "w": 220,
+     "h": 170,
+     "label": "YUZ YORUG'",
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 2.0,
+     "x": 260,
+     "y": 60,
+     "kind": "ok",
+     "text": "TO'G'RI"
+    }
+   ],
+   "sub": "Yorug'lik yuzga tushadi — rang tabiiy chiqadi."
+  },
+  {
+   "type": "tip",
+   "dur": 5.4,
+   "num": "3",
+   "title": "Qaysi <em>vaqtda?</em>",
+   "sub": "Vaqtga qarab joy tanlang.",
+   "rows": [
+    [
+     "08–10",
+     "Yumshoq — ochiq joy"
+    ],
+    [
+     "12–15",
+     "Qattiq — soyaga o'ting"
+    ],
+    [
+     "17–19",
+     "Oltin soat — eng zo'r"
+    ]
+   ],
+   "icon": "sun"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Oltin soatda<br><em>kontr-ajur</em>",
+   "actors": [
+    {
+     "x": 700,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "pose",
+       "face": "grin"
+      }
+     ],
+     "s": 1.0
+    },
+    {
+     "x": 260,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      }
+     ],
+     "s": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "t": 0.3,
+     "x": 880,
+     "y": 420,
+     "r": 80
+    },
+    {
+     "type": "preview",
+     "t": 1.0,
+     "x": 300,
+     "y": 150,
+     "w": 260,
+     "h": 190,
+     "label": "OLTIN SOAT",
+     "dark": 0.15,
+     "lc": "acc"
+    },
+    {
+     "type": "badge",
+     "t": 1.8,
+     "x": 720,
+     "y": 60,
+     "kind": "info",
+     "text": "YUZGA BOSING"
+    }
+   ],
+   "sub": "Quyosh orqada bo'lsa — yuzga bosib, yorug'likni yuqoriga suring."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

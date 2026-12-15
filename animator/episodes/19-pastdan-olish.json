@@ -1,0 +1,229 @@
+{
+ "title": "Pastdan olish — qahramon kadri",
+ "caption": "Odamni qahramondek ko'rsatish siri — kamera burchagi! 🦸\n\n❌ Yuqoridan — odam kichik va zaif ko'rinadi\n✅ Pastdan (bel yoki tizza balandligidan) — kuchli va baland\n✅ 0.5x + pastdan = epik kadr\n🎁 Bonus: pastdan olsangiz, fon — osmon. Toza va chiroyli!\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Kamera burchagi",
+   "lines": [
+    "Odamni",
+    "<em>qahramon</em>dek",
+    "ko'rsat"
+   ],
+   "sub": "Bitta burchak hammasini o'zgartiradi.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Yuqoridan —<br><em>kichik</em> ko'rinadi",
+   "actors": [
+    {
+     "x": 260,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 0.4,
+       "arms": "above",
+       "phone": "both"
+      }
+     ],
+     "s": 1.0
+    },
+    {
+     "x": 800,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down",
+       "face": "flat"
+      }
+     ],
+     "s": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.4,
+     "x": 540,
+     "y": 60,
+     "kind": "no",
+     "text": "KICHRAYADI"
+    }
+   ],
+   "sub": "Yuqoridan olingan odam past va zaif ko'rinadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Pastdan —<br><em>kuchli</em> va baland",
+   "actors": [
+    {
+     "x": 260,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 0.4,
+       "drop": 120,
+       "arms": "hold",
+       "tr": 0.6
+      }
+     ],
+     "s": 1.0
+    },
+    {
+     "x": 800,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 1.0,
+       "arms": "pose",
+       "face": "grin"
+      }
+     ],
+     "s": 1.08
+    }
+   ],
+   "props": [
+    {
+     "type": "arrow",
+     "t": 1.2,
+     "from": [
+      360,
+      640
+     ],
+     "to": [
+      640,
+      320
+     ],
+     "curve": -60
+    },
+    {
+     "type": "badge",
+     "t": 1.8,
+     "x": 540,
+     "y": 60,
+     "kind": "ok",
+     "text": "QAHRAMON"
+    }
+   ],
+   "sub": "Tizza balandligidan, biroz yuqoriga qarating."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "3",
+   "kicker": "Hiyla",
+   "title": "0.5x + past =<br><em>epik</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "drop": 120
+      }
+     ],
+     "s": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.6,
+     "x": 800,
+     "y": 300,
+     "w": 360,
+     "h": 260,
+     "label": "0.5x ULTRA WIDE",
+     "zoom": 0.75
+    },
+    {
+     "type": "badge",
+     "t": 1.3,
+     "x": 300,
+     "y": 60,
+     "kind": "info",
+     "text": "0.5x"
+    }
+   ],
+   "sub": "Ultra keng linza balandlik va chuqurlik qo'shadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Fon —<br><em>osmon</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "drop": 120
+      },
+      {
+       "t": 1.2,
+       "drop": 0,
+       "arms": "yay",
+       "phone": null,
+       "face": "grin"
+      }
+     ],
+     "s": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "t": 0.4,
+     "x": 820,
+     "y": 200,
+     "r": 60
+    },
+    {
+     "type": "badge",
+     "t": 1.6,
+     "x": 300,
+     "y": 60,
+     "kind": "ok",
+     "text": "TOZA FON"
+    }
+   ],
+   "sub": "Pastdan olsangiz — orqadagi chalkashlik yo'qoladi."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

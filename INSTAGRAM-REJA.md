@@ -214,3 +214,22 @@ GitHub Actions har kuni **08:00 (Toshkent)** da `animator/queue.txt` dagi navbat
 - Ovoz bor darsda sahnalar ovozga moslashadi, musiqa gapirganda avtomatik pasayadi.
 - Qolgan darslar (01, 05–11, 13–16) hozircha musiqa bilan, ovozsiz chiqadi. Ovoz qo'shish har bir dars uchun ~8–11 Creative Claw krediti talab qiladi.
 - Yangi darsga ovoz qo'shish: Claude'dan "NN-darsga ovoz qo'sh" deb so'rang.
+
+## 9. Obunachi ko'paytirish: "Izohga SOZLAMA deb yozing"
+
+17–26-roliklar (animatsion odamchalar bilan) oxirida shunday CTA bor:
+**"Izohga SOZLAMA deb yozing — shpargalkani DM'ga yuboraman"** + "Obuna bo'lish" tugmasi + "Saqlab qo'y / Do'stga yubor".
+
+**Va'dani albatta bajaring** — aks holda ishonch yo'qoladi:
+- Yuboriladigan fayl: `lead/iphone-sozlamalari-shpargalka.png`
+- **Qo'lda:** har kuni kechqurun izohlarni ko'rib, "SOZLAMA" yozganlarga DM'da rasmni yuboring.
+  Avval "Rahmat! 🙌 Obuna bo'lsangiz, har kuni yangi dars chiqadi" deb yozing.
+- **Avtomatik (tavsiya):** ManyChat (Instagram bilan rasmiy ishlaydi) → "Comment keyword" trigger →
+  kalit so'z `SOZLAMA` → DM'da rasm/havola yuboradi. Bepul tarifi boshlash uchun yetadi.
+
+Nega bu ishlaydi: izohlar algoritmga "qiziqarli post" signali beradi, DM esa odamni profilingizga olib keladi.
+
+**Ushlab turish (retention) usullari** shu roliklarda:
+- Boshida "🎁 Oxirida bonus" belgisi — odam oxirigacha ko'radi
+- Har sahnada ❌ xato / ✅ to'g'ri — tez va tushunarli
+- 30 soniya atrofida, oxirida "Obuna bo'lish" animatsiyasi

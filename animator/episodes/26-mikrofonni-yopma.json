@@ -1,0 +1,187 @@
+{
+ "title": "Ovoz bo'g'iq chiqyaptimi?",
+ "caption": "Videoda ovoz bo'g'iq? Barmog'ingiz mikrofonni yopib turibdi! 🎙\n\n❌ iPhone mikrofonlari pastki qirrada — kaft bilan yopmang\n✅ Telefon pastini o'zingizga qarating\n✅ Shamolga orqa o'giring, og'izdan 30 sm gacha\n🎁 Bonus: arzon petlichka — ovoz 2 barobar toza\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Ovoz",
+   "lines": [
+    "Ovoz",
+    "<em>bo'g'iq</em>",
+    "chiqyaptimi?"
+   ],
+   "sub": "Barmog'ingiz mikrofonda.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Kaft bilan<br><em>yopilgan</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 0.4,
+       "arms": "mic",
+       "phone": "both",
+       "prot": 90,
+       "face": "flat"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.4,
+     "x": 300,
+     "y": 60,
+     "kind": "no",
+     "text": "MIKROFON YOPIQ"
+    },
+    {
+     "type": "text",
+     "t": 1.8,
+     "x": 820,
+     "y": 380,
+     "text": "mmm...",
+     "size": 70,
+     "color": "#ff453a",
+     "font": "B"
+    }
+   ],
+   "sub": "iPhone mikrofonlari <b>pastki qirrada</b> — to'smang."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Pastki qirra —<br><em>o'zingizga</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "waves",
+     "t": 0.6,
+     "x": 300,
+     "y": 345,
+     "rot": 90,
+     "color": "#ffffff"
+    },
+    {
+     "type": "badge",
+     "t": 1.4,
+     "x": 300,
+     "y": 60,
+     "kind": "ok",
+     "text": "TINIQ OVOZ"
+    },
+    {
+     "type": "text",
+     "t": 1.8,
+     "x": 820,
+     "y": 380,
+     "text": "SALOM!",
+     "size": 80,
+     "color": "acc",
+     "font": "B"
+    }
+   ],
+   "sub": "Telefon og'izdan 30 sm gacha — ovoz aniq."
+  },
+  {
+   "type": "tip",
+   "dur": 5.4,
+   "num": "3",
+   "title": "Ovoz uchun<br><em>3 qoida</em>",
+   "sub": "Oddiy, lekin farqi katta.",
+   "rows": [
+    [
+     "SHAMOL",
+     "Orqa o'giring"
+    ],
+    [
+     "MASOFA",
+     "30 sm gacha"
+    ],
+    [
+     "XONA",
+     "Yumshoq buyumli"
+    ]
+   ]
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Arzon<br><em>petlichka</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 1.0,
+       "arms": "yay",
+       "phone": null,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.2,
+     "x": 300,
+     "y": 60,
+     "kind": "ok",
+     "text": "2X TOZA"
+    },
+    {
+     "type": "waves",
+     "t": 0.4,
+     "x": 300,
+     "y": 345,
+     "rot": 90,
+     "color": "#ffffff"
+    }
+   ],
+   "sub": "Kiyimga taqiladigan mikrofon — bloger ovozi."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

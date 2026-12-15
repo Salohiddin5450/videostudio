@@ -1,0 +1,198 @@
+{
+ "title": "O'zingizni o'zingiz oling",
+ "caption": "Operator kerak emas — o'zingizni o'zingiz oling! 🎥\n\n✅ Telefonni qo'ying: shtativ, kitob, devor, stakan\n⏱ Taymer 3s/10s, QuickTake, Apple Watch pult\n✅ Kadrga kirib keling — montajda zo'r o'tish\n🎁 Bonus: ovoz tugmasi = suratga olish tugmasi\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Yolg'iz syomka",
+   "lines": [
+    "O'zingni",
+    "<em>o'zing</em>",
+    "olasanmi?"
+   ],
+   "sub": "Operator shart emas.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Qadam 1",
+   "title": "Telefonni<br><em>qo'ying</em>",
+   "actors": [
+    {
+     "x": 500,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 0.4,
+       "arms": "reach",
+       "phone": "B"
+      },
+      {
+       "t": 1.1,
+       "phone": null,
+       "arms": "down"
+      },
+      {
+       "t": 1.4,
+       "to": 260,
+       "wd": 1.4
+      },
+      {
+       "t": 2.9,
+       "arms": "wave",
+       "wig": 0.6,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "tripod",
+     "t": 1.0,
+     "x": 820,
+     "y": 870,
+     "h": 260
+    },
+    {
+     "type": "badge",
+     "t": 2.6,
+     "x": 540,
+     "y": 60,
+     "kind": "info",
+     "text": "KITOB · DEVOR · STAKAN"
+    }
+   ],
+   "sub": "Shtativ bo'lmasa — kitob yoki devor ham bo'ladi."
+  },
+  {
+   "type": "tip",
+   "dur": 5.4,
+   "num": "2",
+   "title": "Qanday <em>bosaman?</em>",
+   "sub": "Uzoqdan boshqarish usullari.",
+   "rows": [
+    [
+     "TAYMER",
+     "3s yoki 10s"
+    ],
+    [
+     "QUICKTAKE",
+     "Tugmani ushlab, o'ngga sur"
+    ],
+    [
+     "SOAT",
+     "Apple Watch — pult"
+    ]
+   ],
+   "icon": "shutter"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "3",
+   "kicker": "Hiyla",
+   "title": "Kadrga<br><em>kirib</em> keling",
+   "actors": [
+    {
+     "x": -200,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 0.5,
+       "to": 420,
+       "wd": 2.0
+      },
+      {
+       "t": 2.6,
+       "arms": "pose",
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "tripod",
+     "t": 0,
+     "x": 880,
+     "y": 870,
+     "h": 260
+    },
+    {
+     "type": "badge",
+     "t": 2.8,
+     "x": 420,
+     "y": 60,
+     "kind": "ok",
+     "text": "ZO'R O'TISH"
+    }
+   ],
+   "sub": "Bo'sh kadrdan boshlang — montajda tabiiy o'tish bo'ladi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Ovoz tugmasi =<br><em>surat</em> tugmasi",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "prot": 90
+      },
+      {
+       "t": 1.0,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.0,
+     "x": 300,
+     "y": 60,
+     "kind": "info",
+     "text": "VOLUME +"
+    },
+    {
+     "type": "preview",
+     "t": 1.4,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "CHIK!",
+     "lc": "#30d158"
+    }
+   ],
+   "sub": "Simli quloqchinning ovoz tugmasi ham ishlaydi."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

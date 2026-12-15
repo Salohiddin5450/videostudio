@@ -1,0 +1,242 @@
+{
+ "title": "Yurgan odamni chiroyli olish",
+ "caption": "Kinodagi kabi yurish kadri qanday olinadi? 🎬\n\n❌ Orqasidan quvlash — faqat orqasi ko'rinadi\n✅ Oldida, orqaga yurib oling — yuz kadrda\n✅ Masofani bir xil saqlang (2 qadam)\n🎁 Bonus: yordamchi so'rang — orqangizni kuzatib tursin\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Harakat",
+   "lines": [
+    "Yurgan",
+    "odamni",
+    "<em>chiroyli</em> ol"
+   ],
+   "sub": "Kinodagi sir — orqaga yurish.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Orqasidan<br><em>quvlash</em>",
+   "actors": [
+    {
+     "x": 380,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down",
+       "to": 800,
+       "wd": 4
+      }
+     ],
+     "s": 1.0
+    },
+    {
+     "x": 80,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "to": 520,
+       "wd": 4
+      }
+     ],
+     "s": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.4,
+     "x": 540,
+     "y": 60,
+     "kind": "no",
+     "text": "FAQAT ORQASI"
+    }
+   ],
+   "sub": "Yuz ko'rinmaydi — tomoshabin qiziqmaydi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Oldida,<br><em>orqaga</em> yuring",
+   "actors": [
+    {
+     "x": 140,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down",
+       "to": 420,
+       "wd": 4.2,
+       "face": "grin"
+      }
+     ],
+     "s": 1.0
+    },
+    {
+     "x": 560,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "to": 840,
+       "wd": 4.2
+      }
+     ],
+     "s": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "arrow",
+     "t": 0.8,
+     "from": [
+      640,
+      150
+     ],
+     "to": [
+      900,
+      150
+     ]
+    },
+    {
+     "type": "text",
+     "t": 0.9,
+     "x": 770,
+     "y": 125,
+     "text": "ORQAGA",
+     "size": 36,
+     "color": "acc"
+    },
+    {
+     "type": "badge",
+     "t": 1.8,
+     "x": 300,
+     "y": 230,
+     "kind": "ok",
+     "text": "YUZ KADRDA"
+    }
+   ],
+   "sub": "Telefonni ikki qo'lda, tizzani bukib yuring."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "3",
+   "kicker": "Sir",
+   "title": "Masofa<br><em>bir xil</em>",
+   "actors": [
+    {
+     "x": 250,
+     "look": "model",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down",
+       "to": 480,
+       "wd": 3.6
+      }
+     ],
+     "s": 0.95
+    },
+    {
+     "x": 600,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "to": 830,
+       "wd": 3.6
+      }
+     ],
+     "s": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "t": 1.0,
+     "x": 540,
+     "y": 120,
+     "text": "2 QADAM",
+     "size": 60,
+     "color": "acc",
+     "font": "B"
+    },
+    {
+     "type": "badge",
+     "t": 2.2,
+     "x": 540,
+     "y": 200,
+     "kind": "info",
+     "text": "TEZLIK BIR XIL"
+    }
+   ],
+   "sub": "Masofa o'zgarmasa — kadr <b>silliq</b> va professional."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Yordamchi<br><em>so'rang</em>",
+   "actors": [
+    {
+     "x": 200,
+     "look": "friend",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "point",
+       "face": "grin"
+      }
+     ],
+     "s": 0.95
+    },
+    {
+     "x": 720,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "face": "grin"
+      }
+     ],
+     "s": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.2,
+     "x": 540,
+     "y": 60,
+     "kind": "ok",
+     "text": "XAVFSIZ"
+    }
+   ],
+   "sub": "Orqaga yurganda kimdir yo'lni kuzatib tursin."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "title": "Selfi video: telefon balandligi",
+ "caption": "Selfi videoda ikki iyak? Telefon balandligini o'zgartiring! 🤳\n\n❌ Pastdan — eng yomon burchak\n✅ Ko'z balandligi yoki biroz yuqori\n✅ Qo'lni cho'zib, yuqoridan — yuz ingichka\n🎁 Bonus: orqa kamera — 4K va yaxshiroq linza\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Selfi video",
+   "lines": [
+    "Ikki",
+    "<em>iyak</em>",
+    "chiqyaptimi?"
+   ],
+   "sub": "Telefon balandligi hammasini hal qiladi.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Pastdan —<br><em>eng yomon</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 0.4,
+       "arms": "low",
+       "phone": "both",
+       "tilt": 0,
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.0,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "IKKI IYAK",
+     "zoom": 1.3,
+     "tilt": 8,
+     "lc": "#ff453a"
+    },
+    {
+     "type": "badge",
+     "t": 1.6,
+     "x": 300,
+     "y": 60,
+     "kind": "no",
+     "text": "PASTDAN"
+    }
+   ],
+   "sub": "Burun va iyak katta ko'rinadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Ko'z<br><em>balandligida</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "low",
+       "phone": "both"
+      },
+      {
+       "t": 0.4,
+       "arms": "high",
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.0,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "TABIIY",
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 1.6,
+     "x": 300,
+     "y": 60,
+     "kind": "ok",
+     "text": "KO'Z BALANDLIGI"
+    }
+   ],
+   "sub": "Suhbat kabi tabiiy — tomoshabin bilan ko'z aloqasi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "3",
+   "kicker": "Eng zo'r",
+   "title": "Cho'zib,<br><em>yuqoridan</em>",
+   "actors": [
+    {
+     "x": 260,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "high",
+       "phone": "both"
+      },
+      {
+       "t": 0.4,
+       "arms": "selfie",
+       "phone": "B",
+       "face": "grin",
+       "tilt": -6
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.0,
+     "x": 820,
+     "y": 330,
+     "w": 340,
+     "h": 250,
+     "label": "YUZ INGICHKA",
+     "zoom": 1.1,
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 1.6,
+     "x": 640,
+     "y": 60,
+     "kind": "ok",
+     "text": "YUQORIDAN 15°"
+    }
+   ],
+   "sub": "Telefon ko'zdan biroz yuqori — yuz chiroyli chiqadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Orqa kamera —<br><em>sifatliroq</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "pface": "screen"
+      },
+      {
+       "t": 1.0,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.8,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "4K · TINIQ",
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 1.4,
+     "x": 300,
+     "y": 60,
+     "kind": "info",
+     "text": "ORQA KAMERA"
+    }
+   ],
+   "sub": "Oyna oldida yoki kadrni oldindan belgilab, orqa kamerada oling."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

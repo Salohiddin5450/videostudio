@@ -1,0 +1,227 @@
+{
+ "title": "Vertikal yoki gorizontal?",
+ "caption": "Telefonni qanday ushlab olish kerak? 📱↔️\n\n✅ Reels, TikTok, Stories — VERTIKAL (9:16)\n✅ YouTube, TV — GORIZONTAL (16:9)\n❌ Yonbosh olib, keyin qirqish — sifat yo'qoladi\n🎁 Bonus: Level'ni yoqing — ufq doim tekis\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n📌 Saqlab qo'ying, do'stingizga yuboring.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Mobilografiya",
+   "lines": [
+    "Telefonni",
+    "<em>qanday</em>",
+    "ushlaysan?"
+   ],
+   "sub": "Reels uchun bitta qoida bor.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "1",
+   "kicker": "Reels · TikTok · Stories",
+   "title": "<em>Vertikal</em><br>9:16",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 0.5,
+       "arms": "hold",
+       "phone": "both",
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.0,
+     "x": 800,
+     "y": 330,
+     "w": 250,
+     "h": 400,
+     "label": "9:16 — REELS",
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 1.6,
+     "x": 300,
+     "y": 60,
+     "kind": "ok",
+     "text": "VERTIKAL"
+    }
+   ],
+   "sub": "Instagram ekranni to'liq to'ldiradi — <b>ko'proq e'tibor</b>."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "2",
+   "kicker": "YouTube · TV",
+   "title": "<em>Gorizontal</em><br>16:9",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 0.6,
+       "prot": 90,
+       "tr": 0.7,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.2,
+     "x": 800,
+     "y": 300,
+     "w": 380,
+     "h": 230,
+     "label": "16:9 — YOUTUBE"
+    },
+    {
+     "type": "badge",
+     "t": 1.8,
+     "x": 300,
+     "y": 60,
+     "kind": "info",
+     "text": "GORIZONTAL"
+    }
+   ],
+   "sub": "Uzun video va kino uslubi uchun."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "3",
+   "kicker": "Xato",
+   "title": "Yonbosh olib,<br><em>keyin qirqish</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "prot": 90
+      },
+      {
+       "t": 1.4,
+       "face": "sad"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.6,
+     "x": 800,
+     "y": 300,
+     "w": 380,
+     "h": 230,
+     "label": "16:9",
+     "keys": [
+      {
+       "t": 1.4,
+       "zoom": 2.1,
+       "blur": 3,
+       "label": "QIRQILDI — XIRA",
+       "lc": "#ff453a"
+      }
+     ]
+    },
+    {
+     "type": "badge",
+     "t": 1.8,
+     "x": 300,
+     "y": 60,
+     "kind": "no",
+     "text": "SIFAT YO'Q"
+    }
+   ],
+   "sub": "Reels uchun yonbosh olsangiz — kadrning <b>70%</b> i kesiladi."
+  },
+  {
+   "type": "char",
+   "dur": 5.4,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Ufq doim<br><em>tekis</em>",
+   "actors": [
+    {
+     "x": 300,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "lean": -8
+      },
+      {
+       "t": 1.4,
+       "lean": 0,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 0.5,
+     "x": 800,
+     "y": 330,
+     "w": 250,
+     "h": 400,
+     "label": "QIYSHIQ",
+     "grid": true,
+     "tilt": -7,
+     "keys": [
+      {
+       "t": 1.4,
+       "tilt": 0,
+       "label": "TEKIS",
+       "lc": "#30d158"
+      }
+     ],
+     "lc": "#ff453a"
+    },
+    {
+     "type": "badge",
+     "t": 1.8,
+     "x": 300,
+     "y": 60,
+     "kind": "ok",
+     "text": "LEVEL"
+    }
+   ],
+   "sub": "Settings → Camera → <b>Level</b> ni yoqing."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

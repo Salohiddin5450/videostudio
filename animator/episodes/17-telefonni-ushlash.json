@@ -1,0 +1,242 @@
+{
+ "title": "Telefonni to'g'ri ushlash",
+ "caption": "Videoyingiz titrayaptimi? Muammo telefonda emas — qo'lingizda! 🤳\n\n❌ Bir qo'lda, qo'l cho'zilgan — kadr titraydi\n✅ Ikki qo'l, tirsaklar tanaga yopishgan\n✅ Nafasni ushlab, sekin yuring\n🎁 Bonus: qo'lni bel balandligida tuting — eng barqaror nuqta\n\n💬 Izohga SOZLAMA deb yozing — iPhone sozlamalari shpargalkasini DM'ga yuboraman!\n➕ Obuna bo'ling — har kuni 1 ta foydali dars.\n\n#mobilografiya #iphonevideo #mobilografuz #videomaslahat #reelsuz #iphonedarslari #shotoniphone #toshkent #uzbekistan",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.4,
+   "kicker": "Mobilografiya",
+   "lines": [
+    "Videong",
+    "<em>titrayaptimi?</em>"
+   ],
+   "sub": "Aybi telefonda emas.",
+   "teaser": "Oxirida bonus"
+  },
+  {
+   "type": "char",
+   "dur": 5.2,
+   "num": "1",
+   "kicker": "Xato",
+   "title": "Bir qo'lda,<br><em>cho'zib</em> olish",
+   "actors": [
+    {
+     "x": 330,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "down"
+      },
+      {
+       "t": 0.5,
+       "arms": "one",
+       "phone": "B",
+       "face": "flat"
+      },
+      {
+       "t": 1.1,
+       "shake": 1.3
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.3,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "shake": 1.6,
+     "blur": 2,
+     "label": "TITRAYDI"
+    },
+    {
+     "type": "badge",
+     "t": 2.0,
+     "x": 330,
+     "y": 60,
+     "kind": "no",
+     "text": "XATO"
+    }
+   ],
+   "sub": "Qo'l cho'zilsa — har bir yurak urishi kadrga tushadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.6,
+   "num": "2",
+   "kicker": "To'g'ri",
+   "title": "Ikki qo'l,<br><em>tirsak</em> tanada",
+   "actors": [
+    {
+     "x": 330,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "one",
+       "phone": "B",
+       "shake": 1.2,
+       "face": "flat"
+      },
+      {
+       "t": 0.6,
+       "arms": "hold",
+       "phone": "both",
+       "shake": 0,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "arrow",
+     "t": 1.3,
+     "from": [
+      80,
+      330
+     ],
+     "to": [
+      205,
+      480
+     ],
+     "curve": -40
+    },
+    {
+     "type": "text",
+     "t": 1.5,
+     "x": 140,
+     "y": 300,
+     "text": "TIRSAK",
+     "size": 38,
+     "color": "acc"
+    },
+    {
+     "type": "preview",
+     "t": 1.0,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "shake": 0,
+     "label": "SILLIQ",
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 2.0,
+     "x": 330,
+     "y": 60,
+     "kind": "ok",
+     "text": "TO'G'RI"
+    }
+   ],
+   "sub": "Tirsaklarni tanaga yopishtiring — qo'l <b>tabiiy stabilizator</b>."
+  },
+  {
+   "type": "char",
+   "dur": 5.6,
+   "num": "3",
+   "kicker": "Harakatda",
+   "title": "Yurganda<br><em>sekin</em> va yumshoq",
+   "actors": [
+    {
+     "x": 200,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both",
+       "drop": 16
+      },
+      {
+       "t": 0.5,
+       "to": 560,
+       "wd": 3.8,
+       "hz": 1.3
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "badge",
+     "t": 1.0,
+     "x": 540,
+     "y": 60,
+     "kind": "info",
+     "text": "TIZZA YUMSHOQ"
+    },
+    {
+     "type": "preview",
+     "t": 1.2,
+     "x": 860,
+     "y": 300,
+     "w": 300,
+     "h": 230,
+     "label": "SILLIQ",
+     "lc": "#30d158"
+    }
+   ],
+   "sub": "Tizzalarni biroz bukib yuring — tana silkinishni yutadi."
+  },
+  {
+   "type": "char",
+   "dur": 5.0,
+   "num": "+",
+   "kicker": "Bonus",
+   "title": "Telefon <em>bel</em><br>balandligida",
+   "actors": [
+    {
+     "x": 330,
+     "look": "me",
+     "keys": [
+      {
+       "t": 0,
+       "arms": "hold",
+       "phone": "both"
+      },
+      {
+       "t": 0.6,
+       "arms": "low",
+       "prot": 0,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "preview",
+     "t": 1.2,
+     "x": 820,
+     "y": 300,
+     "w": 340,
+     "h": 250,
+     "label": "KINEMATIK",
+     "lc": "#30d158"
+    },
+    {
+     "type": "badge",
+     "t": 1.6,
+     "x": 330,
+     "y": 60,
+     "kind": "ok",
+     "text": "BARQAROR"
+    }
+   ],
+   "sub": "Qo'l pastroqda kamroq charchaydi — kadr <b>kinodek</b> silliq."
+  },
+  {
+   "type": "cta2",
+   "dur": 7.4,
+   "keyword": "SOZLAMA",
+   "sub": "iPhone sozlamalari shpargalkasini DM'ga yuboraman."
+  }
+ ]
+}

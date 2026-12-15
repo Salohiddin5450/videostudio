@@ -206,3 +206,11 @@ GitHub Actions har kuni **08:00 (Toshkent)** da `animator/queue.txt` dagi navbat
 **Musiqa:** `animator/music/` dagi 4 ta AI trek (future bass, lo-fi, synthwave, trap) — mualliflik muammosi yo'q. Instagram'da trend audio qo'ysangiz, uni video ustiga qo'shing yoki asl ovozni o'chiring.
 
 **Navbat:** 16 ta dars (16-dekabrdan boshlab). Tugaganda bot ogohlantiradi — Claude'dan yangi darslar so'rang.
+
+## 8. O'zbekcha ovozli izoh
+
+- Ovoz: **Sarhad** (ElevenLabs v4, o'zbekcha erkak ovozi — yosh, ishonchli hikoyachi).
+- Ovozli darslar: `02`, `03`, `04`. Fayllar: `animator/voice/<dars>.mp3` va `<dars>.json` (sahnalar boshlanish vaqti).
+- Ovoz bor darsda sahnalar ovozga moslashadi, musiqa gapirganda avtomatik pasayadi.
+- Qolgan darslar (05–16 va 01) hozircha musiqa bilan, ovozsiz chiqadi. Ovoz qo'shish har bir dars uchun ~8–11 Creative Claw krediti talab qiladi.
+- Yangi darsga ovoz qo'shish: Claude'dan "NN-darsga ovoz qo'sh" deb so'rang.

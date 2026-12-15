@@ -54,7 +54,8 @@ body{font-family:M,sans-serif;color:var(--fg)}
 .icon{width:520px;height:520px;margin:20px auto 50px;display:block}
 .rows{display:flex;flex-direction:column;gap:26px}
 .row{display:flex;align-items:center;gap:30px;background:rgba(255,255,255,.06);border-left:8px solid var(--acc);padding:26px 34px;border-radius:6px}
-.row .v{font:900 58px/1 M;color:var(--acc);min-width:250px}
+.row .v{font:900 58px/1 M;color:var(--acc);min-width:250px;flex:0 0 auto}
+.row .t{flex:1 1 auto;min-width:0}
 .row .t{font:700 42px/1.25 M}
 
 .tri{width:760px;height:660px;margin:40px auto 0;display:block}
@@ -84,7 +85,7 @@ body{font-family:M,sans-serif;color:var(--fg)}
 .ph-it .chk{color:#0a84ff;font:900 34px M}
 .ph-hl{position:absolute;inset:0;background:var(--acc);opacity:0;mix-blend-mode:screen}
 .ph-it.hl{animation-name:hlrow}
-@keyframes hlrow{0%{background:transparent}100%{background:var(--acc);color:#111;font-weight:700}}
+@keyframes hlrow{0%{background:transparent;color:#fff;font-weight:400}100%{background:var(--acc);color:#111;font-weight:700}}
 .ph-it.hl .r{color:#3a2a10}
 .sw{width:84px;height:50px;border-radius:26px;background:#39393d;position:relative;flex:none}
 .sw i{position:absolute;top:4px;left:4px;width:42px;height:42px;border-radius:50%;background:#fff}
@@ -167,7 +168,7 @@ const icons = {
 };
 
 // split text into words but keep <em>..</em> groups intact
-function words(l){ return l.match(/<em>.*?<\/em>|[^\s]+/g) || [l]; }
+function words(l){ return l.match(/[^\s<]*<em>.*?<\/em>[^\s<]*|[^\s]+/g) || [l]; }
 const THEMES = [
   {acc:'#ffb23f',acc2:'#ff5d3a'}, {acc:'#3fd0ff',acc2:'#7a5cff'}, {acc:'#b6ff3f',acc2:'#16c79a'},
   {acc:'#ff4f8b',acc2:'#ffb23f'}, {acc:'#c9a2ff',acc2:'#3f8cff'}
@@ -185,7 +186,8 @@ function sceneHTML(s){
   switch(s.type){
     case 'hook': return `
       ${s.kicker?`<div class="kicker a up" style="--d:.1">${s.kicker}</div>`:''}
-      ${(()=>{let k=0;return L.map(l=>`<div class="big">${words(l).map(w=>`<span class="w a wpop" style="--d:${.2+(k++)*.16}">${w}</span>`).join('')}</div>`).join('')})()}
+      ${(()=>{let k=0;const longest=Math.max(...L.map(l=>Math.max(...words(l).map(w=>w.replace(/<[^>]+>/g,'').length))));
+        const fs=longest>10?Math.floor(190*10/longest):190;return L.map(l=>`<div class="big" style="font-size:${fs}px">${words(l).map(w=>`<span class="w a wpop" style="--d:${.2+(k++)*.16}">${w}</span>`).join('')}</div>`).join('')})()}
       ${s.sub?`<div class="sub a up" style="--d:${.5+L.join(' ').split(' ').length*.16}">${s.sub}</div>`:''}`;
     case 'title': return `
       <div class="kicker a up" style="--d:.1">${s.kicker||''}</div>

@@ -210,7 +210,7 @@ GitHub Actions har kuni **08:00 (Toshkent)** da `animator/queue.txt` dagi navbat
 ## 8. O'zbekcha ovozli izoh
 
 - Ovoz: **Sarhad** (ElevenLabs v4, o'zbekcha erkak ovozi — yosh, ishonchli hikoyachi).
-- Ovozli darslar: `02`, `03`, `04`. Fayllar: `animator/voice/<dars>.mp3` va `<dars>.json` (sahnalar boshlanish vaqti).
+- Ovozli darslar: `02`, `03`, `04`, `12`. Fayllar: `animator/voice/<dars>.mp3` va `<dars>.json` (sahnalar boshlanish vaqti).
 - Ovoz bor darsda sahnalar ovozga moslashadi, musiqa gapirganda avtomatik pasayadi.
-- Qolgan darslar (05–16 va 01) hozircha musiqa bilan, ovozsiz chiqadi. Ovoz qo'shish har bir dars uchun ~8–11 Creative Claw krediti talab qiladi.
+- Qolgan darslar (01, 05–11, 13–16) hozircha musiqa bilan, ovozsiz chiqadi. Ovoz qo'shish har bir dars uchun ~8–11 Creative Claw krediti talab qiladi.
 - Yangi darsga ovoz qo'shish: Claude'dan "NN-darsga ovoz qo'sh" deb so'rang.

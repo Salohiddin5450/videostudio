@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Tishni to'g'ri yuvish — 5 qoida</title>
+<style>
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0f766e; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Nunito', sans-serif; color: #0b3b3a;
+  background: radial-gradient(circle at 50% 35%, #f0fdfa 0%, #ccfbf1 45%, #99f6e4 100%); }
+#bubbles { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.pill { position: absolute; top: 150px; left: 50%; transform: translateX(-50%);
+  background: #0f766e; color: #fff; font-weight: 800; font-size: 40px; padding: 14px 40px;
+  border-radius: 60px; letter-spacing: 1px; box-shadow: 0 8px 24px rgba(15,118,110,.3); }
+.num { position: absolute; top: 290px; left: 50%; width: 130px; height: 130px; margin-left: -65px;
+  border-radius: 50%; background: #f97316; color: #fff; font-weight: 900; font-size: 78px;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(249,115,22,.4); }
+.title { position: absolute; top: 450px; left: 60px; right: 60px; text-align: center;
+  font-weight: 900; font-size: 92px; line-height: 1.05; color: #064e4b; }
+.sub { position: absolute; top: 1440px; left: 80px; right: 80px; text-align: center;
+  font-weight: 700; font-size: 52px; line-height: 1.25; color: #134e4a;
+  background: rgba(255,255,255,.75); border-radius: 36px; padding: 28px 36px; }
+.art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#dots { position: absolute; top: 1700px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; }
+#dots div { width: 26px; height: 26px; border-radius: 50%; background: rgba(15,118,110,.25); }
+#dots div.on { background: #0f766e; }
+.red { color: #dc2626; }
+.green { color: #16a34a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bubbles" width="1080" height="1920"></svg>
+
+  <!-- 0. HOOK -->
+  <div class="scene" id="s0">
+    <div class="pill">Stomatolog maslahati</div>
+    <div class="title" id="h1" style="top:330px">Tishingizni</div>
+    <div class="title red" id="h2" style="top:440px; font-size:140px">NOTO'G'RI</div>
+    <div class="title" id="h3" style="top:600px">yuvyapsizmi?</div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="hookTooth"></g></svg>
+    <div class="sub" id="hsub">Mana <b>5 ta oddiy qoida</b> — saqlab qo'ying!</div>
+  </div>
+
+  <!-- 1. 2 DAQIQA -->
+  <div class="scene" id="s1">
+    <div class="num">1</div>
+    <div class="title">Kamida <span style="color:#f97316">2 daqiqa</span></div>
+    <svg class="art" viewBox="0 0 1080 1920">
+      <circle cx="540" cy="1020" r="280" fill="#fff" stroke="#e2e8f0" stroke-width="10"/>
+      <circle id="ring" cx="540" cy="1020" r="250" fill="none" stroke="#14b8a6" stroke-width="46"
+        stroke-linecap="round" transform="rotate(-90 540 1020)" stroke-dasharray="1570.8" stroke-dashoffset="1570.8"/>
+      <text id="clock" x="540" y="1060" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="150" fill="#064e4b">0:00</text>
+      <g id="miniBrush1"></g>
+    </svg>
+    <div class="sub">Kuniga <b>2 marta</b>: ertalab va kechqurun uxlashdan oldin</div>
+  </div>
+
+  <!-- 2. 45 GRADUS -->
+  <div class="scene" id="s2">
+    <div class="num">2</div>
+    <div class="title">Cho'tka <span style="color:#f97316">45°</span> burchakda</div>
+    <svg class="art" viewBox="0 0 1080 1920">
+      <!-- milk -->
+      <path d="M180,1260 C180,1180 900,1180 900,1260 L900,1340 L180,1340 Z" fill="#fb7185"/>
+      <!-- tishlar -->
+      <g id="teethRow"></g>
+      <!-- burchak yoyi -->
+      <path id="arc" d="" fill="none" stroke="#f97316" stroke-width="10" stroke-dasharray="14 12"/>
+      <text id="arcLbl" x="0" y="0" font-family="Nunito" font-weight="900" font-size="80" fill="#f97316">45°</text>
+      <g id="brush45"></g>
+      <g id="circles45"></g>
+    </svg>
+    <div class="sub">Milk chizig'iga qarating va <b>kichik aylanalar</b> bilan yuving, "arra" qilmang</div>
+  </div>
+
+  <!-- 3. YUMSHOQ -->
+  <div class="scene" id="s3">
+    <div class="num">3</div>
+    <div class="title"><span style="color:#16a34a">Yumshoq</span> cho'tka tanlang</div>
+    <svg class="art" viewBox="0 0 1080 1920">
+      <g id="hardBrush"></g>
+      <g id="softBrush"></g>
+      <text x="300" y="1415" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#dc2626">Qattiq</text>
+      <text x="780" y="1415" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#16a34a">Yumshoq</text>
+      <g id="xMark"></g>
+      <g id="vMark"></g>
+    </svg>
+    <div class="sub">Qattiq cho'tka <b>emal va milkni</b> shikastlaydi</div>
+  </div>
+
+  <!-- 4. TIL -->
+  <div class="scene" id="s4">
+    <div class="num">4</div>
+    <div class="title">Tilni ham <span style="color:#f97316">tozalang</span></div>
+    <svg class="art" viewBox="0 0 1080 1920">
+      <path d="M330,760 C330,700 750,700 750,760 L760,1100 C760,1330 320,1330 320,1100 Z" fill="#f9a8d4" stroke="#ec4899" stroke-width="10"/>
+      <path d="M540,800 L540,1150" stroke="#ec4899" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+      <g id="germs"></g>
+      <g id="sparkles4"></g>
+      <g id="brush4"></g>
+    </svg>
+    <div class="sub">Og'izdan <b>yoqimsiz hid</b> ko'pincha til ustidagi qatlamdan keladi</div>
+  </div>
+
+  <!-- 5. 3 OY -->
+  <div class="scene" id="s5">
+    <div class="num">5</div>
+    <div class="title">Har <span style="color:#f97316">3 oyda</span> yangi cho'tka</div>
+    <svg class="art" viewBox="0 0 1080 1920">
+      <g id="calendar"></g>
+      <g id="oldBrush"></g>
+      <g id="newBrush"></g>
+    </svg>
+    <div class="sub">Tuklari yoyilib ketgan cho'tka <b>yaxshi tozalamaydi</b></div>
+  </div>
+
+  <!-- 6. OUTRO -->
+  <div class="scene" id="s6">
+    <svg class="art" viewBox="0 0 1080 1920"><g id="outroTooth"></g></svg>
+    <div class="title" id="o1" style="top:250px; font-size:96px"><span style="color:#0f766e">Fariz</span> stomatologga<br>obuna bo'ling!</div>
+    <div class="sub" id="o2" style="top:1180px; font-size:56px">Foydali kontentlarni<br><b>kuzatib boring</b></div>
+    <svg class="art" viewBox="0 0 1080 1920">
+      <g id="followBtn"></g>
+      <g id="hand"></g>
+    </svg>
+  </div>
+
+  <div id="dots"><div></div><div></div><div></div><div></div><div></div></div>
+</div>
+
+<script>
+// ---------- yordamchilar ----------
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// Sahnalar vaqti (soniya)
+const SCENES = [
+  [0, 4.6],     // hook
+  [4.6, 9.6],   // 1
+  [9.6, 14.6],  // 2
+  [14.6, 19.6], // 3
+  [19.6, 24.4], // 4
+  [24.4, 29.0], // 5
+  [29.0, 36.0], // outro
+];
+const DURATION = 36;
+window.DURATION = DURATION;
+
+// ---------- SVG bo'laklari ----------
+const TOOTH_PATH = 'M40,30 C40,5 80,0 100,15 C120,0 160,5 160,30 C170,70 160,100 150,130 C143,155 140,200 125,205 C110,210 108,160 100,150 C92,160 90,210 75,205 C60,200 57,155 50,130 C40,100 30,70 40,30 Z';
+
+function toothSVG(opts = {}) {
+  const mood = opts.mood || 'happy';
+  const mouth = mood === 'worried'
+    ? '<path d="M82,112 Q100,98 118,112" stroke="#064e4b" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    : '<path d="M78,100 Q100,124 122,100" stroke="#064e4b" stroke-width="6" fill="#fff" stroke-linecap="round"/>';
+  const brows = mood === 'worried'
+    ? '<path d="M66,52 L88,58" stroke="#064e4b" stroke-width="5" stroke-linecap="round"/><path d="M134,52 L112,58" stroke="#064e4b" stroke-width="5" stroke-linecap="round"/>'
+    : '';
+  const arms = opts.arms
+    ? `<g id="${opts.armId || ''}"><path d="M155,100 Q190,80 200,45" stroke="#e2e8f0" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="200" cy="40" r="13" fill="#fff" stroke="#e2e8f0" stroke-width="4"/></g>
+       <path d="M45,105 Q15,120 10,150" stroke="#e2e8f0" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="10" cy="155" r="13" fill="#fff" stroke="#e2e8f0" stroke-width="4"/>`
+    : '';
+  return `${arms}
+    <path d="${TOOTH_PATH}" fill="#ffffff" stroke="#cbd5e1" stroke-width="6"/>
+    <path d="M55,40 C60,25 75,22 85,28" stroke="#e0f2fe" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="68" cy="95" rx="12" ry="7" fill="#fda4af" opacity=".7"/>
+    <ellipse cx="132" cy="95" rx="12" ry="7" fill="#fda4af" opacity=".7"/>
+    ${brows}
+    <g class="eyes"><ellipse cx="80" cy="72" rx="9" ry="11" fill="#064e4b"/><ellipse cx="120" cy="72" rx="9" ry="11" fill="#064e4b"/>
+    <circle cx="83" cy="68" r="3" fill="#fff"/><circle cx="123" cy="68" r="3" fill="#fff"/></g>
+    ${mouth}`;
+}
+
+function brushSVG(color = '#0ea5e9', bristle = '#ffffff', frayed = false) {
+  // 0,0 — cho'tka boshi chap uchi; gorizontal, uzunligi ~520
+  let tufts = '';
+  for (let i = 0; i < 7; i++) {
+    const x = 12 + i * 22;
+    if (frayed) {
+      const a = (i - 3) * 7;
+      tufts += `<rect x="${x}" y="-58" width="14" height="58" rx="5" fill="${bristle}" stroke="#cbd5e1" stroke-width="2" transform="rotate(${a} ${x + 7} 0)"/>`;
+    } else {
+      tufts += `<rect x="${x}" y="-56" width="14" height="56" rx="5" fill="${bristle}" stroke="#cbd5e1" stroke-width="2"/>`;
+    }
+  }
+  return `${tufts}
+    <rect x="0" y="0" width="180" height="34" rx="17" fill="${color}"/>
+    <rect x="160" y="6" width="380" height="30" rx="15" fill="${color}"/>
+    <rect x="300" y="10" width="200" height="12" rx="6" fill="#fff" opacity=".35"/>`;
+}
+
+function check(color) {
+  return `<circle r="70" fill="${color}"/><path d="M-32,2 L-8,26 L34,-22" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function cross(color) {
+  return `<circle r="70" fill="${color}"/><path d="M-26,-26 L26,26 M26,-26 L-26,26" stroke="#fff" stroke-width="16" stroke-linecap="round"/>`;
+}
+
+// ---------- statik qismlar ----------
+$('hookTooth').innerHTML = `<g id="hookToothInner">${toothSVG({ mood: 'worried' })}</g>`;
+$('outroTooth').innerHTML = `<g id="outroToothInner">${toothSVG({ mood: 'happy', arms: true, armId: 'waveArm' })}</g>`;
+$('miniBrush1').innerHTML = `<g id="mb1">${brushSVG('#f97316')}</g>`;
+
+let teeth = '';
+for (let i = 0; i < 4; i++) {
+  teeth += `<g transform="translate(${215 + i * 170},960) scale(0.75)"><path d="M20,10 C20,-5 160,-5 160,10 L150,300 C150,330 30,330 30,300 Z" fill="#fff" stroke="#cbd5e1" stroke-width="6"/></g>`;
+}
+$('teethRow').innerHTML = teeth;
+$('brush45').innerHTML = `<g id="b45">${brushSVG('#0ea5e9')}</g>`;
+$('hardBrush').innerHTML = `<g transform="translate(300,1090) rotate(-90)"><g transform="translate(-60,0) scale(0.8)">${brushSVG('#94a3b8', '#475569')}</g></g>`;
+$('softBrush').innerHTML = `<g transform="translate(780,1090) rotate(-90)"><g id="softInner" transform="translate(-60,0) scale(0.8)">${brushSVG('#22c55e', '#ffffff')}</g></g>`;
+$('xMark').innerHTML = `<g id="xm">${cross('#dc2626')}</g>`;
+$('vMark').innerHTML = `<g id="vm">${check('#16a34a')}</g>`;
+$('brush4').innerHTML = `<g id="b4">${brushSVG('#8b5cf6')}</g>`;
+$('oldBrush').innerHTML = `<g id="ob">${brushSVG('#94a3b8', '#e5e7eb', true)}</g>`;
+$('newBrush').innerHTML = `<g id="nb">${brushSVG('#14b8a6')}</g>`;
+
+// mikroblar
+const GERMS = [];
+for (let i = 0; i < 14; i++) {
+  const x = 380 + ((i * 97) % 320), y = 820 + ((i * 53) % 380);
+  GERMS.push({ x, y });
+}
+$('germs').innerHTML = GERMS.map((g, i) => `<g id="g${i}" transform="translate(${g.x},${g.y})">
+  <circle r="22" fill="#84cc16"/><circle cx="-7" cy="-5" r="4" fill="#1a2e05"/><circle cx="7" cy="-5" r="4" fill="#1a2e05"/>
+  <path d="M-8,8 Q0,2 8,8" stroke="#1a2e05" stroke-width="3" fill="none"/></g>`).join('');
+
+// yulduzchalar
+function sparkle(x, y, s) {
+  return `<path transform="translate(${x},${y}) scale(${s})" d="M0,-30 L7,-7 L30,0 L7,7 L0,30 L-7,7 L-30,0 L-7,-7 Z" fill="#facc15"/>`;
+}
+
+// kalendar
+$('calendar').innerHTML = `
+  <g transform="translate(540,880)">
+    <rect x="-200" y="-170" width="400" height="360" rx="34" fill="#fff" stroke="#cbd5e1" stroke-width="8"/>
+    <rect x="-200" y="-170" width="400" height="100" rx="34" fill="#ef4444"/>
+    <rect x="-200" y="-110" width="400" height="40" fill="#ef4444"/>
+    <circle cx="-110" cy="-170" r="16" fill="#334155"/><circle cx="110" cy="-170" r="16" fill="#334155"/>
+    <text id="calNum" x="0" y="110" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="190" fill="#0b3b3a">1</text>
+    <text x="0" y="-95" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="54" fill="#fff">OY</text>
+  </g>`;
+
+// tugma
+$('followBtn').innerHTML = `
+  <g id="btn" transform="translate(540,1520)">
+    <rect id="btnBg" x="-300" y="-75" width="600" height="150" rx="75" fill="#0ea5e9"/>
+    <text id="btnTxt" x="0" y="22" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="62" fill="#fff">Obuna bo'lish</text>
+  </g>
+  <text id="handle" x="540" y="1740" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#0f766e">@dr.fariizz</text>`;
+$('hand').innerHTML = `<g id="handG"><path d="M0,0 L0,90 L22,70 L40,110 L58,102 L40,62 L70,62 Z" fill="#fff" stroke="#0b3b3a" stroke-width="6" stroke-linejoin="round"/></g>`;
+
+// pufakchalar
+const BUB = [];
+for (let i = 0; i < 18; i++) {
+  BUB.push({ x: (i * 173) % 1080, r: 10 + (i * 7) % 34, sp: 40 + (i * 13) % 60, off: (i * 311) % 1920 });
+}
+$('bubbles').innerHTML = BUB.map((b, i) => `<circle id="bb${i}" r="${b.r}" fill="#fff" opacity=".35"/>`).join('');
+
+// ---------- asosiy render ----------
+function sceneAlpha(t, i) {
+  const [a, b] = SCENES[i];
+  const fi = 0.3;
+  if (t < a || t > b) return 0;
+  const last = i === SCENES.length - 1;
+  return Math.min(seg(t, a, a + fi), last ? 1 : 1 - seg(t, b - fi, b));
+}
+function pop(el, x) { el.style.transform = `scale(${back(clamp(x))})`; el.style.opacity = clamp(x * 3); }
+
+function render(t) {
+  // pufakchalar
+  BUB.forEach((b, i) => {
+    const y = 1920 + b.r - ((b.off + t * b.sp) % (1920 + 2 * b.r));
+    const x = b.x + Math.sin(t * 0.8 + i) * 20;
+    const c = $('bb' + i); c.setAttribute('cx', x); c.setAttribute('cy', y);
+  });
+
+  for (let i = 0; i < SCENES.length; i++) $('s' + i).style.opacity = sceneAlpha(t, i);
+
+  // nuqtalar
+  const dots = document.querySelectorAll('#dots div');
+  const active = SCENES.findIndex(([a, b]) => t >= a && t < b);
+  dots.forEach((d, i) => d.className = (active >= 1 && active <= 5 && i <= active - 1) ? 'on' : '');
+  $('dots').style.opacity = (active >= 1 && active <= 5) ? 1 : 0;
+
+  // ---- 0: hook ----
+  {
+    const lt = t - SCENES[0][0];
+    const h1 = $('h1'), h2 = $('h2'), h3 = $('h3');
+    h1.style.opacity = seg(lt, 0.1, 0.4); h1.style.transform = `translateY(${(1 - easeOut(seg(lt, 0.1, 0.5))) * 60}px)`;
+    const s2 = seg(lt, 0.5, 0.85);
+    h2.style.opacity = s2 > 0 ? 1 : 0;
+    h2.style.transform = `scale(${lerp(2.2, 1, easeOut(s2))}) rotate(${-4 * easeOut(s2)}deg)`;
+    h3.style.opacity = seg(lt, 0.9, 1.2); h3.style.transform = `translateY(${(1 - easeOut(seg(lt, 0.9, 1.3))) * 60}px)`;
+    const sc = back(seg(lt, 0.2, 0.8)) * 2.6;
+    const shake = (lt > 1.4 && lt < 2.6) ? Math.sin(lt * 50) * 6 : 0;
+    $('hookToothInner').setAttribute('transform', `translate(540,1120) rotate(${shake}) scale(${sc}) translate(-100,-105)`);
+    $('hsub').style.opacity = seg(lt, 2.2, 2.6);
+    $('hsub').style.transform = `translateY(${(1 - easeOut(seg(lt, 2.2, 2.7))) * 40}px)`;
+  }
+
+  // ---- 1: 2 daqiqa ----
+  {
+    const lt = t - SCENES[1][0];
+    const p = easeInOut(seg(lt, 0.5, 3.8));
+    $('ring').setAttribute('stroke-dashoffset', 1570.8 * (1 - p));
+    const secs = Math.round(p * 120);
+    $('clock').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+    $('ring').setAttribute('stroke', p >= 1 ? '#16a34a' : '#14b8a6');
+    const ang = p * 360 - 90;
+    const r = 250, cx = 540 + Math.cos(ang * Math.PI / 180) * r, cy = 1020 + Math.sin(ang * Math.PI / 180) * r;
+    $('mb1').setAttribute('transform', `translate(${cx},${cy}) rotate(${ang + 90}) scale(0.45) translate(-90,20)`);
+    $('mb1').style.opacity = p > 0 && p < 1 ? 1 : 0;
+    const cs = p >= 1 ? 1 + 0.08 * Math.sin(seg(lt, 3.8, 4.3) * Math.PI) : 1;
+    $('clock').setAttribute('transform', `translate(540,1020) scale(${cs}) translate(-540,-1020)`);
+  }
+
+  // ---- 2: 45° ----
+  {
+    const lt = t - SCENES[2][0];
+    const ent = easeOut(seg(lt, 0.2, 0.9));
+    // cho'tka boshi milk chizig'ida (540,1200), 45° burchakda
+    const wob = seg(lt, 1.0, 4.6) > 0 && lt < 4.6 ? 1 : 0;
+    const ox = Math.cos(lt * 10) * 14 * wob, oy = Math.sin(lt * 10) * 14 * wob;
+    const bx = lerp(1300, 470, ent) + ox, by = lerp(1500, 1170, ent) + oy;
+    $('b45').setAttribute('transform', `translate(${bx},${by}) rotate(45) scale(0.7)`);
+    // yoy
+    const ap = easeOut(seg(lt, 0.9, 1.6));
+    const R = 220, sx = 540, sy = 1200;
+    const a1 = 0, a2 = 45 * ap;
+    const p1 = [sx + R * Math.cos(a1 * Math.PI / 180), sy + R * Math.sin(a1 * Math.PI / 180)];
+    const p2 = [sx + R * Math.cos(a2 * Math.PI / 180), sy + R * Math.sin(a2 * Math.PI / 180)];
+    $('arc').setAttribute('d', ap > 0 ? `M${sx},${sy} L${p1[0]},${p1[1]} A${R},${R} 0 0 1 ${p2[0]},${p2[1]}` : '');
+    const lbl = $('arcLbl');
+    lbl.setAttribute('x', 790); lbl.setAttribute('y', 1150);
+    lbl.style.opacity = seg(lt, 1.4, 1.7);
+    // aylanalar izi
+    let circ = '';
+    const n = Math.floor(seg(lt, 1.6, 4.4) * 4);
+    for (let i = 0; i < n; i++) circ += `<circle cx="${300 + i * 160}" cy="1200" r="36" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="10 9" opacity=".9"/>`;
+    $('circles45').innerHTML = circ;
+  }
+
+  // ---- 3: yumshoq ----
+  {
+    const lt = t - SCENES[3][0];
+    $('xm').setAttribute('transform', `translate(300,1280) scale(${back(seg(lt, 1.0, 1.5))})`);
+    $('vm').setAttribute('transform', `translate(780,1280) scale(${back(seg(lt, 1.8, 2.3))})`);
+    $('hardBrush').style.opacity = lerp(1, 0.55, seg(lt, 1.0, 1.6));
+    const bounce = 1 + 0.06 * Math.sin(seg(lt, 2.3, 3.3) * Math.PI * 2);
+    $('softInner').setAttribute('transform', `translate(-60,0) scale(${0.8 * bounce})`);
+  }
+
+  // ---- 4: til ----
+  {
+    const lt = t - SCENES[4][0];
+    const sweep = seg(lt, 0.8, 3.4);
+    const by = lerp(760, 1250, sweep);
+    const bx = 540 + Math.sin(sweep * Math.PI * 6) * 90;
+    $('b4').setAttribute('transform', `translate(${bx - 90},${by}) rotate(-90) scale(0.9)`);
+    $('b4').style.opacity = seg(lt, 0.5, 0.8) * (1 - seg(lt, 3.6, 3.9));
+    GERMS.forEach((g, i) => {
+      const gone = by > g.y + 20 ? seg(by, g.y + 20, g.y + 120) : 0;
+      const wig = Math.sin(t * 6 + i) * 6;
+      const s = (1 - gone) * back(seg(lt, 0.1 + i * 0.03, 0.5 + i * 0.03));
+      $('g' + i).setAttribute('transform', `translate(${g.x + wig},${g.y}) scale(${Math.max(0, s)})`);
+    });
+    let sp = '';
+    if (lt > 3.4) {
+      const k = seg(lt, 3.4, 3.8);
+      [[420, 820, 1], [670, 900, 1.3], [470, 1150, 0.9], [640, 1180, 1.1], [540, 980, 1.5]].forEach(([x, y, s], i) => {
+        sp += sparkle(x, y, s * back(k) * (1 + 0.1 * Math.sin(t * 8 + i)));
+      });
+    }
+    $('sparkles4').innerHTML = sp;
+  }
+
+  // ---- 5: 3 oy ----
+  {
+    const lt = t - SCENES[5][0];
+    const m = 1 + Math.floor(seg(lt, 0.4, 2.0) * 2.999);
+    $('calNum').textContent = m;
+    $('calNum').setAttribute('fill', m === 3 ? '#ef4444' : '#0b3b3a');
+    const sw = easeInOut(seg(lt, 2.2, 3.0));
+    $('ob').setAttribute('transform', `translate(${lerp(200, -800, sw)},1320) scale(1.3)`);
+    $('ob').style.opacity = 1 - sw;
+    $('nb').setAttribute('transform', `translate(${lerp(1300, 200, sw)},1320) scale(1.3)`);
+  }
+
+  // ---- 6: outro ----
+  {
+    const lt = t - SCENES[6][0];
+    const sc = back(seg(lt, 0.1, 0.7)) * 2.2;
+    const bob = Math.sin(lt * 3) * 8;
+    $('outroToothInner').setAttribute('transform', `translate(540,${870 + bob}) scale(${sc}) translate(-100,-105)`);
+    const wave = Math.sin(lt * 9) * 18;
+    $('waveArm').setAttribute('transform', `rotate(${wave} 155 100)`);
+    $('o1').style.opacity = seg(lt, 0.3, 0.7);
+    $('o1').style.transform = `scale(${lerp(0.8, 1, back(seg(lt, 0.3, 0.8)))})`;
+    $('o2').style.opacity = seg(lt, 0.9, 1.3);
+    $('o2').style.transform = `translateY(${(1 - easeOut(seg(lt, 0.9, 1.4))) * 40}px)`;
+    const btnIn = back(seg(lt, 1.3, 1.8));
+    const click = lt > 2.9 && lt < 3.1 ? 0.92 : 1;
+    $('btn').setAttribute('transform', `translate(540,1520) scale(${btnIn * click})`);
+    const done = lt >= 3.0;
+    $('btnBg').setAttribute('fill', done ? '#e2e8f0' : '#0ea5e9');
+    $('btnTxt').setAttribute('fill', done ? '#0b3b3a' : '#fff');
+    $('btnTxt').textContent = done ? "Obuna bo'ldingiz ✓" : "Obuna bo'lish";
+    $('handle').style.opacity = seg(lt, 1.6, 2.0);
+    // qo'l kursori
+    const hp = easeInOut(seg(lt, 1.9, 2.8));
+    const hx = lerp(1000, 680, hp), hy = lerp(1900, 1540, hp);
+    const press = lt > 2.9 && lt < 3.1 ? 0.88 : 1;
+    $('handG').setAttribute('transform', `translate(${hx},${hy}) scale(${1.4 * press})`);
+    $('handG').style.opacity = seg(lt, 1.9, 2.1) * (1 - seg(lt, 4.0, 4.4));
+  }
+}
+window.render = render;
+render(0.0);
+</script>
+</body>
+</html>

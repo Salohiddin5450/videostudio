@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Bolani stomatologga qachon olib borish kerak?</title>
+<style>
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0369a1; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Nunito', sans-serif; color: #0c4a6e;
+  background: radial-gradient(circle at 50% 30%, #fffbeb 0%, #fef3c7 40%, #bae6fd 100%); }
+#bg { position: absolute; inset: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.pill { position: absolute; top: 150px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  background: #0369a1; color: #fff; font-weight: 800; font-size: 40px; padding: 14px 40px; border-radius: 60px; }
+.num { position: absolute; top: 280px; left: 50%; width: 130px; height: 130px; margin-left: -65px;
+  border-radius: 50%; background: #f59e0b; color: #fff; font-weight: 900; font-size: 78px;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(245,158,11,.45); }
+.title { position: absolute; top: 440px; left: 60px; right: 60px; text-align: center;
+  font-weight: 900; font-size: 86px; line-height: 1.07; color: #0c4a6e; }
+.sub { position: absolute; top: 1440px; left: 80px; right: 80px; text-align: center;
+  font-weight: 700; font-size: 52px; line-height: 1.25; color: #0c4a6e;
+  background: rgba(255,255,255,.82); border-radius: 36px; padding: 28px 36px; }
+.art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.o { color: #f59e0b; }
+.r { color: #dc2626; }
+#dots { position: absolute; top: 1700px; left: 50%; transform: translateX(-50%); display: flex; gap: 22px; }
+#dots div { width: 26px; height: 26px; border-radius: 50%; background: rgba(3,105,161,.25); }
+#dots div.on { background: #0369a1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bg" width="1080" height="1920"></svg>
+
+  <!-- 0. HOOK -->
+  <div class="scene" id="s0">
+    <div class="pill">Ota-onalar uchun</div>
+    <div class="title" id="h1" style="top:290px">Bolani stomatologga</div>
+    <div class="title" id="h2" style="top:400px; font-size:150px; color:#f59e0b">QACHON</div>
+    <div class="title" id="h3" style="top:570px">olib borish kerak?</div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="hookKid"></g><g id="wrong"></g></svg>
+  </div>
+
+  <!-- 1. BIRINCHI KO'RIK -->
+  <div class="scene" id="s1">
+    <div class="num">1</div>
+    <div class="title">Birinchi ko'rik — <span class="o">birinchi tish</span> chiqqanda</div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="art1"></g></svg>
+    <div class="sub">yoki <b>1 yoshgacha</b> — og'riqni kutmang!</div>
+  </div>
+
+  <!-- 2. PASTA -->
+  <div class="scene" id="s2">
+    <div class="num">2</div>
+    <div class="title">Tish chiqishi bilan <span class="o">yuvishni</span> boshlang</div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="art2"></g></svg>
+    <div class="sub">Pasta miqdori: <b>3 yoshgacha</b> guruch donasidek, keyin <b>no'xatdek</b></div>
+  </div>
+
+  <!-- 3. SHISHA -->
+  <div class="scene" id="s3">
+    <div class="num">3</div>
+    <div class="title">Kechasi shishada <span class="r">shirin ichimlik</span> bermang</div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="art3"></g></svg>
+    <div class="sub">Shirin sharbat va sut bilan uxlash tishlarni <b>tez chiritadi</b></div>
+  </div>
+
+  <!-- 4. 6 OY -->
+  <div class="scene" id="s4">
+    <div class="num">4</div>
+    <div class="title">Har <span class="o">6 oyda</span> ko'rikka olib boring</div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="art4"></g></svg>
+    <div class="sub">Shunda bola stomatologdan <b>qo'rqmaydi</b></div>
+  </div>
+
+  <!-- 5. OUTRO -->
+  <div class="scene" id="s5">
+    <svg class="art" viewBox="0 0 1080 1920"><g id="outroTooth"></g></svg>
+    <div class="title" id="o1" style="top:250px; font-size:96px"><span style="color:#0369a1">Fariz</span> stomatologga<br>obuna bo'ling!</div>
+    <div class="sub" id="o2" style="top:1180px; font-size:56px">Foydali kontentlarni<br><b>kuzatib boring</b></div>
+    <svg class="art" viewBox="0 0 1080 1920"><g id="followBtn"></g><g id="hand"></g></svg>
+  </div>
+
+  <div id="dots"><div></div><div></div><div></div><div></div></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// Ovozga qarab tashqaridan o'rnatiladi (window.setTimeline)
+let SCENES = [[0, 8.1], [8.1, 13.2], [13.2, 20.85], [20.85, 27.7], [27.7, 33.5], [33.5, 40]];
+let XATO_AT = 6.7;
+window.setTimeline = (scenes, xato) => { SCENES = scenes; XATO_AT = xato; window.DURATION = Math.ceil(scenes[5][1]); };
+window.DURATION = 40;
+
+const TOOTH = 'M40,30 C40,5 80,0 100,15 C120,0 160,5 160,30 C170,70 160,100 150,130 C143,155 140,200 125,205 C110,210 108,160 100,150 C92,160 90,210 75,205 C60,200 57,155 50,130 C40,100 30,70 40,30 Z';
+function tooth(mood = 'happy', extra = '') {
+  const mouth = mood === 'sad'
+    ? '<path d="M82,114 Q100,100 118,114" stroke="#0c4a6e" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    : '<path d="M78,100 Q100,124 122,100" stroke="#0c4a6e" stroke-width="6" fill="#fff" stroke-linecap="round"/>';
+  return `${extra}<path d="${TOOTH}" fill="#fff" stroke="#cbd5e1" stroke-width="6"/>
+    <path d="M55,40 C60,25 75,22 85,28" stroke="#e0f2fe" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <ellipse cx="66" cy="96" rx="12" ry="7" fill="#fda4af" opacity=".8"/><ellipse cx="134" cy="96" rx="12" ry="7" fill="#fda4af" opacity=".8"/>
+    <ellipse cx="80" cy="72" rx="9" ry="11" fill="#0c4a6e"/><ellipse cx="120" cy="72" rx="9" ry="11" fill="#0c4a6e"/>
+    <circle cx="83" cy="68" r="3" fill="#fff"/><circle cx="123" cy="68" r="3" fill="#fff"/>${mouth}`;
+}
+// bola-tish: kichkina, bantik bilan
+const bow = '<g transform="translate(100,8)"><path d="M0,0 L-34,-20 L-34,20 Z M0,0 L34,-20 L34,20 Z" fill="#f472b6"/><circle r="10" fill="#ec4899"/></g>';
+function brush(color) {
+  let tufts = '';
+  for (let i = 0; i < 7; i++) tufts += `<rect x="${12 + i * 22}" y="-56" width="14" height="56" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>`;
+  return `${tufts}<rect x="0" y="0" width="180" height="34" rx="17" fill="${color}"/><rect x="160" y="6" width="380" height="30" rx="15" fill="${color}"/>`;
+}
+const cross = '<circle r="80" fill="#dc2626"/><path d="M-30,-30 L30,30 M30,-30 L-30,30" stroke="#fff" stroke-width="18" stroke-linecap="round"/>';
+const check = '<circle r="70" fill="#16a34a"/><path d="M-32,2 L-8,26 L34,-22" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+
+// ---- statik chizmalar ----
+$('hookKid').innerHTML = `<g id="kid">${tooth('sad', bow)}</g>
+  <g id="hurt"><path d="M150,40 l20,-30 l5,25 l25,-20" stroke="#dc2626" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+$('wrong').innerHTML = `<g id="wrongG"><rect x="-330" y="-70" width="660" height="140" rx="30" fill="#fff" stroke="#dc2626" stroke-width="10"/>
+  <text y="22" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="62" fill="#0c4a6e">"Tishi og'riganda"</text>
+  <line x1="-300" y1="0" x2="300" y2="0" stroke="#dc2626" stroke-width="12" stroke-linecap="round" id="strike"/>
+  <g transform="translate(300,-80) rotate(12)"><rect x="-120" y="-50" width="240" height="100" rx="20" fill="#dc2626"/>
+  <text y="22" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#fff">XATO!</text></g></g>`;
+
+$('art1').innerHTML = `
+  <g transform="translate(540,1080)">
+    <path d="M-300,40 C-300,-50 300,-50 300,40 L300,200 L-300,200 Z" fill="#fda4af"/>
+    <g id="sprout" transform="translate(-75,-40)"><g transform="scale(0.75)">${tooth('happy')}</g></g>
+    <g id="sparkA"></g>
+  </g>
+  <g id="cake" transform="translate(820,820)">
+    <rect x="-90" y="0" width="180" height="110" rx="20" fill="#f9a8d4"/>
+    <rect x="-90" y="0" width="180" height="30" rx="14" fill="#fff"/>
+    <rect x="-12" y="-70" width="24" height="70" rx="8" fill="#38bdf8"/>
+    <path id="flame" d="M0,-120 C18,-95 14,-78 0,-72 C-14,-78 -18,-95 0,-120 Z" fill="#f59e0b"/>
+    <text x="0" y="90" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="58" fill="#be185d">1</text>
+  </g>`;
+
+$('art2').innerHTML = `
+  <g transform="translate(140,860)">
+    <g transform="scale(0.85)">${brush('#38bdf8')}</g>
+    <ellipse id="rice" cx="75" cy="-60" rx="18" ry="11" fill="#fff" stroke="#22d3ee" stroke-width="5"/>
+    <text x="690" y="-20" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#0369a1">0–3 yosh</text>
+    <text x="690" y="45" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="46" fill="#0c4a6e">guruch donasidek</text>
+  </g>
+  <g transform="translate(140,1200)">
+    <g transform="scale(0.85)">${brush('#f59e0b')}</g>
+    <circle id="pea" cx="75" cy="-80" r="36" fill="#fff" stroke="#22d3ee" stroke-width="6"/>
+    <text x="690" y="-20" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#d97706">3–6 yosh</text>
+    <text x="690" y="45" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="46" fill="#0c4a6e">no'xatdek</text>
+  </g>`;
+
+$('art3').innerHTML = `
+  <g id="night">
+    <circle cx="830" cy="740" r="70" fill="#fde68a"/><circle cx="860" cy="720" r="62" fill="#fef3c7"/>
+    <path id="star1" transform="translate(250,760)" d="M0,-24 L6,-6 L24,0 L6,6 L0,24 L-6,6 L-24,0 L-6,-6 Z" fill="#fbbf24"/>
+    <path id="star2" transform="translate(330,880)" d="M0,-18 L5,-5 L18,0 L5,5 L0,18 L-5,5 L-18,0 L-5,-5 Z" fill="#fbbf24"/>
+  </g>
+  <g id="bottle" transform="translate(540,1050)">
+    <path d="M-30,-300 C-30,-340 30,-340 30,-300 L40,-250 L-40,-250 Z" fill="#fca5a5"/>
+    <rect x="-70" y="-250" width="140" height="30" rx="10" fill="#38bdf8"/>
+    <rect x="-90" y="-220" width="180" height="330" rx="50" fill="#fff" stroke="#cbd5e1" stroke-width="8" opacity=".95"/>
+    <rect id="juice" x="-80" y="-120" width="160" height="220" rx="42" fill="#fb923c"/>
+    <g id="sugar"></g>
+  </g>
+  <g id="x3" transform="translate(720,1100)">${cross}</g>`;
+
+$('art4').innerHTML = `
+  <g transform="translate(360,920)">
+    <rect x="-180" y="-160" width="360" height="330" rx="32" fill="#fff" stroke="#cbd5e1" stroke-width="8"/>
+    <rect x="-180" y="-160" width="360" height="90" rx="32" fill="#0369a1"/><rect x="-180" y="-110" width="360" height="40" fill="#0369a1"/>
+    <circle cx="-100" cy="-160" r="15" fill="#334155"/><circle cx="100" cy="-160" r="15" fill="#334155"/>
+    <text x="0" y="-95" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="48" fill="#fff">OY</text>
+    <text id="cal" x="0" y="110" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="180" fill="#0c4a6e">1</text>
+  </g>
+  <g id="happyKid" transform="translate(780,920)"><g transform="scale(1.3) translate(-100,-105)">${tooth('happy', bow)}</g></g>
+  <g id="v4" transform="translate(880,1140)">${check}</g>`;
+
+$('outroTooth').innerHTML = `<g id="outroInner">
+  <g id="waveArm"><path d="M155,100 Q190,80 200,45" stroke="#e2e8f0" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="200" cy="40" r="13" fill="#fff" stroke="#e2e8f0" stroke-width="4"/></g>
+  <path d="M45,105 Q15,120 10,150" stroke="#e2e8f0" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="10" cy="155" r="13" fill="#fff" stroke="#e2e8f0" stroke-width="4"/>
+  ${tooth('happy')}</g>
+  <g id="outroKid">${tooth('happy', bow)}</g>`;
+$('followBtn').innerHTML = `<g id="btn" transform="translate(540,1520)">
+    <rect id="btnBg" x="-300" y="-75" width="600" height="150" rx="75" fill="#0369a1"/>
+    <text id="btnTxt" x="0" y="22" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="62" fill="#fff">Obuna bo'lish</text></g>
+  <text id="handle" x="540" y="1740" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="64" fill="#0369a1">@dr.fariizz</text>`;
+$('hand').innerHTML = `<g id="handG"><path d="M0,0 L0,90 L22,70 L40,110 L58,102 L40,62 L70,62 Z" fill="#fff" stroke="#0c4a6e" stroke-width="6" stroke-linejoin="round"/></g>`;
+
+// fon: bulut va yulduzchalar
+const BG = [];
+for (let i = 0; i < 14; i++) BG.push({ x: (i * 197) % 1080, sp: 25 + (i * 11) % 40, off: (i * 271) % 1920, k: i % 2, s: 0.6 + (i % 4) * 0.2 });
+$('bg').innerHTML = BG.map((b, i) => b.k
+  ? `<path id="b${i}" d="M-40,10 C-40,-10 -20,-20 -5,-12 C0,-30 30,-30 35,-10 C50,-12 55,10 40,14 Z" fill="#fff" opacity=".7"/>`
+  : `<circle id="b${i}" r="14" fill="#fde68a" opacity=".6"/>`).join('');
+
+function alpha(t, i) {
+  const [a, b] = SCENES[i], f = 0.3;
+  if (t < a || t > b) return 0;
+  return Math.min(seg(t, a, a + f), i === SCENES.length - 1 ? 1 : 1 - seg(t, b - f, b));
+}
+
+function render(t) {
+  BG.forEach((b, i) => {
+    const y = 1960 - ((b.off + t * b.sp) % 2000);
+    $('b' + i).setAttribute('transform', `translate(${b.x + Math.sin(t * 0.6 + i) * 30},${y}) scale(${b.s * 1.6})`);
+  });
+  for (let i = 0; i < SCENES.length; i++) $('s' + i).style.opacity = alpha(t, i);
+  const act = SCENES.findIndex(([a, b]) => t >= a && t < b);
+  document.querySelectorAll('#dots div').forEach((d, i) => d.className = (act >= 1 && act <= 4 && i <= act - 1) ? 'on' : '');
+  $('dots').style.opacity = (act >= 1 && act <= 4) ? 1 : 0;
+
+  // HOOK
+  {
+    const lt = t;
+    $('h1').style.opacity = seg(lt, 0.1, 0.4);
+    $('h1').style.transform = `translateY(${(1 - easeOut(seg(lt, 0.1, 0.5))) * 60}px)`;
+    const s2 = seg(lt, 0.4, 0.75);
+    $('h2').style.opacity = s2 > 0 ? 1 : 0;
+    $('h2').style.transform = `scale(${lerp(2.2, 1, easeOut(s2))})`;
+    $('h3').style.opacity = seg(lt, 0.8, 1.1);
+    const sc = back(seg(lt, 0.3, 0.9)) * 2.6;
+    const shake = lt > 1.5 && lt < XATO_AT ? Math.sin(lt * 40) * 4 : 0;
+    $('kid').setAttribute('transform', `translate(540,${1020}) rotate(${shake}) scale(${sc}) translate(-100,-105)`);
+    $('hurt').setAttribute('transform', `translate(540,1020) scale(${sc}) translate(-100,-105)`);
+    $('hurt').style.opacity = lt > 1.5 && lt < XATO_AT ? (Math.sin(lt * 10) > 0 ? 1 : 0.3) : 0;
+    const w = seg(lt, 3.9, 4.3);
+    $('wrongG').setAttribute('transform', `translate(540,1480) scale(${back(w)})`);
+    $('strike').setAttribute('x2', lerp(-300, 300, easeOut(seg(lt, XATO_AT, XATO_AT + 0.3))));
+    $('strike').style.opacity = lt >= XATO_AT ? 1 : 0;
+    $('wrongG').lastElementChild.style.opacity = lt >= XATO_AT ? 1 : 0;
+  }
+
+  // 1
+  {
+    const lt = t - SCENES[1][0];
+    const g = easeOut(seg(lt, 1.6, 2.6));
+    $('sprout').setAttribute('transform', `translate(-75,${lerp(80, -120, g)})`);
+    $('sparkA').innerHTML = lt > 2.6 ? [[-150, -150], [150, -170], [0, -260]].map(([x, y], i) =>
+      `<path transform="translate(${x},${y}) scale(${back(seg(lt, 2.6 + i * .1, 3.0 + i * .1)) * (1 + .1 * Math.sin(t * 8 + i))})" d="M0,-30 L7,-7 L30,0 L7,7 L0,30 L-7,7 L-30,0 L-7,-7 Z" fill="#fbbf24"/>`).join('') : '';
+    $('cake').setAttribute('transform', `translate(820,840) scale(${back(seg(lt, 3.6, 4.0))})`);
+    $('flame').setAttribute('transform', `scale(${1 + 0.12 * Math.sin(t * 14)},1)`);
+  }
+
+  // 2
+  {
+    const lt = t - SCENES[2][0];
+    const rs = back(seg(lt, 4.4, 4.8));
+    $('rice').setAttribute('rx', 18 * rs); $('rice').setAttribute('ry', 11 * rs);
+    $('pea').setAttribute('r', 36 * back(seg(lt, 6.3, 6.7)));
+  }
+
+  // 3
+  {
+    const lt = t - SCENES[3][0];
+    $('bottle').setAttribute('transform', `translate(540,1050) rotate(${Math.sin(t * 2) * 4}) scale(${back(seg(lt, 0.2, 0.7))})`);
+    $('star1').setAttribute('transform', `translate(250,760) scale(${1 + .25 * Math.sin(t * 5)})`);
+    $('star2').setAttribute('transform', `translate(330,880) scale(${1 + .25 * Math.sin(t * 5 + 2)})`);
+    let s = '';
+    for (let i = 0; i < 8; i++) {
+      const y = -60 + ((i * 37 + t * 60) % 150);
+      s += `<rect x="${-55 + (i * 23) % 110}" y="${y}" width="16" height="16" rx="3" fill="#fff" opacity=".85" transform="rotate(${t * 90 + i * 40} ${-47 + (i * 23) % 110} ${y + 8})"/>`;
+    }
+    $('sugar').innerHTML = s;
+    $('x3').setAttribute('transform', `translate(760,1150) scale(${back(seg(lt, 3.7, 4.1))})`);
+  }
+
+  // 4
+  {
+    const lt = t - SCENES[4][0];
+    const m = 1 + Math.floor(seg(lt, 0.3, 1.6) * 5.999);
+    $('cal').textContent = m;
+    $('cal').setAttribute('fill', m === 6 ? '#16a34a' : '#0c4a6e');
+    $('happyKid').setAttribute('transform', `translate(780,${920 + Math.sin(t * 4) * 12})`);
+    $('v4').setAttribute('transform', `translate(880,1150) scale(${back(seg(lt, 4.5, 4.9))})`);
+  }
+
+  // OUTRO
+  {
+    const lt = t - SCENES[5][0];
+    const sc = back(seg(lt, 0.1, 0.7)) * 1.9;
+    $('outroInner').setAttribute('transform', `translate(470,${880 + Math.sin(lt * 3) * 8}) scale(${sc}) translate(-100,-105)`);
+    $('outroKid').setAttribute('transform', `translate(720,${960 + Math.sin(lt * 3 + 1) * 10}) scale(${back(seg(lt, 0.3, 0.9)) * 1.1}) translate(-100,-105)`);
+    $('waveArm').setAttribute('transform', `rotate(${Math.sin(lt * 9) * 18} 155 100)`);
+    $('o1').style.opacity = seg(lt, 0.2, 0.6);
+    $('o1').style.transform = `scale(${lerp(0.8, 1, back(seg(lt, 0.2, 0.7)))})`;
+    $('o2').style.opacity = seg(lt, 0.9, 1.3);
+    const click = lt > 2.9 && lt < 3.1 ? 0.92 : 1;
+    $('btn').setAttribute('transform', `translate(540,1520) scale(${back(seg(lt, 1.3, 1.8)) * click})`);
+    const done = lt >= 3.0;
+    $('btnBg').setAttribute('fill', done ? '#e2e8f0' : '#0369a1');
+    $('btnTxt').setAttribute('fill', done ? '#0c4a6e' : '#fff');
+    $('btnTxt').textContent = done ? "Obuna bo'ldingiz ✓" : "Obuna bo'lish";
+    $('handle').style.opacity = seg(lt, 1.6, 2.0);
+    const hp = easeInOut(seg(lt, 1.9, 2.8));
+    const press = lt > 2.9 && lt < 3.1 ? 0.88 : 1;
+    $('handG').setAttribute('transform', `translate(${lerp(1000, 680, hp)},${lerp(1900, 1540, hp)}) scale(${1.4 * press})`);
+    $('handG').style.opacity = seg(lt, 1.9, 2.1) * (1 - seg(lt, 4.0, 4.4));
+  }
+}
+window.render = render;
+render(0);
+</script>
+</body>
+</html>

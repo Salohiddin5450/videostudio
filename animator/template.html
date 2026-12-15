@@ -8,7 +8,7 @@
 @font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2)}
 @font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
 @font-face{font-family:B;src:url(fonts/bebas-neue-latin-400-normal.woff2)}
-:root{--bg:#0d0d0f;--fg:#f4efe6;--mut:#9a948a;--acc:#ffb23f;--acc2:#ff5d3a}
+:root{--bg:#0d0d0f;--fg:#f4efe6;--mut:#9a948a;--acc:var(--acc);--acc2:#ff5d3a}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 body{font-family:M,sans-serif;color:var(--fg)}
@@ -84,7 +84,7 @@ body{font-family:M,sans-serif;color:var(--fg)}
 .ph-it .chk{color:#0a84ff;font:900 34px M}
 .ph-hl{position:absolute;inset:0;background:var(--acc);opacity:0;mix-blend-mode:screen}
 .ph-it.hl{animation-name:hlrow}
-@keyframes hlrow{0%{background:transparent}100%{background:#ffb23f;color:#111;font-weight:700}}
+@keyframes hlrow{0%{background:transparent}100%{background:var(--acc);color:#111;font-weight:700}}
 .ph-it.hl .r{color:#3a2a10}
 .sw{width:84px;height:50px;border-radius:26px;background:#39393d;position:relative;flex:none}
 .sw i{position:absolute;top:4px;left:4px;width:42px;height:42px;border-radius:50%;background:#fff}
@@ -100,6 +100,15 @@ body{font-family:M,sans-serif;color:var(--fg)}
 .rays{transform-origin:260px 260px;animation-name:spin;animation-timing-function:linear}
 .pulse{transform-origin:260px 260px;animation-name:pulse;animation-iteration-count:3;animation-direction:alternate;animation-timing-function:ease-in-out}
 @keyframes pulse{from{transform:scale(1.15)}to{transform:scale(.92)}}
+#bokeh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--acc) 0%,transparent 70%);opacity:.0;filter:blur(6px);animation-name:drift;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(.8);opacity:.05}50%{opacity:.14}100%{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:.08}}
+#leak{position:absolute;inset:-20%;background:conic-gradient(from 0deg at 30% 20%,transparent 0deg,var(--acc2) 40deg,transparent 90deg,transparent 360deg);opacity:.0;mix-blend-mode:screen;filter:blur(80px);animation:leak 9s ease-in-out infinite alternate}
+@keyframes leak{0%{opacity:.04;transform:rotate(0)}100%{opacity:.16;transform:rotate(40deg)}}
+.w{display:inline-block;margin-right:.18em}
+.wpop{animation-name:wpop;animation-duration:.45s}
+@keyframes wpop{0%{opacity:0;transform:translateY(40px) scale(.7) rotate(-4deg);filter:blur(8px)}70%{transform:translateY(-6px) scale(1.05)}100%{opacity:1;transform:none;filter:none}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:overlay}
 .t-cta .mid{font-size:66px}
 .t-cta .btn{display:inline-flex;align-items:center;gap:24px;font:900 54px M;padding:30px 44px;border:5px solid var(--fg);border-radius:80px;margin-top:30px;align-self:flex-start}
 .t-cta .btn.f{background:var(--acc);border-color:var(--acc);color:#111}
@@ -109,10 +118,12 @@ body{font-family:M,sans-serif;color:var(--fg)}
 </head>
 <body>
 <div id="stage">
+  <div id="leak"></div><div id="bokeh"></div>
   <div id="frame"><i></i><i></i><i></i><i></i></div>
   <div id="rec"><b></b>REC</div><div id="tc">00:00:00</div>
   <div id="prog"><div></div></div>
   <div id="scenes"></div>
+  <div class="flash" id="flash"></div>
   <div id="handle">@<span>salohiddin</span>.photo</div>
 </div>
 <script>
@@ -125,43 +136,57 @@ const icons = {
     <g class="a spin" style="--d:${d};animation-duration:8s">
       ${[0,60,120,180,240,300].map(r=>`<path transform="rotate(${r} 260 260)" d="M260 45 L445 152 L330 230 Z" fill="#2c2720" stroke="#0d0d0f" stroke-width="6"/>`).join('')}
     </g>
-    <circle class="a iris" style="--d:${d};animation-duration:1.8s" cx="260" cy="260" r="120" fill="#ffb23f" fill-opacity=".9"/>
+    <circle class="a iris" style="--d:${d};animation-duration:1.8s" cx="260" cy="260" r="120" fill="var(--acc)" fill-opacity=".9"/>
     <circle cx="260" cy="260" r="40" fill="#0d0d0f"/></svg>`,
   shutter: d => `<svg class="icon" viewBox="0 0 520 520">
     <circle cx="260" cy="280" r="220" fill="#1a1712" stroke="#f4efe6" stroke-opacity=".3" stroke-width="6"/>
     <rect x="220" y="20" width="80" height="40" rx="8" fill="#f4efe6" fill-opacity=".5"/>
     ${Array.from({length:12},(_,i)=>`<line transform="rotate(${i*30} 260 280)" x1="260" y1="80" x2="260" y2="${i%3?110:130}" stroke="#f4efe6" stroke-width="8" stroke-opacity=".6"/>`).join('')}
-    <g class="a hand" style="--d:${d};animation-duration:2.4s"><line x1="260" y1="280" x2="260" y2="110" stroke="#ffb23f" stroke-width="14" stroke-linecap="round"/></g>
-    <circle cx="260" cy="280" r="22" fill="#ffb23f"/></svg>`,
+    <g class="a hand" style="--d:${d};animation-duration:2.4s"><line x1="260" y1="280" x2="260" y2="110" stroke="var(--acc)" stroke-width="14" stroke-linecap="round"/></g>
+    <circle cx="260" cy="280" r="22" fill="var(--acc)"/></svg>`,
   sun: d => `<svg class="icon" viewBox="0 0 520 520">
-    <g class="a rays" style="--d:${d};animation-duration:10s">${Array.from({length:12},(_,i)=>`<rect transform="rotate(${i*30} 260 260)" x="248" y="20" width="24" height="80" rx="12" fill="#ffb23f"/>`).join('')}</g>
-    <circle class="a pulse" style="--d:${d};animation-duration:1.2s" cx="260" cy="260" r="120" fill="#ffb23f"/></svg>`,
+    <g class="a rays" style="--d:${d};animation-duration:10s">${Array.from({length:12},(_,i)=>`<rect transform="rotate(${i*30} 260 260)" x="248" y="20" width="24" height="80" rx="12" fill="var(--acc)"/>`).join('')}</g>
+    <circle class="a pulse" style="--d:${d};animation-duration:1.2s" cx="260" cy="260" r="120" fill="var(--acc)"/></svg>`,
   moon: d => `<svg class="icon" viewBox="0 0 520 520">
     ${Array.from({length:14},(_,i)=>`<circle class="a fade" style="--d:${d+(i%7)*.2};animation-duration:.6s" cx="${40+(i*131)%440}" cy="${40+(i*89)%440}" r="${4+i%4}" fill="#f4efe6"/>`).join('')}
     <g class="a pop" style="--d:${d}"><circle cx="260" cy="260" r="160" fill="#f4efe6"/><circle cx="330" cy="210" r="150" fill="#14110d"/></g></svg>`,
   focus: d => `<svg class="icon" viewBox="0 0 520 520">
     <rect x="20" y="20" width="480" height="480" rx="40" fill="#1a1712"/>
-    <g class="a pulse" style="--d:${d};animation-duration:.5s" fill="none" stroke="#ffb23f" stroke-width="12">
+    <g class="a pulse" style="--d:${d};animation-duration:.5s" fill="none" stroke="var(--acc)" stroke-width="12">
       <path d="M140 200V140h60M320 140h60v60M380 320v60h-60M200 380h-60v-60"/></g>
-    <circle cx="260" cy="260" r="10" fill="#ffb23f"/>
-    <g class="a pop" style="--d:${d+1.4}"><rect x="120" y="420" width="280" height="56" rx="10" fill="#ffb23f"/>
+    <circle cx="260" cy="260" r="10" fill="var(--acc)"/>
+    <g class="a pop" style="--d:${d+1.4}"><rect x="120" y="420" width="280" height="56" rx="10" fill="var(--acc)"/>
     <text x="260" y="462" text-anchor="middle" font-family="M" font-weight="900" font-size="32" fill="#111">AE/AF LOCK</text></g></svg>`,
   lens: d => `<svg class="icon" viewBox="0 0 520 520">
     <rect x="60" y="60" width="400" height="400" rx="90" fill="#2b2b2e"/>
-    ${[[175,175,'.5'],[345,175,'1x'],[175,345,'2'],[345,345,'']].map(([x,y,l],i)=>l?`<g><circle cx="${x}" cy="${y}" r="72" fill="#0d0d0f" stroke="${l=='1x'?'#ffb23f':'#555'}" stroke-width="${l=='1x'?12:6}" class="${l=='1x'?'a pulse':''}" style="--d:${d};animation-duration:.6s;transform-origin:${x}px ${y}px"/><text x="${x}" y="${y+14}" text-anchor="middle" font-family="M" font-weight="900" font-size="40" fill="${l=='1x'?'#ffb23f':'#888'}">${l}</text></g>`:`<circle cx="${x}" cy="${y}" r="22" fill="#555"/>`).join('')}</svg>`,
+    ${[[175,175,'.5'],[345,175,'1x'],[175,345,'2'],[345,345,'']].map(([x,y,l],i)=>l?`<g><circle cx="${x}" cy="${y}" r="72" fill="#0d0d0f" stroke="${l=='1x'?'var(--acc)':'#555'}" stroke-width="${l=='1x'?12:6}" class="${l=='1x'?'a pulse':''}" style="--d:${d};animation-duration:.6s;transform-origin:${x}px ${y}px"/><text x="${x}" y="${y+14}" text-anchor="middle" font-family="M" font-weight="900" font-size="40" fill="${l=='1x'?'var(--acc)':'#888'}">${l}</text></g>`:`<circle cx="${x}" cy="${y}" r="22" fill="#555"/>`).join('')}</svg>`,
   iso: d => `<svg class="icon" viewBox="0 0 520 520">
     <rect x="30" y="30" width="460" height="460" rx="24" fill="#1a1712" stroke="#f4efe6" stroke-opacity=".3" stroke-width="6"/>
     <g class="grain">${Array.from({length:160},(_,i)=>{const x=50+((i*97)%420),y=50+((i*53+i*i*7)%420);return `<circle class="a" style="--d:${d+ (i%8)*0.25};animation-duration:.5s" cx="${x}" cy="${y}" r="${3+(i%4)}" fill="#f4efe6"/>`}).join('')}</g>
-    <text x="260" y="300" text-anchor="middle" font-family="B" font-size="150" fill="#ffb23f">ISO</text></svg>`
+    <text x="260" y="300" text-anchor="middle" font-family="B" font-size="150" fill="var(--acc)">ISO</text></svg>`
 };
 
+// split text into words but keep <em>..</em> groups intact
+function words(l){ return l.match(/<em>.*?<\/em>|[^\s]+/g) || [l]; }
+const THEMES = [
+  {acc:'#ffb23f',acc2:'#ff5d3a'}, {acc:'#3fd0ff',acc2:'#7a5cff'}, {acc:'#b6ff3f',acc2:'#16c79a'},
+  {acc:'#ff4f8b',acc2:'#ffb23f'}, {acc:'#c9a2ff',acc2:'#3f8cff'}
+];
+function hash(str){let h=0;for(const c of str)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);}
+function buildBokeh(seed){
+  const b=document.getElementById('bokeh'); let r=seed;
+  const rnd=()=>{r=(r*1103515245+12345)&0x7fffffff;return r/0x7fffffff;};
+  for(let i=0;i<14;i++){const e=document.createElement('i');const sz=120+rnd()*320;
+    e.style.cssText=`width:${sz}px;height:${sz}px;left:${rnd()*1000-100}px;top:${rnd()*1800}px;--dx:${rnd()*240-120}px;--dy:${rnd()*300-150}px;animation-duration:${5+rnd()*6}s;animation-delay:${-rnd()*6}s`;
+    b.appendChild(e);}
+}
 function sceneHTML(s){
   const L = s.lines || [];
   switch(s.type){
     case 'hook': return `
       ${s.kicker?`<div class="kicker a up" style="--d:.1">${s.kicker}</div>`:''}
-      ${L.map((l,i)=>`<div class="big a up" style="--d:${.2+i*.25}">${l}</div>`).join('')}
-      ${s.sub?`<div class="sub a up" style="--d:${.4+L.length*.25}">${s.sub}</div>`:''}`;
+      ${(()=>{let k=0;return L.map(l=>`<div class="big">${words(l).map(w=>`<span class="w a wpop" style="--d:${.2+(k++)*.16}">${w}</span>`).join('')}</div>`).join('')})()}
+      ${s.sub?`<div class="sub a up" style="--d:${.5+L.join(' ').split(' ').length*.16}">${s.sub}</div>`:''}`;
     case 'title': return `
       <div class="kicker a up" style="--d:.1">${s.kicker||''}</div>
       ${L.map((l,i)=>`<div class="big a up" style="--d:${.25+i*.2}">${l}</div>`).join('')}
@@ -170,7 +195,7 @@ function sceneHTML(s){
         <text class="a fade" style="--d:1.4" x="380" y="45" text-anchor="middle">${s.triangle[0]}</text>
         <text class="a fade" style="--d:1.7" x="60" y="655" text-anchor="start">${s.triangle[1]}</text>
         <text class="a fade" style="--d:2.0" x="700" y="655" text-anchor="end">${s.triangle[2]}</text>
-        <text class="a pop" style="--d:2.4;fill:#ffb23f;transform-origin:380px 420px" x="380" y="440" text-anchor="middle">${s.triangle[3]||""}</text></svg>`:''}
+        <text class="a pop" style="--d:2.4;fill:var(--acc);transform-origin:380px 420px" x="380" y="440" text-anchor="middle">${s.triangle[3]||""}</text></svg>`:''}
       ${s.sub?`<div class="sub a up" style="--d:.9">${s.sub}</div>`:''}`;
     case 'tip': return `
       <div class="tiphead"><div class="tipnum a pop" style="--d:.05">${s.num}</div>
@@ -207,17 +232,22 @@ function sceneHTML(s){
 let timeline = [], TOTAL = 0;
 function build(ep){
   const root = document.getElementById('scenes');
+  const seed = hash(ep.title||'');
+  const th = ep.theme!=null ? THEMES[ep.theme%THEMES.length] : THEMES[seed%THEMES.length];
+  document.documentElement.style.setProperty('--acc', th.acc);
+  document.documentElement.style.setProperty('--acc2', th.acc2);
+  buildBokeh(seed);
   let t = 0;
   ep.scenes.forEach(s=>{
     const el = document.createElement('div');
     el.className = 'scene t-' + s.type;
-    el.innerHTML = sceneHTML(s);
+    el.innerHTML = sceneHTML(s).replaceAll('"var(--acc)"', `"${th.acc}"`); // SVG attributes can't read CSS vars
     root.appendChild(el);
     el.querySelectorAll('.a').forEach(a=>{
       const d = parseFloat(a.style.getPropertyValue('--d')||0);
       a.style.animationDelay = (t + d) + 's';
     });
-    timeline.push({el, start:t, end:t+s.dur});
+    timeline.push({el, start:t, end:t+s.dur, tr: timeline.length%3});
     t += s.dur;
   });
   TOTAL = t;
@@ -225,16 +255,26 @@ function build(ep){
 function fmt(t){const s=Math.floor(t),f=Math.floor((t-s)*30);return `00:${String(s).padStart(2,'0')}:${String(f).padStart(2,'0')}`}
 window.render = function(t){
   document.getAnimations().forEach(a=>{a.pause();a.currentTime = t*1000});
-  timeline.forEach(({el,start,end})=>{
-    let o = 0;
+  let flash = 0;
+  timeline.forEach(({el,start,end,tr})=>{
+    let o = 0, inP = 1, outP = 1;
     if(t>=start && t<end){
-      o = Math.min(1,(t-start)/FADE, (end-t)/FADE);
-      if(start===0) o = Math.min(1,(end-t)/FADE);
-      if(end===TOTAL) o = Math.min(1,(t-start)/FADE);
+      inP = start===0 ? 1 : Math.min(1,(t-start)/FADE);
+      outP = end===TOTAL ? 1 : Math.min(1,(end-t)/FADE);
+      o = Math.min(inP,outP);
+      if(start>0 && t-start<0.12) flash = Math.max(flash, 0.35*(1-(t-start)/0.12));
     }
-    el.style.opacity = o;
-    el.style.transform = `scale(${1 + 0.03*Math.max(0,Math.min(1,(t-start)/(end-start)))})`;
+    const ease = x=>1-Math.pow(1-x,3);
+    const k = 1-ease(Math.min(inP,outP)); // 0 = settled, 1 = fully transitioning
+    const dir = inP<outP ? 1 : -1;          // entering vs leaving
+    const zoom = 1 + 0.03*Math.max(0,Math.min(1,(t-start)/(end-start)));
+    let tf = `scale(${zoom})`, flt = 'none';
+    if(tr===0){ tf = `scale(${zoom*(1+0.18*k*dir)})`; flt = `blur(${18*k}px)`; }          // zoom + blur
+    else if(tr===1){ tf = `translateX(${dir*160*k}px) scale(${zoom})`; flt = `blur(${8*k}px)`; } // swipe
+    else { tf = `translateY(${dir*140*k}px) scale(${zoom})`; }                              // rise
+    el.style.opacity = o; el.style.transform = tf; el.style.filter = flt;
   });
+  document.getElementById('flash').style.opacity = flash;
   document.querySelector('#prog div').style.width = (100*t/TOTAL)+'%';
   document.getElementById('tc').textContent = fmt(t);
 };

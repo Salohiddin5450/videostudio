@@ -18,11 +18,14 @@ async function call(method, body) {
 }
 
 async function chatId() {
-  if (process.env.TELEGRAM_CHAT_ID) return process.env.TELEGRAM_CHAT_ID;
-  const ups = await call('getUpdates', { limit: 100 });
-  const last = ups.reverse().find(u => (u.message || u.channel_post));
-  if (!last) throw new Error('Chat topilmadi: botga Telegram\'da /start yozing yoki TELEGRAM_CHAT_ID secretini qo\'shing');
-  return (last.message || last.channel_post).chat.id;
+  if (process.env.TELEGRAM_CHAT_ID) return { id: process.env.TELEGRAM_CHAT_ID, found: false };
+  // Secret yo'q bo'lsa: bot qo'shilgan guruhni (yoki botga yozgan chatni) getUpdates'dan topamiz.
+  const ups = await call('getUpdates', { limit: 100, allowed_updates: ['message', 'my_chat_member', 'channel_post'] });
+  const chats = ups.map(u => (u.my_chat_member || u.message || u.channel_post || {}).chat).filter(Boolean);
+  const group = chats.reverse().find(c => c.type === 'group' || c.type === 'supergroup');
+  const chat = group || chats[0];
+  if (!chat) throw new Error("Chat topilmadi: botni yopiq guruhga qo'shing va guruhga bitta xabar yozing, yoki TELEGRAM_CHAT_ID secretini qo'shing");
+  return { id: chat.id, found: true };
 }
 
 (async () => {
@@ -30,7 +33,12 @@ async function chatId() {
     .split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
   const today = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); // Asia/Tashkent = UTC+5
   const day = Math.max(0, Math.round((Date.parse(today) - Date.parse(START)) / 864e5));
-  const chat = await chatId();
+  const c = await chatId();
+  const chat = c.id;
+  if (c.found) {
+    console.log(`Topilgan chat ID: ${chat}`);
+    await call('sendMessage', { chat_id: chat, text: `✅ Bot ulandi. Bu guruh ID si: ${chat}\nUni GitHub'da TELEGRAM_CHAT_ID secreti sifatida saqlang — shunda har kuni aniq shu guruhga keladi.` });
+  }
   const name = process.env.EPISODE || queue[day];
   if (!name) {
     await call('sendMessage', { chat_id: chat, text: `⚠️ Rolik navbati tugadi (${queue.length} ta). Claude'dan yangi darslar so'rang — animator/episodes ga qo'shib, queue.txt ni to'ldiradi.` });

@@ -191,16 +191,18 @@ Brauzerda ko'rish: `animator/template.html?ep=episodes/01-ekspozitsiya.json`
 
 ---
 
-## 7. Har kuni 08:00 da Telegram'ga rolik (avtomatik)
+## 7. Har kuni 08:00 da yopiq Telegram guruhiga rolik (avtomatik)
 
-GitHub Actions har kuni **08:00 (Toshkent)** da `animator/queue.txt` dagi navbatdagi darsni render qiladi. Keyin uni Telegram botingizga yuboradi: avval video, keyin alohida xabarda tayyor caption (nusxalab Instagram'ga qo'yasiz).
+GitHub Actions har kuni **08:00 (Toshkent)** da `animator/queue.txt` dagi navbatdagi darsni render qiladi. Har kuni rang mavzusi va fon musiqasi almashadi. Tayyor rolik yopiq guruhingizga yuboriladi: avval musiqali video, keyin alohida xabarda caption (nusxalab Instagram'ga qo'yasiz).
 
 **Bir martalik sozlash:**
-1. Telegram'da **@BotFather** → `/newbot` → bot nomini bering → **token**ni nusxalang.
-2. O'z botingizni oching va **/start** yozing (bot sizning chatingizni shu orqali topadi).
+1. Telegram'da **@BotFather** → `/newbot` → **token**ni nusxalang.
+2. Telegram'da **yangi guruh** oching (masalan "Salohiddin — kunlik rolik"), yopiq qoldiring, botni a'zo qilib qo'shing va guruhga istalgan **bitta xabar** yozing.
 3. GitHub: repo → **Settings → Secrets and variables → Actions → New repository secret**
    - Name: `TELEGRAM_BOT_TOKEN`, Value: tokeningiz.
-   - *(ixtiyoriy)* `TELEGRAM_CHAT_ID` — kanal yoki guruhga yuborish kerak bo'lsa.
-4. Sinash: **Actions → "Kunlik rolik → Telegram" → Run workflow**. 2–3 daqiqada video keladi.
+4. Sinash: **Actions → "Kunlik rolik → Telegram" → Run workflow**. Bot guruhni o'zi topadi va guruh ID sini yozib yuboradi.
+5. O'sha ID ni `TELEGRAM_CHAT_ID` secreti qilib saqlang (Telegram eski xabarlarni 24 soatdan keyin unutadi, shuning uchun ID kerak).
+
+**Musiqa:** `animator/music/` dagi 4 ta AI trek (future bass, lo-fi, synthwave, trap) — mualliflik muammosi yo'q. Instagram'da trend audio qo'ysangiz, uni video ustiga qo'shing yoki asl ovozni o'chiring.
 
 **Navbat:** 16 ta dars (16-dekabrdan boshlab). Tugaganda bot ogohlantiradi — Claude'dan yangi darslar so'rang.

@@ -96,10 +96,10 @@ const back = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x 
 const lerp = (a, b, x) => a + (b - a) * x;
 
 // Ovozga qarab tashqaridan o'rnatiladi (window.setTimeline)
-let SCENES = [[0, 8.1], [8.1, 13.2], [13.2, 20.85], [20.85, 27.7], [27.7, 33.5], [33.5, 40]];
-let XATO_AT = 6.7;
+let SCENES = [[0, 7.05], [7.05, 11.6], [11.6, 18.05], [18.05, 24.1], [24.1, 29.4], [29.4, 36]];
+let XATO_AT = 6.1;
 window.setTimeline = (scenes, xato) => { SCENES = scenes; XATO_AT = xato; window.DURATION = Math.ceil(scenes[5][1]); };
-window.DURATION = 40;
+window.DURATION = 36;
 
 const TOOTH = 'M40,30 C40,5 80,0 100,15 C120,0 160,5 160,30 C170,70 160,100 150,130 C143,155 140,200 125,205 C110,210 108,160 100,150 C92,160 90,210 75,205 C60,200 57,155 50,130 C40,100 30,70 40,30 Z';
 function tooth(mood = 'happy', extra = '') {
@@ -233,7 +233,7 @@ function render(t) {
     $('kid').setAttribute('transform', `translate(540,${1020}) rotate(${shake}) scale(${sc}) translate(-100,-105)`);
     $('hurt').setAttribute('transform', `translate(540,1020) scale(${sc}) translate(-100,-105)`);
     $('hurt').style.opacity = lt > 1.5 && lt < XATO_AT ? (Math.sin(lt * 10) > 0 ? 1 : 0.3) : 0;
-    const w = seg(lt, 3.9, 4.3);
+    const w = seg(lt, 3.5, 3.9);
     $('wrongG').setAttribute('transform', `translate(540,1480) scale(${back(w)})`);
     $('strike').setAttribute('x2', lerp(-300, 300, easeOut(seg(lt, XATO_AT, XATO_AT + 0.3))));
     $('strike').style.opacity = lt >= XATO_AT ? 1 : 0;
@@ -243,20 +243,20 @@ function render(t) {
   // 1
   {
     const lt = t - SCENES[1][0];
-    const g = easeOut(seg(lt, 1.6, 2.6));
+    const g = easeOut(seg(lt, 1.7, 2.5));
     $('sprout').setAttribute('transform', `translate(-75,${lerp(80, -120, g)})`);
-    $('sparkA').innerHTML = lt > 2.6 ? [[-150, -150], [150, -170], [0, -260]].map(([x, y], i) =>
-      `<path transform="translate(${x},${y}) scale(${back(seg(lt, 2.6 + i * .1, 3.0 + i * .1)) * (1 + .1 * Math.sin(t * 8 + i))})" d="M0,-30 L7,-7 L30,0 L7,7 L0,30 L-7,7 L-30,0 L-7,-7 Z" fill="#fbbf24"/>`).join('') : '';
-    $('cake').setAttribute('transform', `translate(820,840) scale(${back(seg(lt, 3.6, 4.0))})`);
+    $('sparkA').innerHTML = lt > 2.5 ? [[-150, -150], [150, -170], [0, -260]].map(([x, y], i) =>
+      `<path transform="translate(${x},${y}) scale(${back(seg(lt, 2.5 + i * .1, 2.9 + i * .1)) * (1 + .1 * Math.sin(t * 8 + i))})" d="M0,-30 L7,-7 L30,0 L7,7 L0,30 L-7,7 L-30,0 L-7,-7 Z" fill="#fbbf24"/>`).join('') : '';
+    $('cake').setAttribute('transform', `translate(820,840) scale(${back(seg(lt, 3.5, 3.9))})`);
     $('flame').setAttribute('transform', `scale(${1 + 0.12 * Math.sin(t * 14)},1)`);
   }
 
   // 2
   {
     const lt = t - SCENES[2][0];
-    const rs = back(seg(lt, 4.4, 4.8));
+    const rs = back(seg(lt, 3.9, 4.3));
     $('rice').setAttribute('rx', 18 * rs); $('rice').setAttribute('ry', 11 * rs);
-    $('pea').setAttribute('r', 36 * back(seg(lt, 6.3, 6.7)));
+    $('pea').setAttribute('r', 36 * back(seg(lt, 5.5, 5.9)));
   }
 
   // 3
@@ -271,17 +271,17 @@ function render(t) {
       s += `<rect x="${-55 + (i * 23) % 110}" y="${y}" width="16" height="16" rx="3" fill="#fff" opacity=".85" transform="rotate(${t * 90 + i * 40} ${-47 + (i * 23) % 110} ${y + 8})"/>`;
     }
     $('sugar').innerHTML = s;
-    $('x3').setAttribute('transform', `translate(760,1150) scale(${back(seg(lt, 3.7, 4.1))})`);
+    $('x3').setAttribute('transform', `translate(760,1150) scale(${back(seg(lt, 3.5, 3.9))})`);
   }
 
   // 4
   {
     const lt = t - SCENES[4][0];
-    const m = 1 + Math.floor(seg(lt, 0.3, 1.6) * 5.999);
+    const m = 1 + Math.floor(seg(lt, 0.3, 1.4) * 5.999);
     $('cal').textContent = m;
     $('cal').setAttribute('fill', m === 6 ? '#16a34a' : '#0c4a6e');
     $('happyKid').setAttribute('transform', `translate(780,${920 + Math.sin(t * 4) * 12})`);
-    $('v4').setAttribute('transform', `translate(880,1150) scale(${back(seg(lt, 4.5, 4.9))})`);
+    $('v4').setAttribute('transform', `translate(880,1150) scale(${back(seg(lt, 4.3, 4.7))})`);
   }
 
   // OUTRO

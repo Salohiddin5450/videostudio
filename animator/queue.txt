@@ -1,0 +1,17 @@
+# Har kuni bittadan, yuqoridan pastga. 1-qator 2026-12-16 da yuboriladi (scripts/daily.js: START).
+02-iphone-video-sozlamalari
+03-qaysi-vaqtda-qaysi-sozlama
+04-ae-af-lock
+05-kinematik-rejim
+06-portret-rejimi
+07-uchdan-bir-qoida
+08-deraza-yoruglik
+09-kechasi-video
+10-night-mode
+11-ninja-yurish
+12-kinematik-harakatlar
+13-slow-motion
+14-action-mode
+15-capcut-montaj
+16-instagram-sifat
+01-ekspozitsiya

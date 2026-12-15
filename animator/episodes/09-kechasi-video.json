@@ -1,0 +1,91 @@
+{
+  "title": "Kechasi tiniq video",
+  "caption": "Kechasi video shovqinli chiqyaptimi? 🌙\n\n1️⃣ Record Video → 4K 24 fps — har kadr ko'proq yorug'lik oladi\n2️⃣ Faqat 1x linza — 0.5x va zoom kechasi xira\n3️⃣ Yorug'lik manbaini top: vitrina, fonar\n4️⃣ Ekspozitsiyani −0.3 ga tushir, chiroqlar oqarmaydi\n5️⃣ Ikki qo'l bilan ushla, tirsaklarni tanaga bos\n\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Kechasi",
+        "video",
+        "<em>shovqinli</em>mi?"
+      ],
+      "sub": "Bu 4 qadam yordam beradi."
+    },
+    {
+      "type": "phone",
+      "dur": 5.0,
+      "num": "1",
+      "title": "Kadr<br><em>tezligi</em>",
+      "path": [
+        "Settings",
+        "Camera"
+      ],
+      "screen": "Record Video",
+      "items": [
+        {
+          "l": "4K at 24 fps",
+          "check": true,
+          "hl": true,
+          "at": 0.4
+        },
+        {
+          "l": "4K at 30 fps"
+        },
+        {
+          "l": "Auto FPS",
+          "r": "Auto 30 fps"
+        }
+      ],
+      "sub": "24 fps — har kadr ko'proq yorug'lik oladi."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Faqat<br><em>1x</em>",
+      "sub": "Kechasi 0.5x va zoom eng xira linzalar.",
+      "rows": [
+        [
+          "1x",
+          "Eng katta sensor"
+        ],
+        [
+          "ZOOM",
+          "Kechasi umuman ishlatma"
+        ]
+      ],
+      "icon": "lens"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Yorug'likni<br><em>top</em>",
+      "sub": "Vitrina, fonar, telefon chirog'i — hammasi yorug'lik manbai.",
+      "rows": [
+        [
+          "−0.3",
+          "Ekspozitsiyani biroz tushir"
+        ],
+        [
+          "2 QO'L",
+          "Tirsaklarni tanaga bos"
+        ]
+      ],
+      "icon": "moon"
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Kechasi: 1x,",
+        "24 fps va",
+        "<em>qimirlama</em>."
+      ],
+      "next": "Night mode — tungi rasm"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Night mode — tungi rasm",
+  "caption": "Tungi rasm tiniq chiqishi uchun 🌃\n\n1️⃣ Qorong'ida yuqorida sariq oy chiqadi — bu Night mode\n2️⃣ Qo'lda: 1–3 soniya qimirlamay tur\n3️⃣ Shtativda: vaqtni MAX ga qo'y (30 soniyagacha)\n4️⃣ Taymer 3 soniya — tugmani bosganda silkinmaydi\n5️⃣ Shtativ yo'qmi? Telefonni devor yoki stolga tira\n\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Tungi",
+        "rasm —",
+        "<em>tiniq</em>"
+      ],
+      "sub": "Night mode'ni to'g'ri ishlat."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "Sariq<br><em>oy</em>",
+      "sub": "Qorong'ida Night mode o'zi yoqiladi.",
+      "rows": [
+        [
+          "AUTO",
+          "Yuqorida sariq oy belgisi"
+        ],
+        [
+          "1–3 s",
+          "Qo'lda — qimirlamay tur"
+        ]
+      ],
+      "icon": "moon"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Shtativ<br><em>bilan</em>",
+      "sub": "Telefon qimirlamasa — vaqt uzayadi.",
+      "rows": [
+        [
+          "MAX",
+          "Shtativda 30 soniyagacha"
+        ],
+        [
+          "TAYMER",
+          "3 soniya — tugma bosganda silkinmaydi"
+        ]
+      ],
+      "icon": "shutter"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Ushlash<br><em>sirlari</em>",
+      "sub": "Nafasni ushlab, telefonni biror narsaga tira.",
+      "rows": [
+        [
+          "DEVOR",
+          "Telefonni devorga tira"
+        ],
+        [
+          "1x",
+          "Eng ko'p yorug'lik oladi"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Night mode +",
+        "<em>qimirlamaslik</em> =",
+        "tiniq tun."
+      ],
+      "next": "Ninja yurish: silliq video"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Kinematik rejim (Cinematic mode)",
+  "caption": "Telefonda fonni xira qilib, kinodek video olish 🎬\n\n1️⃣ Camera → CINEMATIC rejimi\n2️⃣ Odam 1–3 metrda, yorug'lik yetarli bo'lsin\n3️⃣ ƒ belgisi: f/4 atrofida — eng tabiiy\n4️⃣ Fokusni almashtirish uchun ekranga bos — keyin Photos'da ham o'zgartirsa bo'ladi\n\n📌 Saqla va sinab ko'r!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Fonni",
+        "<em>xira</em> qilish",
+        "— telefonda"
+      ],
+      "sub": "Kino effekti: Cinematic mode."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "Rejimni<br><em>tanla</em>",
+      "sub": "Camera ilovasida suring: VIDEO → CINEMATIC.",
+      "rows": [
+        [
+          "1–3 m",
+          "Odam shu masofada tursin"
+        ],
+        [
+          "NUR",
+          "Kam yorug'likda chekkalar buziladi"
+        ]
+      ],
+      "icon": "lens"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "ƒ — fon<br><em>xiraligi</em>",
+      "sub": "Yuqoridagi ƒ belgisini bos va sur.",
+      "rows": [
+        [
+          "f/2",
+          "Juda xira — soch chekkasi buziladi"
+        ],
+        [
+          "f/4",
+          "Tabiiy, kinoga o'xshash"
+        ]
+      ],
+      "icon": "aperture"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Fokusni<br><em>almashtir</em>",
+      "sub": "Ekranda boshqa odamga bos — fokus silliq o'tadi.",
+      "rows": [
+        [
+          "TAP",
+          "Suratga olish paytida"
+        ],
+        [
+          "PHOTOS",
+          "Keyin Edit'da ham o'zgartirsa bo'ladi"
+        ]
+      ],
+      "icon": "focus"
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Kinematik rejim —",
+        "<em>f/4</em> va yaxshi yorug'lik."
+      ],
+      "next": "Portret rejimi: chiroyli rasm sirlari"
+    }
+  ]
+}

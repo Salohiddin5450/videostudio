@@ -1,0 +1,90 @@
+{
+  "title": "Uchdan bir qoida",
+  "caption": "Rasm zerikarli chiqyaptimi? Obyektni markazdan sur! 📐\n\n1️⃣ Settings → Camera → Grid'ni yoq\n2️⃣ Ko'z — yuqori chiziqda, odam — chap yoki o'ng chiziqda\n3️⃣ Ufq — pastki yoki yuqori chiziqda, o'rtada emas\n4️⃣ Odam qaragan tomonda bo'sh joy qoldir\n\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Kompozitsiya",
+      "lines": [
+        "Rasm",
+        "<em>zerikarli</em>",
+        "chiqyaptimi?"
+      ],
+      "sub": "Obyektni markazdan sur."
+    },
+    {
+      "type": "phone",
+      "dur": 5.0,
+      "num": "1",
+      "title": "To'rni<br><em>yoq</em>",
+      "path": [
+        "Settings",
+        "Camera"
+      ],
+      "screen": "Composition",
+      "items": [
+        {
+          "l": "Grid",
+          "sw": "on",
+          "hl": true,
+          "at": 0.3
+        },
+        {
+          "l": "Level",
+          "sw": "on",
+          "at": 0.9
+        }
+      ],
+      "sub": "Ekran 9 ta teng bo'lakka bo'linadi."
+    },
+    {
+      "type": "tip",
+      "dur": 5.2,
+      "num": "2",
+      "title": "Chiziqlar<br><em>kesishmasi</em>",
+      "sub": "Asosiy narsani chiziqlar kesishgan joyga qo'y.",
+      "rows": [
+        [
+          "KO'Z",
+          "Yuqori chiziqda"
+        ],
+        [
+          "ODAM",
+          "Chap yoki o'ng chiziqda"
+        ],
+        [
+          "UFQ",
+          "Pastki yoki yuqori chiziqda"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Qaragan<br><em>tomon</em>",
+      "sub": "Odam qaragan tomonda bo'sh joy qoldir.",
+      "rows": [
+        [
+          "BO'SH JOY",
+          "Kadr \"nafas oladi\""
+        ],
+        [
+          "MARKAZ",
+          "Faqat simmetriya uchun"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Markazdan sur —",
+        "rasm <em>jonlanadi</em>."
+      ],
+      "next": "Deraza yorug'ligi: uyda studiya"
+    }
+  ]
+}

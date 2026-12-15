@@ -1,0 +1,32 @@
+name: Kunlik rolik → Telegram
+
+on:
+  schedule:
+    - cron: '40 2 * * *'   # 07:40 Toshkent; skript 08:00 gacha kutadi
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Aniq epizod (masalan 05-kinematik-rejim). Bo'sh = bugungi navbat"
+        required: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kutubxonalar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Yuborish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EPISODE: ${{ inputs.episode }}
+          WAIT_UNTIL_UTC: ${{ github.event_name == 'schedule' && '03:00' || '' }}
+        run: node scripts/daily.js

@@ -188,3 +188,19 @@ node animator/render.js animator/episodes/01-ekspozitsiya.json
 Yangi dars uchun `animator/episodes/` ichida JSON yarating. Sahna turlari:
 `hook` (jalb qiluvchi savol), `title` (sarlavha), `tip` (raqamli maslahat, `icon`: `aperture` | `shutter` | `iso` | `sun` | `moon` | `lens` | `focus`), `phone` (iPhone sozlamalar ekrani: `path`, `screen`, `items` — `check`, `sw: on/off`, `hl`), `cta` (saqlash/obuna).
 Brauzerda ko'rish: `animator/template.html?ep=episodes/01-ekspozitsiya.json`
+
+---
+
+## 7. Har kuni 08:00 da Telegram'ga rolik (avtomatik)
+
+GitHub Actions har kuni **08:00 (Toshkent)** da `animator/queue.txt` dagi navbatdagi darsni render qiladi. Keyin uni Telegram botingizga yuboradi: avval video, keyin alohida xabarda tayyor caption (nusxalab Instagram'ga qo'yasiz).
+
+**Bir martalik sozlash:**
+1. Telegram'da **@BotFather** → `/newbot` → bot nomini bering → **token**ni nusxalang.
+2. O'z botingizni oching va **/start** yozing (bot sizning chatingizni shu orqali topadi).
+3. GitHub: repo → **Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `TELEGRAM_BOT_TOKEN`, Value: tokeningiz.
+   - *(ixtiyoriy)* `TELEGRAM_CHAT_ID` — kanal yoki guruhga yuborish kerak bo'lsa.
+4. Sinash: **Actions → "Kunlik rolik → Telegram" → Run workflow**. 2–3 daqiqada video keladi.
+
+**Navbat:** 16 ta dars (16-dekabrdan boshlab). Tugaganda bot ogohlantiradi — Claude'dan yangi darslar so'rang.

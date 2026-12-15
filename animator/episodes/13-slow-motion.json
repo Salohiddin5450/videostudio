@@ -1,0 +1,87 @@
+{
+  "title": "Slow motion: 120 yoki 240",
+  "caption": "Slow motion sirlari 🐢\n\n1️⃣ Settings → Camera → Record Slo-mo → 1080p 120 fps\n2️⃣ 120 fps — yurish, soch, mato (4x sekin)\n3️⃣ 240 fps — suv, sachrash (8x sekin)\n4️⃣ Faqat kuchli yorug'likda: xona lampasi miltillaydi\n\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Slow-mo",
+        "<em>miltillayapti</em>mi?",
+        "Sabab — chiroq."
+      ],
+      "sub": "Sekin video sirlari."
+    },
+    {
+      "type": "phone",
+      "dur": 5.0,
+      "num": "1",
+      "title": "Slow-mo<br><em>sozlama</em>",
+      "path": [
+        "Settings",
+        "Camera"
+      ],
+      "screen": "Record Slo-mo",
+      "items": [
+        {
+          "l": "1080p HD at 120 fps",
+          "check": true,
+          "hl": true,
+          "at": 0.4
+        },
+        {
+          "l": "1080p HD at 240 fps"
+        }
+      ],
+      "sub": "Kundalik uchun 120 fps yetarli."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "120 yoki<br><em>240</em>?",
+      "sub": "Qanchalik sekin bo'lishiga qarab.",
+      "rows": [
+        [
+          "120",
+          "Yurish, soch, mato — 4x sekin"
+        ],
+        [
+          "240",
+          "Suv, sachrash — 8x sekin"
+        ]
+      ],
+      "icon": "shutter"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Ko'p<br><em>yorug'lik</em>",
+      "sub": "Xona lampalari slow-mo'da miltillaydi.",
+      "rows": [
+        [
+          "QUYOSH",
+          "Eng yaxshi — miltillamaydi"
+        ],
+        [
+          "LAMPA",
+          "Miltillash va qorong'ilik"
+        ]
+      ],
+      "icon": "sun"
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Slow-mo =",
+        "<em>120 fps</em> +",
+        "quyosh nuri."
+      ],
+      "next": "Action mode"
+    }
+  ]
+}

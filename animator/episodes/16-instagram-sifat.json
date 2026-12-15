@@ -1,0 +1,86 @@
+{
+  "title": "Instagram'ga sifatli yuklash",
+  "caption": "Instagram videongni buzyaptimi? 📉\n\n1️⃣ Instagram → Settings and activity → Media quality → Upload at highest quality — yoq\n2️⃣ Format: 9:16, 1080×1920, 30 fps\n3️⃣ Videoni Telegram orqali o'tkazsang — \"fayl\" qilib yubor, aks holda siqiladi\n4️⃣ Yuklashni Wi-Fi'da qil\n\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Instagram",
+        "videoni",
+        "<em>buzyapti</em>mi?"
+      ],
+      "sub": "1 ta sozlama va 2 ta qoida."
+    },
+    {
+      "type": "phone",
+      "dur": 5.0,
+      "num": "1",
+      "title": "Eng yuqori<br><em>sifat</em>",
+      "path": [
+        "Instagram",
+        "Settings and activity"
+      ],
+      "screen": "Media quality",
+      "items": [
+        {
+          "l": "Use less cellular data",
+          "sw": "off",
+          "at": 0.3
+        },
+        {
+          "l": "Upload at highest quality",
+          "sw": "on",
+          "hl": true,
+          "at": 1.0
+        }
+      ],
+      "sub": "Instagram ilovasidagi sozlama."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "To'g'ri<br><em>format</em>",
+      "sub": "Reels uchun eng yaxshi o'lcham.",
+      "rows": [
+        [
+          "9:16",
+          "1080×1920"
+        ],
+        [
+          "30 fps",
+          "Eksportda"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Fayl<br><em>sifatida</em>",
+      "sub": "Telegram videoni siqadi.",
+      "rows": [
+        [
+          "FAYL",
+          "Telegram'da \"fayl\" qilib yubor"
+        ],
+        [
+          "Wi-Fi",
+          "Yuklashni Wi-Fi'da qil"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Highest quality —",
+        "<em>yoq</em> va unut."
+      ],
+      "next": "Yangi boshlovchilarning 5 xatosi"
+    }
+  ]
+}

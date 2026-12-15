@@ -1,0 +1,74 @@
+{
+  "title": "5 ta kinematik harakat",
+  "caption": "Videong kinodek bo'lishi uchun 5 ta harakat 🎥\n\n➡️ PUSH IN — sekin yaqinlash\n⬅️ PULL OUT — uzoqlash, joyni ochadi\n↔️ PAN — chapdan o'ngga\n↕️ TILT — pastdan yuqoriga\n🔄 ORBIT — obyekt atrofida aylanish\n\nQoida: har harakat boshida va oxirida 1 soniya to'xta — montaj oson bo'ladi.\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Videong",
+        "<em>kinodek</em>",
+        "bo'lsin"
+      ],
+      "sub": "5 ta oddiy harakat yetarli."
+    },
+    {
+      "type": "tip",
+      "dur": 7.0,
+      "num": "1",
+      "title": "5 ta<br><em>harakat</em>",
+      "sub": "Har biri 3–5 soniya, sekin va silliq.",
+      "rows": [
+        [
+          "PUSH IN",
+          "Obyektga sekin yaqinlash"
+        ],
+        [
+          "PULL OUT",
+          "Sekin uzoqlash — joyni ochadi"
+        ],
+        [
+          "PAN",
+          "Chapdan o'ngga burilish"
+        ],
+        [
+          "TILT",
+          "Pastdan yuqoriga"
+        ],
+        [
+          "ORBIT",
+          "Obyekt atrofida aylanish"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Qoida",
+      "sub": "Har harakatda — boshida va oxirida 1 soniya to'xta.",
+      "rows": [
+        [
+          "1 SONIYA",
+          "Montajda kesish oson"
+        ],
+        [
+          "SEKIN",
+          "Tez harakat — arzon ko'rinadi"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Bitta joy —",
+        "<em>5 harakat</em> —",
+        "tayyor rolik."
+      ],
+      "next": "Slow motion: qachon 120, qachon 240"
+    }
+  ]
+}

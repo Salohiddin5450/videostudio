@@ -1,0 +1,80 @@
+{
+  "title": "Deraza yorug'ligi: uyda studiya",
+  "caption": "Uyda bepul studiya — faqat deraza kerak 🪟\n\n1️⃣ Odamni derazaga 45° burchakda turg'iz\n2️⃣ Quyosh to'g'ri tushsa — tul parda tort, yorug'lik yumshaydi\n3️⃣ Soya tomoniga oq qog'oz yoki oq mato — reflektor\n4️⃣ Xona chiroqlarini o'chir — ranglar aralashmaydi\n\n📌 Saqla va bugun sinab ko'r!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Uyda",
+        "<em>studiya</em>",
+        "— bepul"
+      ],
+      "sub": "Kerakli narsa: bitta deraza."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "45°<br><em>burchak</em>",
+      "sub": "Odamni derazaga yarim yon qarat.",
+      "rows": [
+        [
+          "45°",
+          "Yuzda chiroyli soya"
+        ],
+        [
+          "ORQA",
+          "Deraza orqada — yuz qorong'i"
+        ]
+      ],
+      "icon": "sun"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Yorug'likni<br><em>yumshat</em>",
+      "sub": "To'g'ridan quyosh tushsa — tul parda tort.",
+      "rows": [
+        [
+          "TUL",
+          "Qattiq soya yo'qoladi"
+        ],
+        [
+          "OQ QOG'OZ",
+          "Soya tomoniga — reflektor"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Lampani<br><em>o'chir</em>",
+      "sub": "Xona chirog'i va deraza rangi aralashadi.",
+      "rows": [
+        [
+          "O'CHIQ",
+          "Teri rangi tabiiy"
+        ],
+        [
+          "YONIQ",
+          "Yuz sariq-ko'k dog'li"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Deraza + tul +",
+        "oq qog'oz =",
+        "<em>studiya</em>."
+      ],
+      "next": "Kechasi tiniq video"
+    }
+  ]
+}

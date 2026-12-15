@@ -1,0 +1,82 @@
+{
+  "title": "CapCut'da birinchi montaj",
+  "caption": "Telefonda birinchi montaj — CapCut ✂️\n\n1️⃣ Har klipning ortiqcha boshi va oxirini kes\n2️⃣ Reels'da klip 1–3 soniya — tez ritm\n3️⃣ Musiqa urishiga (beat) kes — eng oson professional effekt\n4️⃣ Eksport: 1080p yoki 4K, 30 fps, bitrate — yuqori\n\n📌 Saqla!\n#capcut #montaj\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Montaj",
+      "lines": [
+        "Montajni",
+        "<em>telefonda</em>",
+        "boshla"
+      ],
+      "sub": "CapCut — 4 ta qadam."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "Kes",
+      "sub": "Har klipning boshi va oxiridagi ortiqcha joyni olib tashla.",
+      "rows": [
+        [
+          "SPLIT",
+          "Kerakli joyda kes"
+        ],
+        [
+          "1–3 s",
+          "Reels'da klip qisqa bo'lsin"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Ritmga<br><em>kes</em>",
+      "sub": "Musiqa urishiga (beat) kesish — eng oson professional effekt.",
+      "rows": [
+        [
+          "BEAT",
+          "Avtomatik belgilash"
+        ],
+        [
+          "KESISH",
+          "Har urishda yangi klip"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Eksport",
+      "sub": "Sifatni yo'qotmaslik uchun.",
+      "rows": [
+        [
+          "1080p",
+          "Yoki 4K"
+        ],
+        [
+          "30 fps",
+          "Asl videodek"
+        ],
+        [
+          "YUQORI",
+          "Bitrate — Recommended/High"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Kes, ritm,",
+        "<em>to'g'ri eksport</em>."
+      ],
+      "next": "Instagram'ga sifatni yo'qotmay yuklash"
+    }
+  ]
+}

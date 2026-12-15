@@ -1,0 +1,84 @@
+{
+  "title": "Action mode",
+  "caption": "Yugursang ham silliq video — Action mode 🏃\n\n1️⃣ VIDEO rejimida yuguruvchi odam belgisini bos\n2️⃣ Kunduzi eng yaxshi ishlaydi — kadrni kesgani uchun yorug'lik ko'p kerak\n3️⃣ Xonada: Settings → Camera → Record Video → Action Mode Lower Light\n\n📌 Saqla!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Yugurib",
+        "olsang ham",
+        "<em>silliq</em>"
+      ],
+      "sub": "Action mode — cho'ntakdagi gimbal."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "Qanday<br><em>yoqiladi</em>",
+      "sub": "VIDEO rejimida yuguruvchi odam belgisini bos.",
+      "rows": [
+        [
+          "YUGURISH",
+          "Gimbalsiz silliq video"
+        ],
+        [
+          "MASHINA",
+          "Oynadan olishda ham"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Yorug'lik<br><em>kerak</em>",
+      "sub": "Action mode kadrni kesadi — ko'p yorug'lik talab qiladi.",
+      "rows": [
+        [
+          "KUNDUZ",
+          "Eng zo'r natija"
+        ],
+        [
+          "KECHA",
+          "Xira — ogohlantirish chiqadi"
+        ]
+      ],
+      "icon": "sun"
+    },
+    {
+      "type": "phone",
+      "dur": 5.0,
+      "num": "3",
+      "title": "Kam<br><em>yorug'lik</em>",
+      "path": [
+        "Settings",
+        "Camera",
+        "Record Video"
+      ],
+      "screen": "Record Video",
+      "items": [
+        {
+          "l": "Action Mode Lower Light",
+          "sw": "on",
+          "hl": true,
+          "at": 0.4
+        }
+      ],
+      "sub": "Xonada kerak bo'lsa — yoq. Lekin sifat pasayadi."
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Action mode —",
+        "<em>kunduzi</em>",
+        "va harakatda."
+      ],
+      "next": "CapCut'da birinchi montaj"
+    }
+  ]
+}

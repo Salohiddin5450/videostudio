@@ -1,0 +1,105 @@
+{
+  "title": "Ninja yurish: silliq video",
+  "caption": "Gimbalsiz silliq video — \"ninja yurish\" 🥷\n\n1️⃣ Tizzalarni biroz buk\n2️⃣ Avval tovon, keyin oyoq uchi — sekin yur\n3️⃣ Telefon ikki qo'lda, tirsaklar tanaga bosilgan\n4️⃣ Enhanced Stabilization (yangi iPhone'larda) — yoq\n5️⃣ Kunduzi 0.5x — silkinish kam seziladi\n\n📌 Saqla va bugun sinab ko'r!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Video",
+        "<em>silkinyapti</em>mi?",
+        "Gimbal shart emas."
+      ],
+      "sub": "\"Ninja yurish\" — bepul stabilizator."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "Tizza<br><em>bukilgan</em>",
+      "sub": "Oyoqlar — amortizator.",
+      "rows": [
+        [
+          "TIZZA",
+          "Biroz bukilgan"
+        ],
+        [
+          "TOVON",
+          "Avval tovon, keyin oyoq uchi"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Qo'l<br><em>holati</em>",
+      "sub": "Telefon ikki qo'lda, ko'krak oldida.",
+      "rows": [
+        [
+          "TIRSAK",
+          "Tanaga bosilgan"
+        ],
+        [
+          "SEKIN",
+          "Sekin yur — tez emas"
+        ]
+      ]
+    },
+    {
+      "type": "phone",
+      "dur": 5.0,
+      "num": "3",
+      "title": "Stabili-<br><em>zatsiya</em>",
+      "path": [
+        "Settings",
+        "Camera"
+      ],
+      "screen": "Record Video",
+      "items": [
+        {
+          "l": "Enhanced Stabilization",
+          "sw": "on",
+          "hl": true,
+          "at": 0.4
+        },
+        {
+          "l": "Lock Camera",
+          "sw": "on",
+          "at": 1.0
+        }
+      ],
+      "sub": "Yangi iPhone'larda bor — kadrni biroz kesadi."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "4",
+      "title": "Keng<br><em>linza</em>",
+      "sub": "0.5x da silkinish kamroq seziladi.",
+      "rows": [
+        [
+          "0.5x",
+          "Kunduzi — eng silliq"
+        ],
+        [
+          "1x",
+          "Kechasi — tiniqroq"
+        ]
+      ],
+      "icon": "lens"
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "Tizza bukilgan,",
+        "tirsak tanada —",
+        "<em>silliq</em> video."
+      ],
+      "next": "5 ta kinematik harakat"
+    }
+  ]
+}

@@ -1,23 +1,97 @@
 {
   "title": "1-dars: Ekspozitsiya uchburchagi",
   "scenes": [
-    { "type": "hook", "dur": 3.2, "kicker": "Yangi boshlovchilar uchun",
-      "lines": ["Rasmlaring", "<em>qorong'i</em>", "yoki xira?"],
-      "sub": "Sabab — 3 ta sozlama." },
-    { "type": "title", "dur": 4.2, "kicker": "1-dars",
-      "lines": ["Ekspozitsiya", "<em>uchburchagi</em>"],
-      "triangle": ["DIAFRAGMA", "ZATVOR", "ISO", "YORUG'LIK"] },
-    { "type": "tip", "dur": 4.6, "num": "1", "title": "Diafragma<br><em>(f/)</em>", "icon": "aperture",
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Yangi boshlovchilar uchun",
+      "lines": [
+        "Rasmlaring",
+        "<em>qorong'i</em>",
+        "yoki xira?"
+      ],
+      "sub": "Sabab — 3 ta sozlama."
+    },
+    {
+      "type": "title",
+      "dur": 4.2,
+      "kicker": "1-dars",
+      "lines": [
+        "Ekspozitsiya",
+        "<em>uchburchagi</em>"
+      ],
+      "triangle": [
+        "DIAFRAGMA",
+        "ZATVOR",
+        "ISO",
+        "YORUG'LIK"
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.6,
+      "num": "1",
+      "title": "Diafragma<br><em>(f/)</em>",
+      "icon": "aperture",
       "sub": "Qancha yorug'lik kiradi va fon qanchalik xira bo'ladi.",
-      "rows": [["f/1.8", "Fon xira — portret uchun"], ["f/8–11", "Hammasi aniq — manzara"]] },
-    { "type": "tip", "dur": 4.6, "num": "2", "title": "Zatvor<br><em>tezligi</em>", "icon": "shutter",
+      "rows": [
+        [
+          "f/1.8",
+          "Fon xira — portret uchun"
+        ],
+        [
+          "f/8–11",
+          "Hammasi aniq — manzara"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.6,
+      "num": "2",
+      "title": "Zatvor<br><em>tezligi</em>",
+      "icon": "shutter",
       "sub": "Harakatni muzlatadi yoki iz qoldiradi.",
-      "rows": [["1/1000", "Sport, yugurish — muzlaydi"], ["1/30", "Qo'l titrasa — xira"]] },
-    { "type": "tip", "dur": 4.6, "num": "3", "title": "ISO —<br><em>sezgirlik</em>", "icon": "iso",
+      "rows": [
+        [
+          "1/1000",
+          "Sport, yugurish — muzlaydi"
+        ],
+        [
+          "1/30",
+          "Qo'l titrasa — xira"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.6,
+      "num": "3",
+      "title": "ISO —<br><em>sezgirlik</em>",
+      "icon": "iso",
       "sub": "Qorong'ida yordam beradi, lekin don (shovqin) qo'shadi.",
-      "rows": [["100–400", "Kunduz — toza rasm"], ["3200+", "Kechasi — don ko'payadi"]] },
-    { "type": "cta", "dur": 4.0, "kicker": "Qoida",
-      "lines": ["Avval <em>ISO</em>ni past qo'y,", "keyin diafragma", "va zatvorni tanla."],
-      "next": "Fokus rejimlari: AF-S va AF-C" }
-  ]
+      "rows": [
+        [
+          "100–400",
+          "Kunduz — toza rasm"
+        ],
+        [
+          "3200+",
+          "Kechasi — don ko'payadi"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Qoida",
+      "lines": [
+        "Avval <em>ISO</em>ni past qo'y,",
+        "keyin diafragma",
+        "va zatvorni tanla."
+      ],
+      "next": "Fokus rejimlari: AF-S va AF-C"
+    }
+  ],
+  "caption": "Rasmlaring qorong'i yoki xira chiqyaptimi? 📷\nSabab — 3 ta sozlama: diafragma, zatvor va ISO.\n\n1️⃣ Diafragma (f/) — fon xiraligi va yorug'lik\n2️⃣ Zatvor tezligi — harakatni muzlatadi yoki xiralashtiradi\n3️⃣ ISO — qorong'ida yordam beradi, lekin don qo'shadi\n\nQoida: avval ISO'ni past qo'y, keyin diafragma va zatvorni tanla.\n📌 Saqlab qo'y — suratga olishda kerak bo'ladi.\n\n#fotografiya #fotograf #fotodarslar #kamera #ekspozitsiya #fotomaslahat #fotografuz #photographytips #toshkent"
 }

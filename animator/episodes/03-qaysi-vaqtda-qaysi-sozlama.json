@@ -1,23 +1,102 @@
 {
   "title": "Mobilografiya 2: Qaysi vaqtda qaysi sozlama",
   "scenes": [
-    { "type": "hook", "dur": 3.4, "kicker": "Mobilografiya",
-      "lines": ["Kunduzi <em>zo'r</em>,", "kechasi", "<em>xira</em>?"],
-      "sub": "Sababi — yorug'lik. Mana qisqa jadval." },
-    { "type": "tip", "dur": 4.6, "num": "1", "title": "Kunduz,<br><em>quyosh</em>", "icon": "sun",
+    {
+      "type": "hook",
+      "dur": 3.4,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Kunduzi <em>zo'r</em>,",
+        "kechasi",
+        "<em>xira</em>?"
+      ],
+      "sub": "Sababi — yorug'lik. Mana qisqa jadval."
+    },
+    {
+      "type": "tip",
+      "dur": 4.6,
+      "num": "1",
+      "title": "Kunduz,<br><em>quyosh</em>",
+      "icon": "sun",
       "sub": "Yorug'lik ko'p — iPhone eng tiniq ishlaydi.",
-      "rows": [["4K 60", "Video silliq va tiniq"], ["−0.7", "Ekspozitsiyani pasaytir — osmon oqarmaydi"]] },
-    { "type": "tip", "dur": 4.4, "num": "2", "title": "Oltin<br><em>soat</em>",
+      "rows": [
+        [
+          "4K 60",
+          "Video silliq va tiniq"
+        ],
+        [
+          "−0.7",
+          "Ekspozitsiyani pasaytir — osmon oqarmaydi"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.4,
+      "num": "2",
+      "title": "Oltin<br><em>soat</em>",
       "sub": "Quyosh botishidan 1 soat oldin — eng chiroyli yorug'lik.",
-      "rows": [["4K 24", "Kinematik, iliq ko'rinish"], ["YUZGA BOS", "Quyosh orqada bo'lsa — yuzga bosib yorit"], ["0.5x YO'Q", "Keng linza qorong'iroq — 1x ishlat"]] },
-    { "type": "tip", "dur": 4.6, "num": "3", "title": "Xona<br><em>ichi</em>", "icon": "lens",
+      "rows": [
+        [
+          "4K 24",
+          "Kinematik, iliq ko'rinish"
+        ],
+        [
+          "YUZGA BOS",
+          "Quyosh orqada bo'lsa — yuzga bosib yorit"
+        ],
+        [
+          "0.5x YO'Q",
+          "Keng linza qorong'iroq — 1x ishlat"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.6,
+      "num": "3",
+      "title": "Xona<br><em>ichi</em>",
+      "icon": "lens",
       "sub": "Yorug'lik kam — linza tanlash muhim.",
-      "rows": [["1x", "Faqat asosiy linza — eng katta sensor"], ["DERAZA", "Odamni deraza tomonga qarat"]] },
-    { "type": "tip", "dur": 4.6, "num": "4", "title": "Kech<br><em>qorong'i</em>", "icon": "moon",
+      "rows": [
+        [
+          "1x",
+          "Faqat asosiy linza — eng katta sensor"
+        ],
+        [
+          "DERAZA",
+          "Odamni deraza tomonga qarat"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 4.6,
+      "num": "4",
+      "title": "Kech<br><em>qorong'i</em>",
+      "icon": "moon",
       "sub": "Telefonni qimirlatmaslik — eng asosiysi.",
-      "rows": [["NIGHT", "Rasm: Night mode, 3 soniya qimirlama"], ["4K 24", "Video: har kadr ko'proq yorug'lik oladi"]] },
-    { "type": "cta", "dur": 4.0, "kicker": "Qoida",
-      "lines": ["Yorug'lik — <em>80%</em>,", "sozlama — 20%."],
-      "next": "Fokus va yorug'likni qulflash (AE/AF Lock)" }
-  ]
+      "rows": [
+        [
+          "NIGHT",
+          "Rasm: Night mode, 3 soniya qimirlama"
+        ],
+        [
+          "4K 24",
+          "Video: har kadr ko'proq yorug'lik oladi"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Qoida",
+      "lines": [
+        "Yorug'lik — <em>80%</em>,",
+        "sozlama — 20%."
+      ],
+      "next": "Fokus va yorug'likni qulflash (AE/AF Lock)"
+    }
+  ],
+  "caption": "Kunduzi zo'r, kechasi xira? Sababi — yorug'lik ☀️🌙\n\n☀️ Kunduz: 4K 60, ekspozitsiyani −0.7 ga tushir\n🌅 Oltin soat: 4K 24, quyosh orqada bo'lsa yuzga bos\n🏠 Xona: faqat 1x linza, derazaga yaqin tur\n🌙 Kecha: rasm — Night mode, video — 4K 24, qimirlama\n\nYorug'lik — 80%, sozlama — 20%.\n📌 Saqla — suratga olishdan oldin qarab ol.\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan"
 }

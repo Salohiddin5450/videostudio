@@ -1,0 +1,81 @@
+{
+  "title": "Portret rejimi sirlari",
+  "caption": "Telefonda chiroyli portret sirlari 📸\n\n1️⃣ Portrait rejimida 2x yoki 3x — yuz cho'zilmaydi\n2️⃣ Fon xiraligi f/2.8 atrofida — eng tabiiy (keyin Edit'da ham o'zgaradi)\n3️⃣ Odamni devordan 2–3 metr uzoqlashtir\n\n📌 Keyingi suratga olishda sinab ko'r!\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan",
+  "scenes": [
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Portretda",
+        "yuz <em>cho'zilib</em>",
+        "chiqyaptimi?"
+      ],
+      "sub": "Sabab — linza tanlash."
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "1",
+      "title": "To'g'ri<br><em>linza</em>",
+      "sub": "Portret rejimida 2x yoki 3x ni tanla.",
+      "rows": [
+        [
+          "2x / 3x",
+          "Yuz tabiiy, fon chiroyli"
+        ],
+        [
+          "1x",
+          "Yaqindan — burun kattaroq ko'rinadi"
+        ]
+      ],
+      "icon": "lens"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "2",
+      "title": "Fon<br><em>xiraligi</em>",
+      "sub": "Rasm olgandan keyin ham o'zgartirsa bo'ladi.",
+      "rows": [
+        [
+          "f/2.8",
+          "Tabiiy ko'rinish"
+        ],
+        [
+          "f/1.4",
+          "Soch chekkalari buzilishi mumkin"
+        ]
+      ],
+      "icon": "aperture"
+    },
+    {
+      "type": "tip",
+      "dur": 4.8,
+      "num": "3",
+      "title": "Fon<br><em>uzoqda</em>",
+      "sub": "Odam va fon orasida 2–3 metr bo'lsin.",
+      "rows": [
+        [
+          "UZOQ",
+          "Fon o'zi xiralashadi"
+        ],
+        [
+          "DEVOR",
+          "Devorga yopishma — tekis chiqadi"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Eslab qol",
+      "lines": [
+        "2x linza +",
+        "fon <em>uzoqda</em> =",
+        "chiroyli portret."
+      ],
+      "next": "Uchdan bir qoida"
+    }
+  ]
+}

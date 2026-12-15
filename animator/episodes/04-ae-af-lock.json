@@ -1,17 +1,64 @@
 {
   "title": "Mobilografiya 3: AE/AF Lock",
   "scenes": [
-    { "type": "hook", "dur": 3.2, "kicker": "Mobilografiya",
-      "lines": ["Video paytida", "yorug'lik", "<em>sakrayaptimi</em>?"],
-      "sub": "Yechim — bitta barmoq bilan." },
-    { "type": "tip", "dur": 5.0, "num": "1", "title": "AE/AF<br><em>Lock</em>", "icon": "focus",
+    {
+      "type": "hook",
+      "dur": 3.2,
+      "kicker": "Mobilografiya",
+      "lines": [
+        "Video paytida",
+        "yorug'lik",
+        "<em>sakrayaptimi</em>?"
+      ],
+      "sub": "Yechim — bitta barmoq bilan."
+    },
+    {
+      "type": "tip",
+      "dur": 5.0,
+      "num": "1",
+      "title": "AE/AF<br><em>Lock</em>",
+      "icon": "focus",
       "sub": "Ekranda obyektni bosib, 2 soniya ushlab tur.",
-      "rows": [["AF", "Fokus qotadi — u yoq-bu yoqqa yurmaydi"], ["AE", "Yorug'lik qotadi — miltillamaydi"]] },
-    { "type": "tip", "dur": 5.0, "num": "2", "title": "Quyoshcha<br><em>bilan</em>", "icon": "sun",
+      "rows": [
+        [
+          "AF",
+          "Fokus qotadi — u yoq-bu yoqqa yurmaydi"
+        ],
+        [
+          "AE",
+          "Yorug'lik qotadi — miltillamaydi"
+        ]
+      ]
+    },
+    {
+      "type": "tip",
+      "dur": 5.0,
+      "num": "2",
+      "title": "Quyoshcha<br><em>bilan</em>",
+      "icon": "sun",
       "sub": "Keyin barmoqni yuqoriga yoki pastga sur.",
-      "rows": [["YUQORIGA", "Yorqinroq — qorong'i xonada"], ["PASTGA", "Qoraroq — osmon va quyosh oqarmaydi"]] },
-    { "type": "cta", "dur": 4.0, "kicker": "Sinab ko'r",
-      "lines": ["Bitta harakat —", "video <em>professional</em>", "ko'rinadi."],
-      "next": "Kinematik rejim (Cinematic mode)" }
-  ]
+      "rows": [
+        [
+          "YUQORIGA",
+          "Yorqinroq — qorong'i xonada"
+        ],
+        [
+          "PASTGA",
+          "Qoraroq — osmon va quyosh oqarmaydi"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "dur": 4.0,
+      "kicker": "Sinab ko'r",
+      "lines": [
+        "Bitta harakat —",
+        "video <em>professional</em>",
+        "ko'rinadi."
+      ],
+      "next": "Kinematik rejim (Cinematic mode)"
+    }
+  ],
+  "caption": "Video paytida yorug'lik sakrayaptimi? 😩\nYechim: ekranda obyektni bosib, 2 soniya ushlab tur → AE/AF LOCK.\n\n🔒 Fokus va yorug'lik qotadi\n☀️ Keyin barmoqni yuqoriga/pastga sur — yorqinlikni o'zing boshqarasan\n\nSinab ko'r va natijani izohda yoz 👇\n\n#mobilografiya #iphonevideo #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #reelsuz #toshkent #uzbekistan"
 }

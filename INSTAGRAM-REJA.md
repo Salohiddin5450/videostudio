@@ -1,6 +1,6 @@
 # @salohiddin.photo — Instagram kontent rejasi
 
-**Maqsad:** foto va videoga endi kirib kelayotganlar uchun foydali sahifa bo'lish. Oddiy narsalardan boshlab, asta-sekin murakkabroq mavzularga o'tamiz.
+**Maqsad:** yangi boshlovchilarga **mobilografiya**ni o'rgatish — iPhone'da tiniq video va rasm olish, sozlamalar, yorug'lik va telefonda montaj. Oddiy narsalardan boshlab, asta-sekin murakkabroq mavzularga o'tamiz.
 
 **Auditoriya:** telefonda yoki birinchi kamerasida suratga oluvchi yoshlar, montajni o'rganmoqchi bo'lganlar, kelajakdagi mijozlar (to'y, portret, reklama).
 
@@ -20,49 +20,123 @@
 
 ---
 
-## 2. Yangi boshlovchilar uchun 30 kunlik reja
+## 2. Asosiy yo'nalish — MOBILOGRAFIYA (iPhone)
 
-**1-hafta — Asoslar (kamera)**
-1. Ekspozitsiya uchburchagi ✅ *(tayyor: `output/01-ekspozitsiya.mp4`)*
-2. Fokus rejimlari: AF-S va AF-C
-3. Uchdan bir qoida (kompozitsiya)
-4. *Siz:* bir xil joyda f/1.8 va f/11 bilan olingan 2 rasm (oldin/keyin)
-5. Oq balans: nega rasmlar sariq yoki ko'k chiqadi
-6. RAW va JPEG farqi
-7. *Siz:* kadr ortidan video — bugungi suratga olish
+Sahifaning asosiy mavzusi: **iPhone'da tiniq video va rasm olish**. Kamera darslari (masalan, 1-dars "Ekspozitsiya") qo'shimcha bo'lib qoladi.
 
-**2-hafta — Yorug'lik**
-8. Oltin soat va ko'k soat
-9. Derazadan tushgan yorug'lik bilan portret
-10. Qattiq va yumshoq yorug'lik
-11. *Siz:* reflektor (qaytargich) bilan va usiz portret
-12. Kontrjur (orqa yorug'lik) siri
-13. Kechasi telefon bilan suratga olish
-14. *Siz:* bitta rasmning montaji — Lightroom'da oldin/keyin
+### iPhone sozlamalari — qaysi vaqtda qaysi sozlama (darslar uchun asos)
 
-**3-hafta — Video**
-15. 180 graduslik qoida: zatvor = 2 × kadr tezligi
-16. 24, 30, 60 fps — qachon qaysi biri
-17. iPhone'da kinematik video sozlamalari
-18. *Siz:* bitta sahna kamera va iPhone'da — farqi
-19. B-roll nima va qanday olinadi
-20. Qo'lda olishda titrashni kamaytirish
-21. *Siz:* montaj jarayoni (ekran yozuvi, tezlashtirilgan)
+**Bir marta qilinadigan sozlamalar** (Settings → Camera):
 
-**4-hafta — Montaj va rang**
-22. Montajning 5 asosiy kesish (cut) turi
-23. Rang tuzatish va rang grading farqi
-24. Musiqa ritmiga kesish
-25. *Siz:* bitta videoning rangini o'zgartirish — oldin/keyin
+| Sozlama | Qiymat | Nima uchun |
+|---|---|---|
+| Record Video | **4K 30** (oddiy) / **4K 60** (harakat) | Eng ko'p tafsilot. Instagram siqsa ham tiniqroq qoladi |
+| Record Video → Lock Camera | **Yoqilgan** | Video paytida linza o'zi almashmaydi, sifat sakramaydi |
+| Record Video → HDR Video | Instagram uchun **o'chiq** | HDR ba'zan Instagram'da oqarib yoki rangsiz chiqadi |
+| Formats | High Efficiency | Joyni tejaydi. Pro modellarda ProRes/ProRAW — faqat jiddiy montaj uchun |
+| Composition → Grid, Level | **Yoqilgan** | Ufq to'g'ri, uchdan bir qoida |
+| Preserve Settings | Yoqilgan | Kamera har safar oxirgi rejim va sozlamani eslab qoladi |
+
+**Vaqt va yorug'likka qarab:**
+
+| Holat | Video | Rasm | Asosiy maslahat |
+|---|---|---|---|
+| ☀️ Kunduz, quyosh | 4K 60 | Ekspozitsiya −0.3…−0.7 | Osmon oqarmasin. Odamni soyaga qo'ying, yuzda qattiq soya bo'lmaydi |
+| 🌅 Oltin soat | 4K 24/30 | Quyosh orqada — yuzga bosing | Eng chiroyli vaqt. 0.5x linza qorong'iroq — 1x ishlating |
+| 🏠 Xona ichi | 4K 30, **faqat 1x** | Derazaga qarab turg'izing | 0.5x va zoom kam yorug'likda xira. 1x asosiy linzaning sensori eng katta |
+| 🌙 Kech / tun | 4K 24 (har kadr ko'proq yorug'lik oladi) | Night mode, 3 soniya qimirlamang yoki shtativ | Telefon qimirlamasin. Ko'cha chiroqlaridan foydalaning |
+| 🏃 Harakat / sport | 4K 60 yoki Action mode | Burst (tugmani chapga suring) | Action mode kadrni kesadi — yorug'lik ko'p bo'lsa ishlating |
+
+**Har doim:** linzani arting (xiralikning 1-sababi), raqamli zoom ishlatmang, **AE/AF Lock** (ekranni bosib ushlab turish) bilan fokus va yorug'likni qulflang.
+
+> iPhone menyulari videoda inglizcha (Settings, Camera...) ko'rsatilgan — aksariyat foydalanuvchilarda shunday. Ruscha versiya kerak bo'lsa, ayting.
+
+### 30 kunlik mobilografiya rejasi
+
+**1-hafta — iPhone sozlamalari**
+1. iPhone video sozlamalari: 4K, Lock Camera, HDR, Grid ✅ *(`output/02-iphone-video-sozlamalari.mp4`)*
+2. Qaysi vaqtda qaysi sozlama ✅ *(`output/03-qaysi-vaqtda-qaysi-sozlama.mp4`)*
+3. AE/AF Lock — fokus va yorug'likni qulflash ✅ *(`output/04-ae-af-lock.mp4`)*
+4. *Siz:* bir sahna 0.5x, 1x, zoom bilan — qaysi tiniq (oldin/keyin)
+5. Kinematik rejim (Cinematic mode): fon xiraligi
+6. Portret rejimi va yorug'lik turlari
+7. *Siz:* kadr ortidan — iPhone'da qanday suratga olasiz
+
+**2-hafta — Yorug'lik va kompozitsiya**
+8. Oltin soatda telefon bilan portret
+9. Deraza yorug'ligi — uyda studiya
+10. Uchdan bir qoida va yetaklovchi chiziqlar
+11. *Siz:* bir xil odam: noto'g'ri va to'g'ri yorug'lik
+12. Kechasi tiniq video olish
+13. Night mode va shtativsiz suratga olish
+14. *Siz:* telefon bilan olingan eng yaxshi rasmingiz + sozlamasi
+
+**3-hafta — Harakat va kadrlar**
+15. Telefonda silliq harakat: "ninja yurish"
+16. 5 ta kinematik harakat (push in, pull out, pan, tilt, orbit)
+17. Slow motion: qachon 120/240 fps
+18. *Siz:* 5 harakat bitta joyda — tayyor rolik
+19. Action mode va stabilizatsiya
+20. B-roll: 10 soniyalik hikoya qanday olinadi
+21. *Siz:* gimbal va qo'lda olish — farqi
+
+**4-hafta — Telefonda montaj**
+22. CapCut'da birinchi montaj: kesish va ritm
+23. Rang tuzatish: telefonda 3 ta qadam
+24. Instagram'ga sifatni yo'qotmay yuklash
+25. *Siz:* bir videoning montaji — oldin/keyin
 26. Yangi boshlovchilarning 5 xatosi
-27. Birinchi kamera uchun nima olish kerak
+27. Mobilografiya uchun nima sotib olish kerak (va nima kerak emas)
 28. *Siz:* savol-javob (Story'dagi savollarga Reels)
-29. Portfolio qanday yig'iladi
+29. Kamera va iPhone: qachon telefon yetarli
 30. Oylik natija: eng ko'p saqlangan dars takrori
 
 ---
 
-## 3. 1-video uchun tayyor caption
+## 3. Tayyor captionlar
+
+**Umumiy hashtaglar (mobilografiya):** #mobilografiya #iphonevideo #iphonephotography #shotoniphone #mobilografuz #iphonedarslari #videomaslahat #montaj #capcut #toshkent #uzbekistan #reelsuz
+
+### iPhone video sozlamalari (`02`)
+```
+iPhone videong xira chiqyaptimi? 📱
+Avval shu 4 ta sozlamani to'g'rila (Settings → Camera):
+
+1️⃣ Record Video → 4K 30 (harakat uchun 4K 60)
+2️⃣ Lock Camera — yoq, linza o'zi almashmaydi
+3️⃣ HDR Video — Instagram uchun o'chir, oqarib ketmaydi
+4️⃣ Grid va Level — yoq, ufq to'g'ri chiqadi
+➕ Linzani art! Barmoq izi — xiralikning 1-sababi.
+
+📌 Saqlab qo'y va do'stingga yubor.
+Keyingi dars: qaysi vaqtda qaysi sozlama.
+```
+
+### Qaysi vaqtda qaysi sozlama (`03`)
+```
+Kunduzi zo'r, kechasi xira? Sababi — yorug'lik ☀️🌙
+
+☀️ Kunduz: 4K 60, ekspozitsiyani −0.7 ga tushir
+🌅 Oltin soat: 4K 24, quyosh orqada bo'lsa yuzga bos
+🏠 Xona: faqat 1x linza, derazaga yaqin tur
+🌙 Kecha: rasm — Night mode, video — 4K 24, qimirlama
+
+Yorug'lik — 80%, sozlama — 20%.
+📌 Saqla — suratga olishdan oldin qarab ol.
+```
+
+### AE/AF Lock (`04`)
+```
+Video paytida yorug'lik sakrayaptimi? 😩
+Yechim: ekranda obyektni bosib, 2 soniya ushlab tur → AE/AF LOCK.
+
+🔒 Fokus va yorug'lik qotadi
+☀️ Keyin barmoqni yuqoriga/pastga sur — yorqinlikni o'zing boshqarasan
+
+Sinab ko'r va natijani izohda yoz 👇
+```
+
+### 1-video uchun caption (kamera darsi)
 
 ```
 Rasmlaring qorong'i yoki xira chiqyaptimi? 📷
@@ -96,7 +170,7 @@ Keyingi dars: fokus rejimlari (AF-S / AF-C).
 
 ```
 Salohiddin | Fotograf & Videograf 📍Toshkent
-📷 Yangi boshlovchilar uchun foto/video darslar
+📱 Mobilografiya: iPhone'da tiniq video va rasm
 🎬 To'y • Portret • Reklama
 👇 Buyurtma va savollar uchun
 ```
@@ -112,5 +186,5 @@ node animator/render.js animator/episodes/01-ekspozitsiya.json
 ```
 
 Yangi dars uchun `animator/episodes/` ichida JSON yarating. Sahna turlari:
-`hook` (jalb qiluvchi savol), `title` (sarlavha), `tip` (raqamli maslahat, `icon`: `aperture` | `shutter` | `iso`), `cta` (saqlash/obuna).
+`hook` (jalb qiluvchi savol), `title` (sarlavha), `tip` (raqamli maslahat, `icon`: `aperture` | `shutter` | `iso` | `sun` | `moon` | `lens` | `focus`), `phone` (iPhone sozlamalar ekrani: `path`, `screen`, `items` — `check`, `sw: on/off`, `hl`), `cta` (saqlash/obuna).
 Brauzerda ko'rish: `animator/template.html?ep=episodes/01-ekspozitsiya.json`

@@ -1,0 +1,27 @@
+{
+  "title": "Mobilografiya 1: iPhone video sozlamalari",
+  "scenes": [
+    { "type": "hook", "dur": 3.2, "kicker": "Mobilografiya",
+      "lines": ["iPhone", "videong", "<em>xira</em>mi?"],
+      "sub": "Avval shu 4 ta sozlamani to'g'rila." },
+    { "type": "phone", "dur": 5.0, "num": "1", "title": "4K<br><em>sifat</em>",
+      "path": ["Settings", "Camera"], "screen": "Record Video",
+      "items": [ {"l":"1080p HD at 30 fps"}, {"l":"1080p HD at 60 fps"}, {"l":"4K at 24 fps"},
+                 {"l":"4K at 30 fps","check":true,"hl":true,"at":0.6}, {"l":"4K at 60 fps"} ],
+      "sub": "Oddiy video — <b>4K 30</b>. Harakat, sport — <b>4K 60</b>." },
+    { "type": "phone", "dur": 5.0, "num": "2", "title": "Kamerani<br><em>qulfla</em>",
+      "path": ["Settings", "Camera", "Record Video"], "screen": "Record Video",
+      "items": [ {"l":"Lock Camera","sw":"on","hl":true,"at":0.3}, {"l":"HDR Video","sw":"off","hl":true,"at":1.4}, {"l":"Auto FPS","r":"Auto 30 fps"} ],
+      "sub": "<b>Lock Camera</b> — linza o'zi almashmaydi. <b>HDR</b> — Instagram'da oqarib ketadi." },
+    { "type": "phone", "dur": 4.6, "num": "3", "title": "To'rni<br><em>yoq</em>",
+      "path": ["Settings", "Camera"], "screen": "Composition",
+      "items": [ {"l":"Grid","sw":"on","hl":true,"at":0.3}, {"l":"Level","sw":"on","hl":true,"at":1.1}, {"l":"Mirror Front Camera","r":""}, {"l":"View Outside the Frame","r":""} ],
+      "sub": "Ufq qiyshaymaydi, kompozitsiya to'g'ri chiqadi." },
+    { "type": "tip", "dur": 4.6, "num": "4", "title": "Linzani<br><em>art</em>", "icon": "lens",
+      "sub": "Barmoq izi — xiralikning 1-sababi.",
+      "rows": [["1x", "Asosiy linza — eng tiniq"], ["ZOOM", "Raqamli zoom tiniqlikni buzadi"]] },
+    { "type": "cta", "dur": 4.0, "kicker": "Eslab qol",
+      "lines": ["Sozlamani bir marta", "to'g'rila — har video", "<em>tiniq</em> chiqadi."],
+      "next": "Qaysi vaqtda qaysi sozlama" }
+  ]
+}

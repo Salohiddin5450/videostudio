@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<title>Насли огоҳ – ҷомеаи бехатар</title>
+<style>
+@font-face{font-family:M;font-weight:400;src:url(../fonts/montserrat-cyrillic-ext-400-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:400;src:url(../fonts/montserrat-cyrillic-400-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:400;src:url(../fonts/montserrat-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:M;font-weight:700;src:url(../fonts/montserrat-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:700;src:url(../fonts/montserrat-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:700;src:url(../fonts/montserrat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:M;font-weight:900;src:url(../fonts/montserrat-cyrillic-ext-900-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:900;src:url(../fonts/montserrat-cyrillic-900-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:900;src:url(../fonts/montserrat-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:O;font-weight:500;src:url(../fonts/oswald-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:500;src:url(../fonts/oswald-cyrillic-500-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:500;src:url(../fonts/oswald-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:O;font-weight:700;src:url(../fonts/oswald-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:700;src:url(../fonts/oswald-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:700;src:url(../fonts/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+
+:root{--red:#e63946;--gold:#f2c14e;--grn:#2fbf71;--fg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:var(--fg)}
+#scrim{position:absolute;inset:0}
+.low #scrim{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 38%,transparent 62%)}
+.center #scrim{background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.5) 55%,rgba(0,0,0,.35) 100%)}
+.side #scrim{background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.6) 45%,transparent 75%)}
+#box{position:absolute;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.low #box{left:140px;right:140px;bottom:120px}
+.center #box{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 200px}
+.side #box{left:140px;top:0;bottom:0;width:1000px;display:flex;flex-direction:column;justify-content:center}
+.kicker{font:700 28px M;letter-spacing:7px;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.red .kicker{color:var(--red)} .green .kicker{color:var(--grn)}
+.title{font:700 104px/1.05 O;text-transform:uppercase}
+.title em,.big em{font-style:normal;color:var(--red)}
+.text{font:400 44px/1.4 M;margin-top:18px;max-width:1500px}
+.text b{font-weight:700;color:var(--gold)}
+.big{font:700 220px/1 O;color:var(--red)}
+.src{font:400 24px M;color:rgba(255,255,255,.65);margin-top:26px}
+ul{list-style:none;display:flex;flex-direction:column;gap:20px;margin-top:10px}
+li{font:700 40px/1.3 M;padding:14px 0 14px 30px;border-left:7px solid var(--gold)}
+.red li{border-left-color:var(--red)} .green li{border-left-color:var(--grn)}
+.side li{font-size:38px}
+#tag{position:absolute;right:70px;top:56px;font:700 20px M;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.75);text-shadow:0 1px 8px #000}
+#tag b{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);margin-right:12px;vertical-align:2px}
+</style></head><body><div id="scrim"></div><div id="box"></div><div id="tag"><b></b>Насли огоҳ – ҷомеаи бехатар</div>
+<script>
+window.show=s=>{
+  document.body.className=(s.pos||'low')+(s.red?' red':'')+(s.green?' green':'');
+  const h=[];
+  if(s.kicker)h.push(`<div class="kicker">${s.kicker}</div>`);
+  if(s.big)h.push(`<div class="big">${s.big}</div>`);
+  if(s.title)h.push(`<div class="title">${s.title}</div>`);
+  if(s.text)h.push(`<div class="text">${s.text}</div>`);
+  if(s.list)h.push('<ul>'+s.list.map(x=>`<li>${x}</li>`).join('')+'</ul>');
+  if(s.src)h.push(`<div class="src">Манбаъ: ${s.src}</div>`);
+  document.getElementById('box').innerHTML=h.join('');
+  document.getElementById('scrim').style.display=s.pos==='none'?'none':'';
+  document.getElementById('tag').style.display=(s.pos==='none'||s.pos==='center'&&s.title&&/Насли/.test(s.title))?'none':'';
+};
+</script></body></html>

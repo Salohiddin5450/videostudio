@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<title>Насли огоҳ – ҷомеаи бехатар</title>
+<style>
+@font-face{font-family:M;font-weight:400;src:url(fonts/montserrat-cyrillic-ext-400-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:400;src:url(fonts/montserrat-cyrillic-400-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-cyrillic-ext-900-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-cyrillic-900-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:M;font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:O;font-weight:500;src:url(fonts/oswald-cyrillic-ext-500-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:500;src:url(fonts/oswald-cyrillic-500-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:500;src:url(fonts/oswald-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+@font-face{font-family:O;font-weight:700;src:url(fonts/oswald-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:O;font-weight:700;src:url(fonts/oswald-cyrillic-700-normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:O;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2212}
+
+:root{--bg:#070b16;--fg:#f3f1ec;--mut:#9aa3b5;--red:#e63946;--gold:#f2c14e;--grn:#2fbf71;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+body{font-family:M,sans-serif;color:var(--fg)}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+#bg{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%);pointer-events:none}
+
+/* HUD */
+#hud{position:absolute;left:90px;right:90px;top:54px;display:flex;justify-content:space-between;align-items:center;font:700 22px M;letter-spacing:5px;text-transform:uppercase;color:rgba(243,241,236,.7);z-index:5}
+#hud .l b{display:inline-block;width:12px;height:12px;background:var(--red);border-radius:50%;margin-right:14px;vertical-align:2px}
+#hud .r{font:500 26px O;letter-spacing:3px}
+#prog{position:absolute;left:90px;right:90px;bottom:54px;height:4px;background:rgba(255,255,255,.1);border-radius:2px;z-index:5}
+#prog div{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:2px}
+
+/* scenes */
+.scene{position:absolute;inset:0;padding:140px 150px 120px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+.a{animation-duration:.9s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-delay:var(--d,0s);animation-play-state:paused}
+.up{animation-name:up}.pop{animation-name:pop}.wipe{animation-name:wipe}.fade{animation-name:fade}.left{animation-name:left}.right{animation-name:right}.grow{animation-name:grow}
+@keyframes up{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.04)}100%{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.kicker{font:700 26px M;letter-spacing:7px;text-transform:uppercase;color:var(--gold);margin-bottom:28px}
+.kicker.red{color:var(--red)}
+.h1{font:700 128px/1.02 O;text-transform:uppercase;letter-spacing:1px}
+.h2{font:700 88px/1.06 O;text-transform:uppercase}
+.h3{font:700 60px/1.1 O;text-transform:uppercase}
+.h1 em,.h2 em,.h3 em{font-style:normal;color:var(--red)}
+.gold{color:var(--gold)}
+.p{font:400 38px/1.45 M;color:#d9dce4;max-width:1400px}
+.p b{color:var(--fg);font-weight:700}
+.sm{font:400 28px/1.5 M;color:var(--mut)}
+.bar{width:160px;height:8px;background:var(--red);transform-origin:left;margin:34px 0}
+.row{display:flex;gap:40px;align-items:center}
+
+/* intro */
+.badge{display:inline-flex;align-items:center;gap:18px;padding:16px 30px;border:2px solid var(--line);border-radius:60px;font:700 26px M;letter-spacing:1px;background:rgba(255,255,255,.04)}
+.badge i{width:14px;height:14px;border-radius:50%;background:var(--gold)}
+
+/* list rows */
+.list{display:flex;flex-direction:column;gap:22px;margin-top:40px}
+.li{display:flex;align-items:center;gap:30px;padding:22px 34px;background:var(--card);border-left:6px solid var(--red);border-radius:6px;font:400 34px/1.35 M}
+.li b{font-weight:700}
+.li .n{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--red);font:700 32px O;color:#fff}
+.li.g{border-left-color:var(--grn)} .li.g .n{background:var(--grn)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-top:40px}
+.cols2 .li{font-size:31px;padding:20px 28px}
+
+/* phone */
+.phone{position:absolute;right:190px;top:120px;width:500px;height:860px;border-radius:56px;background:#0f1422;border:3px solid #2a3248;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 12px #161c2d;overflow:hidden}
+.phone .top{height:120px;padding:52px 30px 0;display:flex;align-items:center;gap:18px;background:#141b2c;border-bottom:1px solid #222a3e}
+.phone .av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f2c14e,#e63946);display:grid;place-items:center;font:700 22px M;color:#111}
+.phone .nm{font:700 22px M}.phone .st{font:400 17px M;color:var(--grn)}
+.phone .msgs{padding:26px 22px;display:flex;flex-direction:column;gap:16px}
+.msg{max-width:84%;padding:16px 20px;border-radius:22px;font:400 22px/1.38 M}
+.msg.in{align-self:flex-start;background:#1f2840;border-bottom-left-radius:6px}
+.msg.out{align-self:flex-end;background:#2b6cdf;border-bottom-right-radius:6px}
+.msg.sys{align-self:center;background:transparent;color:var(--mut);font-size:19px;border:1px dashed #34405c;border-radius:14px}
+.msg .flag{display:block;margin-top:8px;font:700 15px M;letter-spacing:2px;color:#ff8a93;text-transform:uppercase}
+.side{max-width:960px}
+
+/* chips */
+.chips{display:flex;gap:30px;margin-top:50px}
+.chip{flex:1;padding:34px 34px 38px;background:var(--card);border-top:6px solid var(--gold);border-radius:8px}
+.chip h4{font:700 46px O;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.chip p{font:400 29px/1.45 M;color:#d9dce4}
+.chip:nth-child(3){border-top-color:var(--red)} .chip:nth-child(3) h4{color:var(--red)}
+.plus{align-self:center;font:700 70px O;color:var(--mut)}
+
+/* stats */
+.stat{font:700 230px/1 O;color:var(--red);letter-spacing:-2px}
+.stat small{font-size:110px;color:var(--fg);margin-left:20px}
+.stats3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-top:40px;align-items:end}
+.sbox{padding:34px;background:var(--card);border-radius:8px;border-top:6px solid var(--gold)}
+.sbox .v{font:700 96px/1 O;color:var(--gold)}
+.sbox .t{font:400 28px/1.4 M;color:#d9dce4;margin-top:14px}
+
+/* grid of forms */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.tile{padding:34px 32px;background:var(--card);border-radius:10px;border:1px solid var(--line);display:flex;gap:26px;align-items:center;min-height:170px}
+.tile svg{flex:none;width:74px;height:74px;stroke:var(--gold);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tile span{font:700 34px/1.25 M}
+
+/* law */
+.laws{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-top:46px}
+.law{padding:36px 34px;background:var(--card);border-radius:10px;border:1px solid var(--line);position:relative}
+.law .tag{font:700 20px M;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.law h4{font:700 34px/1.3 M;margin-bottom:16px}
+.law p{font:400 26px/1.45 M;color:#c9cdd8}
+.note{margin-top:38px;padding:26px 34px;border-radius:10px;background:rgba(47,191,113,.12);border:1px solid rgba(47,191,113,.4);font:400 31px/1.45 M}
+.note b{color:var(--grn)}
+
+/* help */
+.big102{font:700 300px/0.9 O;color:var(--red);text-shadow:0 0 80px rgba(230,57,70,.45)}
+.helpgrid{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center;margin-top:30px}
+.hl{display:flex;flex-direction:column;gap:22px}
+
+/* outro */
+.center{align-items:center;text-align:center}
+.center .p{margin:0 auto}
+.lock{width:120px;height:120px;stroke:var(--gold);fill:none;stroke-width:3;margin-bottom:30px}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div id="vig"></div>
+<div id="hud"><div class="l"><b></b>Насли огоҳ – ҷомеаи бехатар</div><div class="r" id="cnt">01 / 13</div></div>
+<div id="prog"><div></div></div>
+
+<!-- 1. INTRO -->
+<section class="scene" data-dur="8">
+  <div class="kicker a fade" style="--d:.3s">Озмуни вилоятӣ · Беҳтарин видеоролик</div>
+  <div class="h1 a up" style="--d:.6s">Насли огоҳ —</div>
+  <div class="h1 a up" style="--d:1s"><em>ҷомеаи бехатар</em></div>
+  <div class="bar a grow" style="--d:1.6s"></div>
+  <div class="p a up" style="--d:2s">Видеоролики иҷтимоӣ дар самти <b>муқовимат ба савдои одамон</b></div>
+  <div style="margin-top:44px"><span class="badge a fade" style="--d:2.8s"><i></i>2027 — Соли байналмилалии маърифати ҳуқуқӣ</span></div>
+</section>
+
+<!-- 2. STORY HOOK -->
+<section class="scene" data-dur="9">
+  <div class="sm a fade" style="--d:.2s">Ин ҳикоя тахайюлӣ аст. Аммо ҳазорон нафар онро дар ҳаёти воқеӣ аз сар гузаронидаанд.</div>
+  <div class="h1 a up" style="--d:1.2s;margin-top:40px">Фаррух <em>19</em>-сола аст.</div>
+  <div class="p a up" style="--d:2.6s;margin-top:30px;font-size:46px">Ӯ кор меҷӯяд, то ба оилааш кумак кунад.</div>
+  <div class="p a up" style="--d:4.6s;margin-top:20px;font-size:46px;color:var(--gold)">Як шаб ба телефонаш паём омад…</div>
+</section>
+
+<!-- 3. CHAT -->
+<section class="scene" data-dur="15">
+  <div class="side">
+    <div class="kicker a fade" style="--d:.2s">Паёми «бахт»</div>
+    <div class="h2 a up" style="--d:.5s">Кори хуб.<br>Маоши калон.<br><span class="gold">Бе ташвиш.</span></div>
+    <div class="p a up" style="--d:9s;margin-top:40px;max-width:820px">Ҳамааш хеле хуб менамуд…<br><b>Ҳатто аз ҳад зиёд хуб.</b></div>
+  </div>
+  <div class="phone a right" style="--d:.4s">
+    <div class="top"><div class="av">К</div><div><div class="nm">Кор дар хориҷа</div><div class="st">онлайн</div></div></div>
+    <div class="msgs">
+      <div class="msg in a pop" style="--d:1.4s">Салом! Барои ҷавонон кори хуб дар хориҷа ҳаст.</div>
+      <div class="msg in a pop" style="--d:3s">Маош — 2000 доллар дар як моҳ. Таҷриба лозим нест.</div>
+      <div class="msg in a pop" style="--d:4.6s">Роҳкиро ва ҳуҷҷатҳоро худамон тайёр мекунем.</div>
+      <div class="msg out a pop" style="--d:6.4s">Рост мегӯед? Шартнома ҳаст?</div>
+      <div class="msg in a pop" style="--d:8.2s">Шартнома лозим нест, ба мо бовар кунед. Фақат ба касе нагӯед — ҷой кам аст!</div>
+      <div class="msg out a pop" style="--d:11s">Хуб, ман розӣ!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THREE WEEKS LATER -->
+<section class="scene" data-dur="15">
+  <div class="kicker red a fade" style="--d:.2s">Се ҳафта пас</div>
+  <div class="list">
+    <div class="li a left" style="--d:.7s"><span class="n">1</span><span>Шиносномаашро «барои бақайдгирӣ» гирифтанд — <b>ва барнагардониданд.</b></span></div>
+    <div class="li a left" style="--d:2.4s"><span class="n">2</span><span>Роҳкиро, ҷой ва хӯрокро <b>ҳамчун «қарз»</b> ҳисоб карданд.</span></div>
+    <div class="li a left" style="--d:4.1s"><span class="n">3</span><span>Рӯзе 14 соат кор — <b>бе маош.</b></span></div>
+    <div class="li a left" style="--d:5.8s"><span class="n">4</span><span>Телефонашро гирифтанд. <b>Берун баромадан манъ аст.</b></span></div>
+  </div>
+  <div class="h2 a pop" style="--d:8.6s;margin-top:50px">Ин — <em>савдои одамон</em> аст.</div>
+</section>
+
+<!-- 5. DEFINITION -->
+<section class="scene" data-dur="15">
+  <div class="kicker a fade" style="--d:.2s">Мафҳуми асосӣ</div>
+  <div class="h2 a up" style="--d:.4s">Савдои одамон <em>чист?</em></div>
+  <div class="p a up" style="--d:1.4s;margin-top:30px;max-width:1600px">Ҷалб, интиқол, супоридан, пинҳон кардан ё қабул кардани одам бо роҳи таҳдид, зӯроварӣ, фиреб ё истифода аз ҳолати ночории ӯ — <b>бо мақсади истисмор.</b></div>
+  <div class="chips">
+    <div class="chip a up" style="--d:4.2s"><h4>Амал</h4><p>ҷалб, интиқол, супоридан, пинҳон кардан, қабул</p></div>
+    <div class="plus a fade" style="--d:5s">+</div>
+    <div class="chip a up" style="--d:5.4s"><h4>Восита</h4><p>фиреб, таҳдид, зӯроварӣ, қарз, сӯиистифода аз эҳтиёҷ</p></div>
+    <div class="plus a fade" style="--d:6.2s">=</div>
+    <div class="chip a up" style="--d:6.6s"><h4>Мақсад</h4><p>истисмор: меҳнати маҷбурӣ, истисмори ҷинсӣ, ғуломӣ</p></div>
+  </div>
+  <div class="sm a fade" style="--d:9s;margin-top:34px">Розигие, ки бо роҳи фиреб гирифта шудааст, <b style="color:var(--fg)">аҳамияти ҳуқуқӣ надорад.</b></div>
+</section>
+
+<!-- 6. STATS -->
+<section class="scene" data-dur="12">
+  <div class="kicker a fade" style="--d:.2s">Миқёси мушкилот</div>
+  <div class="stats3">
+    <div class="a up" style="--d:.5s">
+      <div class="stat" id="count">27,6<small>млн</small></div>
+      <div class="p" style="font-size:34px">нафар дар ҷаҳон дар ҳолати <b>меҳнати маҷбурӣ</b> қарор доранд</div>
+    </div>
+    <div class="sbox a up" style="--d:2.8s"><div class="v">1 аз 3</div><div class="t">қурбониёни ошкоршудаи савдои одамон — <b>кӯдакон</b></div></div>
+    <div class="sbox a up" style="--d:4.4s"><div class="v">30 июл</div><div class="t">Рӯзи ҷаҳонии мубориза бар зидди савдои одамон</div></div>
+  </div>
+  <div class="sm a fade" style="--d:6s;margin-top:44px">Манбаъҳо: Созмони байналмилалии меҳнат (2022); Дафтари СММ оид ба маводи мухаддир ва ҷиноят (UNODC); Маҷмаи умумии СММ.</div>
+</section>
+
+<!-- 7. FORMS -->
+<section class="scene" data-dur="14">
+  <div class="kicker a fade" style="--d:.2s">Шаклҳои истисмор</div>
+  <div class="h2 a up" style="--d:.4s">Савдои одамон <em>чеҳраҳои гуногун</em> дорад</div>
+  <div class="grid3">
+    <div class="tile a pop" style="--d:1.6s"><svg viewBox="0 0 48 48"><path d="M8 40h32M14 40V22l10-8 10 8v18M20 40V28h8v12"/></svg><span>Меҳнати маҷбурӣ</span></div>
+    <div class="tile a pop" style="--d:2.2s"><svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="7"/><path d="M12 42c0-8 5-14 12-14s12 6 12 14M8 8l32 32"/></svg><span>Истисмори ҷинсӣ</span></div>
+    <div class="tile a pop" style="--d:2.8s"><svg viewBox="0 0 48 48"><circle cx="15" cy="24" r="7"/><circle cx="33" cy="24" r="7"/><path d="M22 24h4"/></svg><span>Ғуломии қарзӣ</span></div>
+    <div class="tile a pop" style="--d:3.4s"><svg viewBox="0 0 48 48"><path d="M14 30c0 6 4 10 10 10s10-4 10-10v-6H14z"/><path d="M24 8v10M18 12l6-4 6 4"/></svg><span>Гадоии маҷбурӣ</span></div>
+    <div class="tile a pop" style="--d:4s"><svg viewBox="0 0 48 48"><circle cx="18" cy="26" r="9"/><circle cx="30" cy="26" r="9"/><path d="M14 10l4 6 4-6M26 10l4 6 4-6"/></svg><span>Издивоҷи маҷбурӣ</span></div>
+    <div class="tile a pop" style="--d:4.6s"><svg viewBox="0 0 48 48"><path d="M24 40S8 30 8 18a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 12-16 22-16 22z"/><path d="M18 22h12"/></svg><span>Гирифтани узвҳои бадан</span></div>
+  </div>
+</section>
+
+<!-- 8. RED FLAGS -->
+<section class="scene" data-dur="18">
+  <div class="kicker red a fade" style="--d:.2s">Ҳушёр бошед</div>
+  <div class="h2 a up" style="--d:.4s"><em>6 аломати</em> хатар</div>
+  <div class="sm a fade" style="--d:1.2s;margin-top:14px">Агар ҳатто якеро дидед — истед, санҷед ва бо наздикон маслиҳат кунед.</div>
+  <div class="cols2">
+    <div class="li a left" style="--d:2.2s"><span class="n">!</span><span>Маоши хеле баланд — <b>бе таҷриба ва бе маълумот</b></span></div>
+    <div class="li a right" style="--d:3.8s"><span class="n">!</span><span><b>«Шартнома лозим нест»</b> ё шартнома бо забони нофаҳмо</span></div>
+    <div class="li a left" style="--d:5.4s"><span class="n">!</span><span>Шиносномаатонро <b>«барои нигоҳдорӣ»</b> талаб мекунанд</span></div>
+    <div class="li a right" style="--d:7s"><span class="n">!</span><span>Роҳкиро «ройгон» — баъд <b>«қарз»</b> мешавад</span></div>
+    <div class="li a left" style="--d:8.6s"><span class="n">!</span><span><b>«Ба касе нагӯ», «тезтар қарор деҳ»</b></span></div>
+    <div class="li a right" style="--d:10.2s"><span class="n">!</span><span>Ширкат <b>номи расмӣ ва суроға надорад</b> — танҳо дар шабакаҳои иҷтимоӣ</span></div>
+  </div>
+</section>
+
+<!-- 9. LAW -->
+<section class="scene" data-dur="17">
+  <div class="kicker a fade" style="--d:.2s">Заминаи ҳуқуқӣ</div>
+  <div class="h2 a up" style="--d:.4s">Қонун <em>ҳимоя мекунад</em></div>
+  <div class="laws">
+    <div class="law a up" style="--d:1.6s"><div class="tag">Қонуни ҶТ · 2014</div><h4>«Дар бораи муқовимат ба савдои одамон ва расонидани кумак ба қурбониёни савдои одамон»</h4><p>Пешгирӣ, ошкор кардан, ҳифз ва барқарорсозии қурбониён.</p></div>
+    <div class="law a up" style="--d:3.4s"><div class="tag">Кодекси ҷиноятии ҶТ</div><h4>Моддаи 130<sup>1</sup> — «Савдои одамон»</h4><p>Барои ин ҷиноят ҷавобгарии ҷиноятӣ муқаррар шудааст.</p></div>
+    <div class="law a up" style="--d:5.2s"><div class="tag">Ҳуқуқи байналмилалӣ</div><h4>Протоколи Палермо, СММ (2000)</h4><p>Оид ба пешгирӣ, рафъ ва ҷазо барои савдои одамон, бахусус занон ва кӯдакон.</p></div>
+  </div>
+  <div class="note a up" style="--d:8s">Қурбонии савдои одамон <b>ҷинояткор нест.</b> Ӯ ба кумак ҳуқуқ дорад: ҷойи бехатар, ёрии тиббӣ, равонӣ ва ҳуқуқӣ.</div>
+</section>
+
+<!-- 10. RULES -->
+<section class="scene" data-dur="18">
+  <div class="kicker a fade" style="--d:.2s">Пеш аз сафар ба хориҷа</div>
+  <div class="h2 a up" style="--d:.4s"><span class="gold">6 қоидаи</span> бехатарӣ</div>
+  <div class="cols2">
+    <div class="li g a left" style="--d:1.8s"><span class="n">1</span><span>Ширкат ва иҷозатномаи онро дар <b>Хадамоти муҳоҷират</b> санҷед</span></div>
+    <div class="li g a right" style="--d:3.4s"><span class="n">2</span><span><b>Шартномаи меҳнатиро</b> пеш аз сафар, бо забони фаҳмо имзо кунед</span></div>
+    <div class="li g a left" style="--d:5s"><span class="n">3</span><span>Шиносномаро <b>ба ҳеҷ кас надиҳед</b>; нусхаашро дар назди оила гузоред</span></div>
+    <div class="li g a right" style="--d:6.6s"><span class="n">4</span><span>Суроға ва рақами корфарморо <b>ба наздикон диҳед</b></span></div>
+    <div class="li g a left" style="--d:8.2s"><span class="n">5</span><span>Рақами <b>сафорати Тоҷикистонро</b> дар он кишвар нигоҳ доред</span></div>
+    <div class="li g a right" style="--d:9.8s"><span class="n">6</span><span>Бо оила <b>калимаи рамзии «хатар»</b>-ро пешакӣ созиш кунед</span></div>
+  </div>
+</section>
+
+<!-- 11. HELP -->
+<section class="scene" data-dur="12">
+  <div class="kicker red a fade" style="--d:.2s">Агар шумо ё наздикатон дар хатар бошед</div>
+  <div class="helpgrid">
+    <div class="a pop" style="--d:.8s"><div class="big102">102</div><div class="sm" style="text-align:center;letter-spacing:6px;text-transform:uppercase">Милитсия</div></div>
+    <div class="hl">
+      <div class="li a right" style="--d:2s;border-left-color:var(--gold)"><span>Ба <b>сафорат ё консулгарии Тоҷикистон</b> муроҷиат кунед</span></div>
+      <div class="li a right" style="--d:3.4s;border-left-color:var(--gold)"><span>Ба <b>оила, муаллимон</b> ва одамони боэътимод хабар диҳед</span></div>
+      <div class="li a right" style="--d:4.8s;border-left-color:var(--gold)"><span>Далелҳоро нигоҳ доред: <b>паёмҳо, рақамҳо, номҳо</b></span></div>
+    </div>
+  </div>
+  <div class="h3 a up" style="--d:7s;margin-top:50px">Хомӯш набошед. <em>Гап задан</em> — қадами аввал ба сӯи озодӣ.</div>
+</section>
+
+<!-- 12. REWIND -->
+<section class="scene" data-dur="12">
+  <div class="side">
+    <div class="kicker a fade" style="--d:.2s">Агар Фаррух огоҳ мебуд…</div>
+    <div class="h2 a up" style="--d:.5s">Як саволи дуруст —<br><em>як ҳаёти</em> наҷотёфта.</div>
+    <div class="p a up" style="--d:8s;margin-top:40px;max-width:820px">Огоҳӣ — <b>беҳтарин ҳимоя.</b></div>
+  </div>
+  <div class="phone a right" style="--d:.4s">
+    <div class="top"><div class="av">К</div><div><div class="nm">Кор дар хориҷа</div><div class="st">онлайн</div></div></div>
+    <div class="msgs">
+      <div class="msg in a pop" style="--d:1.4s">Маош — 2000 доллар. Шартнома лозим нест. Ба касе нагӯед!<span class="flag">⚠ аломати хатар</span></div>
+      <div class="msg out a pop" style="--d:3.4s">Номи расмии ширкат? Иҷозатнома? Шартнома?</div>
+      <div class="msg out a pop" style="--d:5.2s">Ман аввал дар Хадамоти муҳоҷират месанҷам ва бо падарам маслиҳат мекунам.</div>
+      <div class="msg sys a fade" style="--d:7.4s">Корбар суҳбатро тарк кард</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. OUTRO -->
+<section class="scene center" data-dur="10">
+  <svg class="lock a pop" style="--d:.3s" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/></svg>
+  <div class="h1 a up" style="--d:.8s">Насли огоҳ —<br><em>ҷомеаи бехатар</em></div>
+  <div class="p a up" style="--d:2.4s;margin-top:34px">Ин маълумотро бо дӯстон ва наздикони худ мубодила кунед.</div>
+  <div style="margin-top:44px"><span class="badge a fade" style="--d:3.6s"><i></i>2027 — Соли байналмилалии маърифати ҳуқуқӣ</span></div>
+</section>
+</div>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+let starts=[],total=0;
+scenes.forEach(s=>{starts.push(total);total+=+s.dataset.dur});
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
+// deterministic pseudo-random points ("people" network)
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const P=[...Array(70)].map(()=>({x:rnd()*1920,y:rnd()*1080,vx:(rnd()-.5)*14,vy:(rnd()-.5)*10,p:rnd()*6.28}));
+function drawBg(t){
+  cx.fillStyle='#070b16';cx.fillRect(0,0,1920,1080);
+  const g1=cx.createRadialGradient(1500+Math.sin(t*.07)*200,200,0,1500,200,1100);
+  g1.addColorStop(0,'rgba(230,57,70,.20)');g1.addColorStop(1,'rgba(230,57,70,0)');
+  cx.fillStyle=g1;cx.fillRect(0,0,1920,1080);
+  const g2=cx.createRadialGradient(200,1000+Math.cos(t*.05)*120,0,200,1000,1000);
+  g2.addColorStop(0,'rgba(40,80,170,.28)');g2.addColorStop(1,'rgba(40,80,170,0)');
+  cx.fillStyle=g2;cx.fillRect(0,0,1920,1080);
+  const pts=P.map(p=>({x:((p.x+p.vx*t)%2040+2040)%2040-60,y:((p.y+p.vy*t)%1200+1200)%1200-60,p:p.p}));
+  cx.lineWidth=1;
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);
+    if(d<210){cx.strokeStyle=`rgba(160,175,210,${.11*(1-d/210)})`;cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke();}
+  }
+  pts.forEach(p=>{cx.fillStyle=`rgba(200,210,235,${.25+.2*Math.sin(t*1.3+p.p)})`;cx.beginPath();cx.arc(p.x,p.y,2.6,0,6.28);cx.fill();});
+}
+window.init=()=>total;
+window.render=t=>{
+  drawBg(t);
+  let k=0;while(k+1<scenes.length&&t>=starts[k+1])k++;
+  scenes.forEach((s,i)=>{
+    const lt=t-starts[i],d=+s.dataset.dur;
+    let op=0;
+    if(i===k){op=Math.min(1,lt/.5,(d-lt)/.5);if(i===0)op=Math.min(1,lt/.8,(d-lt)/.5);if(i===scenes.length-1)op=Math.min(1,lt/.5,(d-lt)/1.2);}
+    s.style.opacity=Math.max(0,op);
+    s.style.visibility=op>0?'visible':'hidden';
+    if(i===k){
+      s.style.transform=`scale(${1+.025*lt/d})`;
+      s.getAnimations({subtree:true}).forEach(a=>{a.currentTime=Math.max(0,lt*1000);});
+    }
+  });
+  document.getElementById('cnt').textContent=String(k+1).padStart(2,'0')+' / '+scenes.length;
+  document.querySelector('#prog div').style.width=(t/total*100)+'%';
+  return total;
+};
+</script>
+</body>
+</html>

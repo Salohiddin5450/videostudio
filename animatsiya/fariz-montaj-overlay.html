@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Dr. Fariz — montaj overlay</title>
+<style>
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+body.preview { background: #556; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Nunito', sans-serif; color: #fff; }
+.abs { position: absolute; }
+/* progress */
+#prog { left: 0; top: 0; height: 8px; background: linear-gradient(90deg,#2de1c2,#7cf3ff); box-shadow: 0 0 14px #2de1c2; }
+/* subtitles */
+#sub { left: 60px; right: 60px; top: 1330px; text-align: center; font-weight: 900; font-size: 74px; line-height: 1.08; letter-spacing: -0.5px; text-transform: uppercase; }
+#sub span { display: inline-block; margin: 0 9px; color: #fff; -webkit-text-stroke: 3px #0a1a2a; paint-order: stroke fill;
+  text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 22px rgba(0,0,0,.45); }
+#sub span.on { color: #2de1c2; }
+#sub span.hot.on, #sub span.hot { color: #ffd23f; }
+/* hook badge */
+.pill { display: inline-flex; align-items: center; gap: 18px; padding: 20px 36px; border-radius: 60px; font-weight: 900; font-size: 44px; white-space: nowrap; }
+#hook { left: 50%; top: 230px; transform-origin: center; }
+#hook .pill { background: #fff; color: #0a2440; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+#hook .dot { width: 54px; height: 54px; border-radius: 50%; background: #2de1c2; color: #04313a; display: grid; place-items: center; font-size: 40px; }
+/* question bubble */
+#qb { left: 760px; top: 330px; width: 210px; height: 190px; }
+/* pain sticker */
+#pain { left: 640px; top: 760px; width: 330px; }
+#pain .lbl { position: absolute; left: 50%; top: 250px; transform: translateX(-50%) rotate(-6deg); background: #ff3b5c; color: #fff; font-weight: 1000; font-size: 52px; padding: 8px 26px; border-radius: 18px; box-shadow: 0 10px 0 #a0102b; }
+/* chips */
+.chip { left: 70px; display: flex; align-items: center; gap: 22px; background: rgba(8,22,38,.82); border: 3px solid rgba(45,225,194,.7); border-radius: 28px; padding: 22px 34px; font-weight: 900; font-size: 50px; backdrop-filter: blur(6px); }
+.chip .ar { width: 64px; height: 64px; border-radius: 18px; background: #ff3b5c; display: grid; place-items: center; }
+#chip1 { top: 900px; } #chip2 { top: 1050px; }
+/* 2x card */
+#card2 { left: 50%; top: 860px; width: 820px; margin-left: -410px; background: #fff; color: #0a2440; border-radius: 44px; padding: 34px 40px 40px; box-shadow: 0 24px 70px rgba(0,0,0,.4); text-align: center; }
+#card2 .t1 { font-weight: 1000; font-size: 104px; line-height: 1; letter-spacing: -2px; }
+#card2 .t1 b { color: #10b9a0; }
+#card2 .t2 { margin-top: 10px; font-weight: 800; font-size: 44px; color: #4a6078; }
+#card2 .row { display: flex; justify-content: center; gap: 30px; margin-top: 26px; }
+#card2 .m { width: 160px; height: 120px; border-radius: 24px; border: 4px solid #d5e3ee; display: grid; place-items: center; font-weight: 900; font-size: 38px; color: #8aa0b5; position: relative; }
+#card2 .m.ok { border-color: #10b9a0; color: #10b9a0; background: #e6fbf7; }
+#card2 .m svg { position: absolute; right: -18px; top: -18px; }
+/* name lower third */
+#name { left: 60px; top: 1030px; }
+#name .box { display: flex; align-items: center; gap: 26px; background: #fff; color: #0a2440; border-radius: 36px; padding: 22px 40px 22px 22px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+#name .av { width: 120px; height: 120px; border-radius: 30px; background: linear-gradient(135deg,#2de1c2,#0aa0c8); display: grid; place-items: center; }
+#name .n { font-weight: 1000; font-size: 64px; line-height: 1; }
+#name .r { font-weight: 800; font-size: 38px; color: #4a6078; margin-top: 6px; }
+#exp { left: 60px; top: 1215px; }
+#exp .pill { background: #ffd23f; color: #3a2a00; font-size: 46px; box-shadow: 0 10px 0 #c79a00; }
+/* handle chip */
+#handle { left: 50%; top: 230px; }
+#handle .pill { background: linear-gradient(90deg,#f58529,#dd2a7b,#8134af); color: #fff; font-size: 46px; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+/* CTA */
+#cta { left: 0; top: 0; width: 1080px; height: 1920px; }
+#flash { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; }
+#ctaTitle { left: 60px; right: 60px; top: 360px; text-align: center; font-weight: 1000; font-size: 92px; line-height: 1.02; text-transform: uppercase; letter-spacing: -1px; }
+#ctaTitle .y { color: #2de1c2; }
+#prof { left: 90px; top: 760px; width: 900px; background: #fff; color: #10202e; border-radius: 48px; padding: 44px; box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+#prof .top { display: flex; align-items: center; gap: 34px; }
+#prof .ava { width: 170px; height: 170px; border-radius: 50%; padding: 7px; background: conic-gradient(#f58529,#dd2a7b,#8134af,#f58529); }
+#prof .ava div { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg,#2de1c2,#0aa0c8); border: 6px solid #fff; display: grid; place-items: center; }
+#prof .h { font-weight: 1000; font-size: 58px; }
+#prof .s { font-weight: 700; font-size: 36px; color: #5b6b7a; margin-top: 4px; }
+#btn { margin-top: 38px; height: 120px; border-radius: 30px; background: #0095f6; color: #fff; display: grid; place-items: center; font-weight: 1000; font-size: 52px; }
+#btn.done { background: #e9eef3; color: #10202e; }
+#hand { left: 640px; top: 1075px; width: 150px; }
+#ctaSub { left: 60px; right: 60px; top: 1330px; text-align: center; font-weight: 900; font-size: 58px; line-height: 1.15; }
+#hours { left: 50%; top: 1500px; }
+#hours .pill { background: rgba(255,255,255,.14); border: 3px solid rgba(255,255,255,.4); font-size: 42px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="prog" class="abs"></div>
+
+  <div id="hook" class="abs"><div class="pill"><div class="dot">?</div><span>Har kuni eshitadigan savolim</span></div></div>
+
+  <svg id="qb" class="abs" viewBox="0 0 210 190">
+    <path d="M20 10h170a14 14 0 0 1 14 14v104a14 14 0 0 1-14 14H90l-46 38 8-38H20A14 14 0 0 1 6 128V24A14 14 0 0 1 20 10z" fill="#ffd23f" stroke="#0a1a2a" stroke-width="6"/>
+    <text x="105" y="118" text-anchor="middle" font-family="Nunito" font-weight="1000" font-size="104" fill="#0a1a2a">?!</text>
+  </svg>
+
+  <div id="pain" class="abs">
+    <svg viewBox="0 0 330 260" width="330" height="260">
+      <g id="painG">
+        <path d="M165 30c-30-22-90-26-110 14-18 38 6 80 14 120 8 40 14 82 38 82 22 0 22-60 58-60s36 60 58 60c24 0 30-42 38-82 8-40 32-82 14-120-20-40-80-36-110-14z" fill="#fff" stroke="#0a1a2a" stroke-width="8"/>
+        <path d="M150 60l20 40-26 20 22 40" fill="none" stroke="#ff3b5c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="120" cy="120" r="9" fill="#0a1a2a"/><circle cx="210" cy="120" r="9" fill="#0a1a2a"/>
+        <path d="M130 170q35-22 70 0" fill="none" stroke="#0a1a2a" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <g stroke="#ff3b5c" stroke-width="9" stroke-linecap="round" id="painRays">
+        <path d="M30 40l-22-14"/><path d="M22 96h-20"/><path d="M300 40l22-14"/><path d="M308 96h20"/>
+      </g>
+    </svg>
+    <div class="lbl">OG'RIQ!</div>
+  </div>
+
+  <div id="chip1" class="abs chip"><div class="ar"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 4l14 16H25v16H15V20H6z" fill="#fff"/></svg></div><span>Davolash bosqichlari</span></div>
+  <div id="chip2" class="abs chip"><div class="ar"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 4l14 16H25v16H15V20H6z" fill="#fff"/></svg></div><span>Ko'proq vaqt va xarajat</span></div>
+
+  <div id="card2" class="abs">
+    <div class="t1">1 YILDA <b>2</b> MARTA</div>
+    <div class="t2">stomatolog ko'rigidan o'ting</div>
+    <div class="row">
+      <div class="m" id="m1">1-ko'rik<svg id="ck1" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#10b9a0"/><path d="M16 29l8 8 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="m" id="m2">2-ko'rik<svg id="ck2" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#10b9a0"/><path d="M16 29l8 8 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <div id="name" class="abs"><div class="box">
+    <div class="av"><svg width="76" height="76" viewBox="0 0 100 100"><path d="M50 14c-10-7-30-9-37 5-6 12 2 26 5 40 3 14 5 28 13 28 7 0 7-20 19-20s12 20 19 20c8 0 10-14 13-28 3-14 11-28 5-40-7-14-27-12-37-5z" fill="#fff"/></svg></div>
+    <div><div class="n">Dr. Fariz</div><div class="r">Stomatolog</div></div>
+  </div></div>
+  <div id="exp" class="abs"><div class="pill"><span id="expN">3</span>&nbsp;YILLIK TAJRIBA</div></div>
+
+  <div id="handle" class="abs"><div class="pill">
+    <svg width="50" height="50" viewBox="0 0 50 50"><rect x="4" y="4" width="42" height="42" rx="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="25" cy="25" r="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="37" cy="13" r="3.5" fill="#fff"/></svg>
+    <span>@dr.fariizz</span></div></div>
+
+  <div id="sub" class="abs"></div>
+
+  <div id="cta" class="abs">
+    <div id="ctaTitle" class="abs">Fariz stomatologga<br><span class="y">obuna bo'ling!</span></div>
+    <div id="prof" class="abs">
+      <div class="top">
+        <div class="ava"><div><svg width="92" height="92" viewBox="0 0 100 100"><path d="M50 14c-10-7-30-9-37 5-6 12 2 26 5 40 3 14 5 28 13 28 7 0 7-20 19-20s12 20 19 20c8 0 10-14 13-28 3-14 11-28 5-40-7-14-27-12-37-5z" fill="#fff"/></svg></div></div>
+        <div><div class="h">dr.fariizz</div><div class="s">Stomatolog · Jabbor Rasulov</div></div>
+      </div>
+      <div id="btn">Obuna bo'lish</div>
+    </div>
+    <svg id="hand" class="abs" viewBox="0 0 150 170"><path d="M52 18c0-10 16-10 16 0v56l4-2c0-10 16-10 16 0v6c2-8 16-8 16 2v6c2-8 16-6 16 4v34c0 26-16 40-40 40H72c-16 0-26-8-34-20L14 106c-6-8 4-18 12-12l26 20z" fill="#fff" stroke="#0a1a2a" stroke-width="7" stroke-linejoin="round"/></svg>
+    <div id="ctaSub" class="abs">va foydali kontentlarni<br>kuzatib boring</div>
+    <div id="hours" class="abs"><div class="pill"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#fff" stroke-width="4"/><path d="M22 11v12l8 5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>Har kuni 8:00 – 22:00</div></div>
+  </div>
+  <div id="flash" class="abs"></div>
+</div>
+<script>
+window.DURATION = 36;
+const CTA = 31.6;
+// [display text, out start time, hot?]; '|' = forced new line group
+const W = [
+ ['Har',0.34],['kuni',0.5],['bemorlarimdan',0.68],['|'],['bir',1.48],['savolni',1.64],['eshitaman',2.0],['|'],
+ ['Doktor,',2.74],['nega',3.16],['|'],['barvaqtroq',3.38],['kelmadim,',3.94],['|'],['murojaat',5.24],['qilmadim?',5.64,1],['|'],
+ ['Ko\'pchilik',6.756],['bemorlarimiz',7.196],['|'],['tishlarda',7.956],['og\'riq',8.456,1],['|'],['bo\'lgandagina',8.756],['|'],['stomatologga',9.436],['|'],['murojaat',10.076],['qilishadi',10.496],['|'],
+ ['Lekin',11.216],['u',11.576],['vaqtda',11.696],['|'],['davolash',12.336],['etaplari',12.816],['|'],['ham',13.276],['ko\'payadi',13.496,1],['|'],['va',13.996],['ham',14.136],['ko\'proq',14.776],['|'],['vaqtni',15.156],['talab',15.476],['qiladi',15.756],['|'],
+ ['Agar',16.592],['tishlaringiz',16.812],['|'],['sog\'lom',17.372,1],['va',17.732],['tabiiy',17.852],['|'],['bo\'lishini',18.112],['xohlasangiz',18.512],['|'],
+ ['bir',19.152],['yilda',19.292],['ikki',19.552,1],['bor',19.772,1],['|'],['stomatolog',19.952],['ko\'rigidan',20.472],['|'],['o\'tishingizni',20.872],['|'],['tavsiya',21.412],['beraman',21.752],['|'],
+ ['Men',22.7],['Fariz,',23.2,1],['|'],['uch',23.52,1],['yildan',23.66],['buyon',23.94],['|'],['stomatologiya',24.52],['sohasida',25.54],['|'],['faoliyat',26.0],['yuritaman',26.18],['|'],
+ ['Bu',26.8],['sahifamda',26.94],['|'],['sizlarga',27.52],['|'],['stomatologiya',28.64],['haqida',29.26],['|'],['foydali',29.6,1],['ma\'lumotlarni',30.04],['|'],['ulashib',30.62],['boraman',30.94],['|']
+];
+// build groups
+const G = []; let cur = [];
+for (const w of W) { if (w[0] === '|') { if (cur.length) G.push(cur); cur = []; } else cur.push(w); }
+G.forEach((g, i) => { g.start = g[0][1]; });
+G.forEach((g, i) => { const nx = G[i+1]; g.end = nx ? Math.min(nx.start, g[g.length-1][1] + 1.2) : g[g.length-1][1] + 0.6; });
+
+const $ = id => document.getElementById(id);
+const cl = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const eo = t => 1 - Math.pow(1 - cl(t), 3);
+const back = t => { t = cl(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const elastic = t => { t = cl(t); if (t === 0 || t === 1) return t; return Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1; };
+// in/out envelope: returns progress of in-anim (0..1) and out (0..1)
+function env(t, a, b, din=0.35, dout=0.25) { return { i: cl((t - a) / din), o: cl((t - (b - dout)) / dout), vis: t >= a && t < b }; }
+function show(el, vis) { el.style.display = vis ? '' : 'none'; }
+
+let lastG = -1;
+window.render = function (t) {
+  $('prog').style.width = (cl(t / CTA) * 1080) + 'px';
+  show($('prog'), t < CTA);
+
+  // subtitles
+  const sub = $('sub');
+  const gi = G.findIndex(g => t >= g.start && t < g.end);
+  if (gi !== lastG) { sub.innerHTML = gi < 0 ? '' : G[gi].map(w => `<span class="${w[2] ? 'hot' : ''}">${w[0]}</span>`).join(''); lastG = gi; }
+  if (gi >= 0) {
+    const g = G[gi], spans = sub.children;
+    g.forEach((w, k) => {
+      const p = cl((t - w[1]) / 0.16);
+      spans[k].style.opacity = t >= w[1] ? 1 : 0.0;
+      spans[k].style.transform = `translateY(${(1 - eo(p)) * 26}px) scale(${0.8 + 0.2 * back(p)})`;
+      const isCur = t >= w[1] && (k === g.length - 1 || t < g[k + 1][1]);
+      spans[k].classList.toggle('on', isCur);
+    });
+    // in Q/A bubble region subtitles move up when card visible
+  }
+  sub.style.top = (t >= 19.0 && t < 22.4) ? '1440px' : '1330px';
+
+  // hook badge 0.1 - 6.4
+  { const e = env(t, 0.1, 6.4); show($('hook'), e.vis);
+    if (e.vis) $('hook').style.transform = `translateX(-50%) scale(${back(e.i * 1.0) * (1 - e.o)}) rotate(${(1 - eo(e.i)) * -8}deg)`; }
+  // question bubble 2.74 - 6.4
+  { const e = env(t, 2.74, 6.4); show($('qb'), e.vis);
+    if (e.vis) { const wob = Math.sin((t - 2.74) * 6) * 4; $('qb').style.transform = `scale(${elastic(e.i * 0.7) * (1 - e.o)}) rotate(${wob}deg)`; $('qb').style.transformOrigin = '30% 100%'; } }
+  // pain sticker 8.4 - 11.1
+  { const e = env(t, 8.4, 11.1); show($('pain'), e.vis);
+    if (e.vis) { const sh = Math.sin(t * 55) * 7 * (1 - cl((t - 8.4) / 1.2)) ; $('pain').style.transform = `translateX(${sh}px) scale(${back(e.i) * (1 - e.o)})`;
+      $('painRays').style.opacity = 0.5 + 0.5 * Math.sin(t * 14); } }
+  // chips
+  { const e = env(t, 12.8, 16.25, 0.4); show($('chip1'), e.vis);
+    if (e.vis) { $('chip1').style.transform = `translateX(${(1 - eo(e.i)) * -900 + e.o * -900}px)`; } }
+  { const e = env(t, 14.8, 16.25, 0.4); show($('chip2'), e.vis);
+    if (e.vis) { $('chip2').style.transform = `translateX(${(1 - eo(e.i)) * -900 + e.o * -900}px)`; } }
+  for (const [id, a] of [['chip1', 12.8], ['chip2', 14.8]]) {
+    const ar = $(id).querySelector('.ar'); const p = cl((t - a - 0.3) / 0.6);
+    ar.style.transform = `translateY(${-Math.sin(p * Math.PI) * 14}px)`;
+  }
+  // 2x card 19.15 - 22.35
+  { const e = env(t, 19.15, 22.35, 0.45); show($('card2'), e.vis);
+    if (e.vis) { $('card2').style.transform = `translateY(${(1 - eo(e.i)) * 160}px) scale(${(0.7 + 0.3 * back(e.i)) * (1 - 0.3 * e.o)})`; $('card2').style.opacity = 1 - e.o; }
+    const c1 = cl((t - 19.6) / 0.3), c2 = cl((t - 19.85) / 0.3);
+    $('ck1').style.transform = `scale(${back(c1)})`; $('ck2').style.transform = `scale(${back(c2)})`;
+    $('m1').classList.toggle('ok', c1 > 0); $('m2').classList.toggle('ok', c2 > 0); }
+  // name lower third 22.65 - 26.7
+  { const e = env(t, 22.65, 26.7, 0.45); show($('name'), e.vis);
+    if (e.vis) { $('name').style.transform = `translateX(${(1 - eo(e.i)) * -1000 + eo(e.o) * -1000}px)`; } }
+  { const e = env(t, 23.45, 26.7, 0.35); show($('exp'), e.vis);
+    if (e.vis) { $('exp').style.transform = `scale(${back(e.i) * (1 - e.o)})`; $('exp').style.transformOrigin = 'left center';
+      $('expN').textContent = Math.max(1, Math.min(3, Math.floor(1 + cl((t - 23.45) / 0.5) * 2.99))); } }
+  // handle chip 26.8 - 31.5
+  { const e = env(t, 26.8, 31.55, 0.4); show($('handle'), e.vis);
+    if (e.vis) { $('handle').style.transform = `translateX(-50%) translateY(${(1 - eo(e.i)) * -200}px) scale(${1 + 0.05 * Math.sin((t - 26.8) * 5) * (t > 29.6 ? 1 : 0)})`; $('handle').style.opacity = 1 - e.o; } }
+
+  // CTA
+  const c = t - CTA; show($('cta'), c >= 0);
+  if (c >= 0) {
+    const ti = cl(c / 0.45); $('ctaTitle').style.transform = `translateY(${(1 - eo(ti)) * -120}px) scale(${0.8 + 0.2 * back(ti)})`; $('ctaTitle').style.opacity = ti;
+    const pi = cl((c - 0.3) / 0.5); $('prof').style.transform = `translateY(${(1 - eo(pi)) * 500}px) scale(${0.85 + 0.15 * back(pi)})`; $('prof').style.opacity = cl(pi * 2);
+    // hand moves in, taps at 2.0s
+    const hi = cl((c - 1.1) / 0.6); const tap = c >= 1.95 && c < 2.25 ? 0.85 : 1;
+    $('hand').style.transform = `translate(${(1 - eo(hi)) * 400}px, ${(1 - eo(hi)) * 300}px) scale(${tap})`; $('hand').style.opacity = c > 1.1 ? (c > 3.2 ? 1 - cl((c - 3.2) / 0.3) : 1) : 0;
+    const done = c >= 2.05; const btn = $('btn'); btn.classList.toggle('done', done); btn.textContent = done ? "Obuna bo'lindi ✓" : "Obuna bo'lish";
+    btn.style.transform = `scale(${c >= 1.95 && c < 2.25 ? 0.95 : (done ? 0.95 + 0.05 * back(cl((c - 2.25) / 0.3)) : 1)})`;
+    const si = cl((c - 2.5) / 0.4); $('ctaSub').style.opacity = si; $('ctaSub').style.transform = `translateY(${(1 - eo(si)) * 40}px)`;
+    const hr = cl((c - 2.9) / 0.4); $('hours').style.opacity = hr; $('hours').style.transform = `translateX(-50%) scale(${0.6 + 0.4 * back(hr)})`;
+  }
+  // flash on cut to CTA
+  const f = t - CTA; $('flash').style.opacity = f >= 0 && f < 0.35 ? (1 - f / 0.35) * 0.85 : 0;
+};
+if (location.hash === '#preview') { document.body.classList.add('preview'); }
+render(0);
+</script>
+</body>
+</html>

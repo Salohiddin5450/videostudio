@@ -52,14 +52,17 @@ def retouch(img, box, strength=1.0):
     # 2) skin smoothing (edge-preserving) on luma
     Y8 = np.clip(Y2,0,255).astype(np.uint8)
     d = int(max(5, w*0.035))
-    Ys = cv2.bilateralFilter(Y8, d, 22, d*1.5).astype(np.float32)
-    Ys = cv2.bilateralFilter(Ys.astype(np.uint8), d, 18, d*1.5).astype(np.float32)
+    Ys = cv2.bilateralFilter(Y8, d, 30, d*1.5).astype(np.float32)
+    Ys = cv2.bilateralFilter(Ys.astype(np.uint8), d, 26, d*1.5).astype(np.float32)
+    Ys = cv2.bilateralFilter(Ys.astype(np.uint8), d, 20, d*1.5).astype(np.float32)
+    Ym = cv2.GaussianBlur(Ys, (0,0), w*0.03)
+    Ys = Ys + 0.3*(Ym - Ys)
     # keep a bit of texture
-    Yt = 0.62*Ys + 0.38*Y2
+    Yt = 0.86*Ys + 0.14*Y2
     # 3) tone: slight brighten, reduce redness overall
-    Yt = Yt + 2
-    Cr3 = Crb + (Cr2 - Crb)*0.65 + 0.5
-    Cb3 = Cbb + (Cb2 - Cbb)*0.65 - 0.8
+    Yt = Yt + 3
+    Cr3 = cv2.GaussianBlur(Crb,(0,0),w*0.05) + (Cr2 - Crb)*0.3 + 2.0
+    Cb3 = cv2.GaussianBlur(Cbb,(0,0),w*0.05) + (Cb2 - Cbb)*0.3 - 1.8
     out = np.dstack([Yt, Cr3, Cb3])
     out = cv2.cvtColor(np.clip(out,0,255).astype(np.uint8), cv2.COLOR_YCrCb2BGR).astype(np.float32)
     m = mask[...,None]

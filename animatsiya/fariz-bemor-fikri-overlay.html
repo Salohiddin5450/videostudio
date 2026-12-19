@@ -2,59 +2,44 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<title>Dr. Fariz — bemor fikri overlay</title>
+<title>Dr. Fariz — bemor fikri overlay (klassik)</title>
 <style>
-@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; }
+@font-face { font-family: 'Montserrat'; src: url('fonts/montserrat.woff2') format('woff2'); font-weight: 100 900; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
-#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Nunito', sans-serif; color: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Montserrat', sans-serif; color: #fff; }
 .abs { position: absolute; }
-#prog { left: 0; top: 0; height: 10px; background: linear-gradient(90deg,#FFE600,#FF3D7F,#00F5A0); box-shadow: 0 0 18px #FF3D7F; }
-#sub { left: 50px; right: 50px; top: 1300px; text-align: center; font-weight: 1000; font-size: 80px; line-height: 1.22; letter-spacing: -1px; text-transform: uppercase; }
-#sub span { display: inline-block; margin: 0 13px; color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; border-radius: 16px;
-  text-shadow: 0 8px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.5); }
-#sub span.hot { color: var(--c); }
-#sub span.on { color: #000; -webkit-text-stroke: 0; background: var(--c); box-shadow: 0 0 0 10px var(--c), 0 14px 0 10px rgba(0,0,0,.45); text-shadow: none; }
-.pill { display: inline-flex; align-items: center; gap: 16px; padding: 16px 30px 16px 18px; border-radius: 60px; font-weight: 1000; white-space: nowrap; }
-#label { left: 50%; top: 125px; }
-#label .pill { background: #FFE600; color: #000; font-size: 46px; text-transform: uppercase; border: 5px solid #000; box-shadow: 0 10px 0 #000, 0 20px 50px rgba(0,0,0,.4); }
-#label .dot { width: 58px; height: 58px; border-radius: 50%; background: #FF3D57; display: grid; place-items: center; }
-#before { left: 60px; top: 1040px; }
-#before .pill, #after .pill { font-size: 50px; border: 5px solid #000; box-shadow: 0 10px 0 #000; }
-#before .pill { background: #FF3D57; color: #fff; }
-#after { left: 60px; top: 1040px; }
-#after .pill { background: #00F5A0; color: #000; }
-#stamp { left: 600px; top: 1010px; transform-origin: center; }
-#stamp div { border: 8px solid #FFE600; color: #FFE600; font-weight: 1000; font-size: 58px; padding: 6px 26px; border-radius: 18px; text-transform: uppercase; background: rgba(0,0,0,.55); text-align: center; line-height: 1.05; }
-#handle { left: 50%; top: 125px; }
-#handle .pill { background: linear-gradient(90deg,#f58529,#dd2a7b,#8134af); color: #fff; font-size: 52px; border: 5px solid #fff; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
-#end { left: 0; top: 0; width: 1080px; height: 1920px; }
+.sh { text-shadow: 0 2px 4px rgba(0,0,0,.65), 0 4px 22px rgba(0,0,0,.55); }
+#sub { left: 90px; right: 90px; top: 1290px; text-align: center; font-weight: 700; font-size: 58px; line-height: 1.28; letter-spacing: -0.3px; }
+#label { left: 70px; top: 150px; font-weight: 600; font-size: 34px; letter-spacing: 6px; text-transform: uppercase; display: flex; align-items: center; gap: 22px; }
+#label .ln { width: 70px; height: 3px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+#label2 { left: 70px; top: 205px; font-weight: 800; font-size: 54px; }
+#handle { left: 0; right: 0; top: 150px; text-align: center; font-weight: 600; font-size: 40px; letter-spacing: 1px; }
+#end { left: 0; top: 0; width: 1080px; height: 1920px; background: rgba(0,0,0,.38); }
+#scrimB { left: 0; top: 1020px; width: 1080px; height: 900px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 30%, rgba(0,0,0,.6) 100%); }
+#scrimT { left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 100%); }
 #flash { left: 0; top: 0; width: 1080px; height: 1920px; background: #fff; }
-#eTitle { left: 50px; right: 50px; top: 420px; text-align: center; font-weight: 1000; font-size: 96px; line-height: 1.03; text-transform: uppercase; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.5); }
-#eTitle .y { color: #00F5A0; }
-#eCard { left: 90px; top: 800px; width: 900px; background: #fff; color: #10202e; border-radius: 48px; padding: 40px 44px; box-shadow: 0 30px 90px rgba(0,0,0,.5); border: 6px solid #000; }
-#eCard .row { display: flex; align-items: center; gap: 26px; font-weight: 1000; font-size: 52px; padding: 14px 0; }
-#eCard .ic { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; flex: none; }
-#eCard .s { font-size: 34px; font-weight: 800; color: #5b6b7a; display: block; }
+#eTitle { left: 80px; right: 80px; top: 560px; text-align: center; font-weight: 800; font-size: 78px; line-height: 1.12; }
+#eLine { left: 50%; top: 790px; width: 120px; height: 4px; margin-left: -60px; background: #fff; }
+#eList { left: 0; right: 0; top: 880px; text-align: center; }
+#eList .row { font-weight: 700; font-size: 50px; margin-bottom: 18px; }
+#eList .s { display: block; font-weight: 500; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; opacity: .8; margin-bottom: 4px; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="prog" class="abs"></div>
-  <div id="label" class="abs"><div class="pill"><div class="dot"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 30s-12-7.5-12-16a7 7 0 0 1 12-4.8A7 7 0 0 1 29 14c0 8.5-12 16-12 16z" fill="#fff"/></svg></div><span>Bemorimiz fikri</span></div></div>
-  <div id="before" class="abs"><div class="pill">Ukoldan qo'rqardi</div></div>
-  <div id="after" class="abs"><div class="pill">✓ Hech narsa sezmadi</div></div>
-  <div id="stamp" class="abs"><div>Qo'llari<br>yengil!</div></div>
-  <div id="handle" class="abs"><div class="pill">
-    <svg width="50" height="50" viewBox="0 0 50 50"><rect x="4" y="4" width="42" height="42" rx="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="25" cy="25" r="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="37" cy="13" r="3.5" fill="#fff"/></svg>
-    <span>@dr.fariizz</span></div></div>
-  <div id="sub" class="abs"></div>
+  <div id="scrimT" class="abs"></div>
+  <div id="scrimB" class="abs"></div>
+  <div id="label" class="abs sh"><div class="ln"></div>Bemorimiz fikri</div>
+  <div id="handle" class="abs sh">@dr.fariizz</div>
+  <div id="sub" class="abs sh"></div>
   <div id="end" class="abs">
-    <div id="eTitle" class="abs">Siz ham<br><span class="y">og'riqsiz</span> davolaning!</div>
-    <div id="eCard" class="abs">
-      <div class="row"><div class="ic" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)"><svg width="50" height="50" viewBox="0 0 50 50"><rect x="4" y="4" width="42" height="42" rx="12" fill="none" stroke="#fff" stroke-width="5"/><circle cx="25" cy="25" r="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="37" cy="13" r="3.5" fill="#fff"/></svg></div><div>@dr.fariizz<span class="s">Obuna bo'ling</span></div></div>
-      <div class="row"><div class="ic" style="background:#00C27A"><svg width="46" height="46" viewBox="0 0 46 46"><path d="M12 4l7 9-4 5c2 5 6 9 11 11l5-4 9 7-4 6C24 40 6 22 6 9z" fill="#fff"/></svg></div><div>+998 92 973 13 03<span class="s">Ko'rikka yozilish</span></div></div>
-      <div class="row"><div class="ic" style="background:#FFE600"><svg width="46" height="46" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#000" stroke-width="4"/><path d="M22 11v12l8 5" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/></svg></div><div>Har kuni 8:00 – 22:00<span class="s">Jabbor Rasulov tumani</span></div></div>
+    <div id="eTitle" class="abs sh">Siz ham og'riqsiz<br>davolaning</div>
+    <div id="eLine" class="abs"></div>
+    <div id="eList" class="abs sh">
+      <div class="row"><span class="s">Instagram</span>@dr.fariizz</div>
+      <div class="row"><span class="s">Ko'rikka yozilish</span>+998 92 973 13 03</div>
+      <div class="row"><span class="s">Har kuni</span>8:00 – 22:00</div>
     </div>
   </div>
   <div id="flash" class="abs"></div>
@@ -62,57 +47,52 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: transp
 <script>
 window.DURATION = 41.0;
 const END = 38.0;
-const COLORS = ['#FFE600', '#00F5A0', '#FF3D7F'];
 // segment mapping: [srcStart, srcEnd, offset] out = g + offset
 const MAP = [[2.6,11.95,-2.6],[12.75,20.05,-3.383],[20.05,27.75,-3.35],[52.4,54.75,-28.0],[56.25,57.7,-29.45],[58.45,64.35,-30.183],[64.5,68.3,-30.333]];
 const o = g => { for (const m of MAP) if (g >= m[0] - 0.01 && g < m[1]) return g + m[2]; return null; };
-// [text, source time, hot]
-const RAW = [
- ['Murodjon',2.84],['aka,',3.26],['|'],['mana',3.46],['tishlaringizni',3.7],['|'],['davolab',4.32],['turibdik.',4.72],['|'],
- ['Fikringizni',6.82],['aytsangiz,',7.48],['|'],['ish',8.5],['jarayoni',8.68],['|'],['sizga',9.44],['ma\'qulmi?',10.54,1],['|'],['Qanday',11.16],['o\'tdi?',11.46],['|'],
- ['Aytgandimki,',12.92],['|'],['men',13.54],['doim',13.72],['ukoldan',14.6,1],['|'],['qo\'rqadigan',15.02],['odam',15.54],['edim.',15.8],['|'],
- ['Ukoldan',16.98],['qo\'rqib',17.58],['|'],['do\'xtirga',17.9],['kelmasdim.',18.28],['|'],['Gapning',18.82],['rosti.',19.08],['|'],
- ['Bugun',20.06],['mana',20.28],['|'],['muolajaga',21.7],['kelsam,',22.3],['|'],['avval',23.22],['gel',23.8],['surtib,',24.02],['|'],
- ['keyin',25.18],['ukol',25.64],['qildingiz,',25.92],['|'],['hech',26.26],['narsa',26.6],['sezmadim!',26.94,1],['|'],
- ['Odamlarga',52.48],['aytaman:',53.26],['|'],['doim',53.72],['zo\'r',54.32,1],['|'],['do\'xtir',56.34],['ekanlar!',56.68],['|'],
- ['Qo\'llari',58.62],['yengil',59.06,1],['deyiladi-ku,',59.38],['|'],['tayin',60.26],['bo\'lgan',60.56],['|'],['ukollarni',61.46],['sezmadim!',61.98,1],['|'],
- ['To\'g\'ri',63.44],['gaplar!',63.76],['|'],
- ['Sog\'',64.66],['bo\'ling,',64.92],['|'],['Murodjon',65.36],['aka!',65.74],['|'],['Xalq',66.06],['xizmatidasiz!',66.36,1],['|'],['Rahmat!',67.52],['|']
+// [text, source start time, source end time]
+const L = [
+ ["Murodjon aka, mana tishlaringizni davolab turibdik.", 2.84, 5.32],
+ ["Fikringizni aytsangiz, ish jarayoni sizga ma'qulmi?", 6.82, 11.08],
+ ["Qanday o'tdi?", 11.16, 11.9],
+ ["Aytgandimki, men doim ukoldan qo'rqadigan odam edim.", 12.92, 16.06],
+ ["Ukoldan qo'rqib do'xtirga kelmasdim.", 16.98, 18.68],
+ ["Gapning rosti.", 18.82, 20.02],
+ ["Bugun muolajaga kelsam,", 20.06, 22.6],
+ ["avval gel surtib, keyin ukol qildingiz,", 23.22, 26.22],
+ ["hech narsa sezmadim!", 26.26, 27.7],
+ ["Odamlarga aytaman: zo'r do'xtir ekanlar!", 52.48, 57.6],
+ ["Qo'llari yengil deyiladi-ku,", 58.62, 59.66],
+ ["tayin bo'lgan ukollarni sezmadim!", 60.26, 62.62],
+ ["To'g'ri gaplar!", 63.44, 64.3],
+ ["Sog' bo'ling, Murodjon aka!", 64.66, 65.9],
+ ["Xalq xizmatidasiz!", 66.06, 67.3],
+ ["Rahmat!", 67.52, 68.25]
 ];
-const W = RAW.map(w => w[0] === '|' ? w : [w[0], o(w[1]), w[2]]).filter(w => w[0] === '|' || w[1] !== null);
-const G = []; let cur = [];
-for (const w of W) { if (w[0] === '|') { if (cur.length) G.push(cur); cur = []; } else cur.push(w); }
-G.forEach((g, i) => { g.start = g[0][1]; g.color = COLORS[i % 3]; });
-G.forEach((g, i) => { const nx = G[i+1]; g.end = nx ? Math.min(nx.start, g[g.length-1][1] + 1.2) : Math.min(END, g[g.length-1][1] + 0.9); });
+// map times: start from first word; end = start of a later segment if it spans a cut
+const G = L.map(([s, a, b]) => { const st = o(a); let en = o(b - 0.01); if (en === null) en = st + 1.5; return { s, st, en: en + 0.35 }; });
+G.forEach((g, i) => { if (G[i+1]) g.en = Math.min(g.en, G[i+1].st); g.en = Math.min(g.en, END); });
 
 const $ = id => document.getElementById(id);
 const cl = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
 const eo = t => 1 - Math.pow(1 - cl(t), 3);
-const back = t => { t = cl(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-function env(t, a, b, din=0.35, dout=0.25) { return { i: cl((t - a) / din), o: cl((t - (b - dout)) / dout), vis: t >= a && t < b }; }
 function show(el, vis) { el.style.display = vis ? '' : 'none'; }
-let lastG = -1;
+function fade(el, t, a, b, d = 0.35) { const v = t >= a && t < b; show(el, v); if (v) { const i = eo((t - a) / d), x = cl((t - (b - d)) / d); el.style.opacity = Math.min(i, 1 - x); return i; } return 0; }
+let last = -1;
 window.render = function (t) {
-  $('prog').style.width = (cl(t / END) * 1080) + 'px'; show($('prog'), t < END);
   const sub = $('sub');
-  const gi = G.findIndex(g => t >= g.start && t < g.end);
-  if (gi !== lastG) { sub.style.setProperty('--c', gi < 0 ? '#FFE600' : G[gi].color);
-    sub.innerHTML = gi < 0 ? '' : G[gi].map(w => `<span class="${w[2] ? 'hot' : ''}">${w[0]}</span>`).join(''); lastG = gi; }
-  if (gi >= 0) { const g = G[gi], sp = sub.children;
-    g.forEach((w, k) => { const p = cl((t - w[1]) / 0.16); const on = t >= w[1] && (k === g.length - 1 || t < g[k+1][1]);
-      sp[k].style.opacity = t >= w[1] ? 1 : 0; sp[k].classList.toggle('on', on);
-      sp[k].style.transform = `translateY(${(1 - eo(p)) * 30}px) scale(${(0.7 + 0.3 * back(p)) * (on ? 1.1 : 1)}) rotate(${on ? -2 : 0}deg)`; }); }
-  { const e = env(t, 0.15, 9.3); show($('label'), e.vis); if (e.vis) $('label').style.transform = `translateX(-50%) scale(${back(e.i) * (1 - e.o)})`; }
-  { const e = env(t, 11.2, 16.6, 0.4); show($('before'), e.vis); if (e.vis) $('before').style.transform = `translateX(${(1 - eo(e.i)) * -900 + eo(e.o) * -900}px)`; }
-  { const e = env(t, 23.5, 24.38, 0.3, 0.2); show($('after'), e.vis); if (e.vis) $('after').style.transform = `translateX(${(1 - eo(e.i)) * -900}px) scale(${1 - e.o})`; }
-  { const e = env(t, 28.85, 33.9, 0.3); show($('stamp'), e.vis); if (e.vis) $('stamp').style.transform = `scale(${(2.2 - 1.2 * eo(e.i)) * (1 - e.o)}) rotate(-8deg)`; $('stamp').style.opacity = cl(e.i * 2); }
-  { const e = env(t, 34.2, 37.95, 0.4); show($('handle'), e.vis); if (e.vis) { $('handle').style.transform = `translateX(-50%) translateY(${(1 - eo(e.i)) * -200}px)`; $('handle').style.opacity = 1 - e.o; } }
-  const c = t - END; show($('end'), c >= 0);
-  if (c >= 0) { const a = cl(c / 0.45); $('eTitle').style.transform = `translateY(${(1 - eo(a)) * -120}px) scale(${0.8 + 0.2 * back(a)})`; $('eTitle').style.opacity = a;
-    const rows = document.querySelectorAll('#eCard .row'); const b = cl((c - 0.3) / 0.5);
-    $('eCard').style.transform = `translateY(${(1 - eo(b)) * 500}px)`; $('eCard').style.opacity = cl(b * 2);
-    rows.forEach((r, k) => { const p = cl((c - 0.6 - k * 0.25) / 0.35); r.style.opacity = p; r.style.transform = `translateX(${(1 - eo(p)) * 80}px)`; }); }
-  $('flash').style.opacity = c >= 0 && c < 0.3 ? (1 - c / 0.3) * 0.8 : 0;
+  const gi = G.findIndex(g => t >= g.st && t < g.en);
+  if (gi !== last) { sub.textContent = gi < 0 ? '' : G[gi].s; last = gi; }
+  if (gi >= 0) { const p = eo((t - G[gi].st) / 0.18); sub.style.opacity = p; sub.style.transform = `translateY(${(1 - p) * 12}px)`; }
+  { const i = fade($('label'), t, 0.2, 9.2, 0.5); $('label').style.transform = `translateX(${(1 - i) * -30}px)`; }
+  fade($('handle'), t, 34.2, 37.95, 0.5);
+  const c = t - END; show($('end'), c >= 0); show($('scrimB'), c < 0); $('scrimT').style.opacity = c < 0 ? 1 : 0;
+  if (c >= 0) {
+    const a = eo(c / 0.6); $('eTitle').style.opacity = a; $('eTitle').style.transform = `translateY(${(1 - a) * 20}px)`;
+    const l = eo((c - 0.3) / 0.5); $('eLine').style.transform = `scaleX(${l})`;
+    document.querySelectorAll('#eList .row').forEach((r, k) => { const p = eo((c - 0.5 - k * 0.25) / 0.5); r.style.opacity = p; r.style.transform = `translateY(${(1 - p) * 16}px)`; });
+  }
+  $('flash').style.opacity = c >= 0 && c < 0.4 ? (1 - c / 0.4) * 0.25 : 0;
 };
 render(0);
 </script>

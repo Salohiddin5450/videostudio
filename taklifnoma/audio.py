@@ -1,5 +1,5 @@
 # Taklifnoma uchun original musiqa + ovoz effektlari (faqat numpy, mualliflik huquqi muammosi yo'q).
-# Ishlatish: python3 taklifnoma/audio.py taklifnoma/audio3.wav
+# Ishlatish: python3 taklifnoma/audio.py taklifnoma/audio3.wav [sfx]
 # Vaqtlar template3.html animatsiyasiga moslangan (17 s).
 import sys, wave
 import numpy as np
@@ -157,7 +157,10 @@ def reverb(x, sec=2.4, wet=0.28):
         out[:, c] = x[:, c] + wet * y * np.abs(x[:, c]).max()
     return out
 
-mix = reverb(mus, 2.6, 0.35) * 0.9 + reverb(sfx, 1.6, 0.18) * 0.8
+if len(sys.argv) > 2 and sys.argv[2] == 'sfx':   # faqat effektlar (boshqa qo'shiq ostiga qo'yish uchun)
+    mix = reverb(sfx, 1.6, 0.18)
+else:
+    mix = reverb(mus, 2.6, 0.35) * 0.9 + reverb(sfx, 1.6, 0.18) * 0.8
 fade_in = np.minimum(1, tt / 0.5)[:, None]
 fade_out = np.clip((T - tt) / 1.6, 0, 1)[:, None]
 mix *= fade_in * fade_out

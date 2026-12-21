@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --bg1: #123f35; --bg2: #08211b; --gold: #d9bb7a; --gold2: #f3dfae; --gold3: #a8823f;
+    --cream: #f1e8d4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg2); }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 38%, var(--bg1) 0%, #0d2f27 45%, var(--bg2) 100%); }
+  #pattern { position: absolute; inset: 0; opacity: .07; }
+  canvas { position: absolute; inset: 0; }
+  .abs { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .gold-text {
+    background: linear-gradient(100deg, var(--gold3) 0%, var(--gold) 30%, var(--gold2) 45%, #fff6dc 50%, var(--gold2) 55%, var(--gold) 70%, var(--gold3) 100%);
+    background-size: 300% 100%; background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #bism { top: 196px; font-family: 'Amiri', serif; font-size: 66px; color: var(--gold); direction: rtl; }
+  #arch { position: absolute; left: 290px; top: 340px; width: 500px; height: 520px; }
+  #photoWrap { position: absolute; left: 12px; top: 12px; width: 476px; height: 496px; overflow: hidden;
+    clip-path: path('M0,238 A238,238 0 0 1 476,238 L476,496 L0,496 Z'); }
+  #photo { position: absolute; left: -10px; top: -10px; width: 496px; height: 516px; object-fit: cover;
+    filter: sepia(.18) saturate(.9) contrast(1.03); }
+  #photoShade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,33,27,0) 55%, rgba(8,33,27,.55) 88%, rgba(8,33,27,.85) 100%); }
+  #archSvg { position: absolute; left: -20px; top: -20px; overflow: visible; }
+  #badge { position: absolute; left: 465px; top: 790px; width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #16473b, #0a271f); border: 3px solid var(--gold);
+    box-shadow: 0 0 0 8px rgba(8,33,27,.9), 0 0 0 10px rgba(217,187,122,.55), 0 10px 40px rgba(0,0,0,.5);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 56px; letter-spacing: 1px; }
+  #badge span.amp { font-family: 'Great Vibes', cursive; font-size: 44px; margin: 0 4px; }
+  #greet { top: 968px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: 50px; color: var(--gold2); }
+  .body { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 40px; color: var(--cream); }
+  #names { top: 1200px; font-family: 'Great Vibes', cursive; font-size: 106px; line-height: 1.15;
+    filter: drop-shadow(0 4px 18px rgba(217,187,122,.25)); padding: 0 20px; }
+  #info { position: absolute; left: 110px; top: 1385px; width: 860px; height: 170px; display: flex; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    font-family: 'Cormorant Garamond', serif; color: var(--cream); }
+  .col svg { margin-bottom: 10px; }
+  .big { font-family: 'Forum', serif; font-size: 62px; line-height: 1; color: var(--gold2); }
+  .small { font-size: 30px; letter-spacing: 3px; font-weight: 600; margin-top: 6px; }
+  .place { font-family: 'Forum', serif; font-size: 40px; color: var(--gold2); line-height: 1.15; margin-top: 4px; }
+  .vline { width: 2px; background: linear-gradient(180deg, transparent, var(--gold), transparent); }
+  .closing { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 38px;
+    color: var(--gold2); }
+  .divider { position: absolute; left: 340px; width: 400px; height: 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="pattern" width="1080" height="1920">
+    <defs><pattern id="p" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path d="M45 0 L90 45 L45 90 L0 45 Z" fill="none" stroke="#d9bb7a" stroke-width="1.2"/>
+      <circle cx="45" cy="45" r="3" fill="#d9bb7a"/>
+    </pattern></defs>
+    <rect width="1080" height="1920" fill="url(#p)"/>
+  </svg>
+  <canvas id="dust" width="1080" height="1920"></canvas>
+
+  <!-- ramka -->
+  <svg id="frame" class="abs" style="top:0" width="1080" height="1920">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a8823f"/><stop offset=".5" stop-color="#f3dfae"/><stop offset="1" stop-color="#a8823f"/>
+      </linearGradient>
+    </defs>
+    <path id="f1" d="M140 48 H940 Q940 88 980 88 V1832 Q940 1832 940 1872 H140 Q140 1832 100 1832 V88 Q140 88 140 48 Z"
+      fill="none" stroke="url(#g)" stroke-width="3"/>
+    <path id="f2" d="M150 66 H930 Q930 100 962 100 V1820 Q930 1820 930 1854 H150 Q150 1820 118 1820 V100 Q150 100 150 66 Z"
+      fill="none" stroke="url(#g)" stroke-width="1.2" opacity=".7"/>
+    <g id="corners" fill="#d9bb7a">
+      <g transform="translate(100,48)"><path d="M0 0 m-10 0 l10 -10 l10 10 l-10 10 Z"/></g>
+      <g transform="translate(980,48)"><path d="M0 0 m-10 0 l10 -10 l10 10 l-10 10 Z"/></g>
+      <g transform="translate(100,1872)"><path d="M0 0 m-10 0 l10 -10 l10 10 l-10 10 Z"/></g>
+      <g transform="translate(980,1872)"><path d="M0 0 m-10 0 l10 -10 l10 10 l-10 10 Z"/></g>
+    </g>
+  </svg>
+
+  <div id="bism" class="abs gold-text">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+  <svg id="div1" class="divider" style="top:300px" viewBox="0 0 400 30">
+    <path d="M0 15 H170 M230 15 H400" stroke="#d9bb7a" stroke-width="1.5"/>
+    <path d="M200 3 L212 15 L200 27 L188 15 Z" fill="none" stroke="#d9bb7a" stroke-width="1.5"/>
+    <circle cx="200" cy="15" r="3.5" fill="#d9bb7a"/>
+  </svg>
+
+  <div id="arch">
+    <div id="photoWrap"><img id="photo" src="juftlik.jpg"><div id="photoShade"></div></div>
+    <svg id="archSvg" width="540" height="560">
+      <path id="a1" d="M20,280 A250,250 0 0 1 520,280 L520,540 L20,540 Z" fill="none" stroke="url(#g2)" stroke-width="4"/>
+      <path id="a2" d="M4,280 A266,266 0 0 1 536,280 L536,556 L4,556 Z" fill="none" stroke="url(#g2)" stroke-width="1.4" opacity=".75"/>
+      <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a8823f"/><stop offset=".5" stop-color="#f3dfae"/><stop offset="1" stop-color="#a8823f"/>
+      </linearGradient></defs>
+    </svg>
+  </div>
+  <div id="badge"><span class="gold-text">Т</span><span class="amp gold-text">&amp;</span><span class="gold-text">М</span></div>
+
+  <div id="greet" class="abs">Азиз ва ҳурматли меҳмонлар!</div>
+  <div id="b1" class="abs body" style="top:1042px">Ҳаётимизнинг энг бахтли кунида —</div>
+  <div id="b2" class="abs body" style="top:1090px">никоҳ тўйимизда Сиз азизларни</div>
+  <div id="b3" class="abs body" style="top:1138px">бирга бўлишга таклиф этамиз.</div>
+
+  <div id="namesWrap" class="abs" style="top:0;height:1920px;pointer-events:none">
+    <div id="names" class="abs gold-text">Темурбек ва Малика</div>
+  </div>
+
+  <div id="info">
+    <div class="col" id="c1">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d9bb7a" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div class="big">23</div><div class="small">ДЕКАБР 2026</div>
+    </div>
+    <div class="vline" id="v1"></div>
+    <div class="col" id="c2">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d9bb7a" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div class="big">18:00</div><div class="small">СОАТ</div>
+    </div>
+    <div class="vline" id="v2"></div>
+    <div class="col" id="c3">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d9bb7a" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div class="place">“Тожмаҳал”</div><div class="small" style="letter-spacing:1px;font-size:30px;font-weight:500">тўйхонаси</div>
+    </div>
+  </div>
+
+  <svg id="div2" class="divider" style="top:1568px" viewBox="0 0 400 30">
+    <path d="M0 15 H160 M240 15 H400" stroke="#d9bb7a" stroke-width="1.5"/>
+    <circle cx="188" cy="15" r="9" fill="none" stroke="#d9bb7a" stroke-width="1.6"/>
+    <circle cx="208" cy="15" r="9" fill="none" stroke="#d9bb7a" stroke-width="1.6"/>
+  </svg>
+  <div id="e1" class="abs closing" style="top:1612px">Ушбу қувончли кунимизда</div>
+  <div id="e2" class="abs closing" style="top:1658px">Сизларни ёнимизда кўришдан</div>
+  <div id="e3" class="abs closing" style="top:1704px">чексиз мамнун бўламиз!</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeBack = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+
+// Deterministic particles
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const P = Array.from({ length: 90 }, () => ({
+  x: rnd() * 1080, y: rnd() * 1920, r: 1 + rnd() * 3.2, sp: 18 + rnd() * 40,
+  ph: rnd() * 6.28, tw: 1 + rnd() * 2.5, dx: (rnd() - .5) * 20
+}));
+const ctx = $('dust').getContext('2d');
+
+const pathLen = {};
+['f1', 'f2', 'a1', 'a2'].forEach(id => { const p = $(id); const L = p.getTotalLength(); pathLen[id] = L; p.style.strokeDasharray = L; });
+function draw(id, k) { $(id).style.strokeDashoffset = pathLen[id] * (1 - k); }
+function rise(el, k, dist = 40) { el = typeof el === 'string' ? $(el) : el; el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dist}px)`; }
+
+const TOTAL = 15;
+window.init = () => TOTAL;
+window.render = t => {
+  // fon
+  $('stage').style.opacity = ease(prog(t, 0, .8));
+  ctx.clearRect(0, 0, 1080, 1920);
+  for (const p of P) {
+    const y = ((p.y - t * p.sp) % 1920 + 1920) % 1920;
+    const x = p.x + Math.sin(t * .6 + p.ph) * p.dx;
+    const a = (.35 + .65 * (.5 + .5 * Math.sin(t * p.tw + p.ph))) * .7 * ease(prog(t, .3, 1.5));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3);
+    g.addColorStop(0, `rgba(255,236,190,${a})`); g.addColorStop(.35, `rgba(217,187,122,${a * .6})`); g.addColorStop(1, 'rgba(217,187,122,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * 3, 0, 6.29); ctx.fill();
+  }
+  $('pattern').style.opacity = .07 * ease(prog(t, .2, 1.5));
+  // ramka chiziladi
+  draw('f1', ease(prog(t, .2, 2.0))); draw('f2', ease(prog(t, .5, 2.3)));
+  $('corners').style.opacity = ease(prog(t, 1.6, 2.2));
+  // bismillah
+  rise('bism', ease(prog(t, .7, 1.8)), 30);
+  const d1 = ease(prog(t, 1.2, 2.0)); $('div1').style.opacity = d1; $('div1').style.transform = `scaleX(${d1})`;
+  // arka + rasm
+  draw('a1', ease(prog(t, 1.5, 3.0))); draw('a2', ease(prog(t, 1.7, 3.2)));
+  const ph = ease(prog(t, 2.0, 3.4));
+  $('photoWrap').style.opacity = ph;
+  $('photo').style.filter = `sepia(.18) saturate(.9) contrast(1.03) blur(${(1 - ph) * 10}px)`;
+  $('photo').style.transform = `scale(${1.14 - .1 * clamp(t / TOTAL)}) translateY(${-6 + 12 * clamp(t / TOTAL)}px)`;
+  // monogramma
+  const bd = easeBack(prog(t, 3.0, 3.8)); $('badge').style.opacity = clamp(prog(t, 3.0, 3.4));
+  $('badge').style.transform = `scale(${.3 + .7 * bd}) rotate(${(1 - bd) * -25}deg)`;
+  // matn
+  rise('greet', ease(prog(t, 3.6, 4.4)));
+  rise('b1', ease(prog(t, 4.2, 5.0)), 30); rise('b2', ease(prog(t, 4.6, 5.4)), 30); rise('b3', ease(prog(t, 5.0, 5.8)), 30);
+  // ismlar: chapdan o'ngga "yoziladi"
+  const nm = prog(t, 5.9, 7.7), nk = ease(nm);
+  const n = $('names');
+  n.style.clipPath = `inset(-40px ${100 - nk * 100}% -40px 0)`;
+  n.style.opacity = clamp(nm * 3);
+  // yaltirash (shimmer)
+  const sh = (k) => `${100 - 100 * k}% 0`;
+  n.style.backgroundPosition = t > 11.5 ? sh(prog(t, 11.5, 13.3)) : sh(prog(t, 6.6, 8.4));
+  // ma'lumotlar
+  ['c1', 'c2', 'c3'].forEach((id, i) => {
+    const k = easeBack(prog(t, 7.8 + i * .35, 8.6 + i * .35));
+    $(id).style.opacity = clamp(prog(t, 7.8 + i * .35, 8.2 + i * .35));
+    $(id).style.transform = `translateY(${(1 - k) * 50}px) scale(${.85 + .15 * k})`;
+  });
+  ['v1', 'v2'].forEach((id, i) => { const k = ease(prog(t, 8.2 + i * .35, 8.9 + i * .35)); $(id).style.transform = `scaleY(${k})`; });
+  const d2 = ease(prog(t, 9.3, 10.0)); $('div2').style.opacity = d2; $('div2').style.transform = `scaleX(${d2})`;
+  rise('e1', ease(prog(t, 9.6, 10.4)), 25); rise('e2', ease(prog(t, 10.0, 10.8)), 25); rise('e3', ease(prog(t, 10.4, 11.2)), 25);
+  // bismillah va monogrammada ham yengil yaltirash
+  $('bism').style.backgroundPosition = sh(prog(t, 1.2, 3.2) * .5 + prog(t, 12.2, 14.0) * .5);
+  document.querySelectorAll('#badge .gold-text').forEach(e => e.style.backgroundPosition = sh(prog(t, 3.4, 5.0) * .5 + prog(t, 13.0, 14.6) * .5));
+};
+</script>
+</body>
+</html>

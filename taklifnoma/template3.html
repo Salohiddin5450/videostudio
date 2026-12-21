@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0f1c; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0b0f1c; }
+  /* fon: 1-rasm (quyosh botishi), quyosh nuqtasi (577,682) */
+  #bg { position: absolute; left: -100px; top: 0; width: 1280px; height: 1920px; transform-origin: 677px 682px; }
+  #flare { position: absolute; left: 377px; top: 482px; width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,240,200,.95) 0%, rgba(255,196,110,.55) 18%, rgba(255,160,70,.18) 45%, rgba(255,150,60,0) 70%);
+    mix-blend-mode: screen; }
+  #veil { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,10,24,.35) 0%, rgba(8,10,24,.15) 18%, rgba(8,10,24,.25) 42%, rgba(8,8,18,.72) 52%, rgba(6,6,14,.82) 100%); }
+  canvas { position: absolute; inset: 0; }
+  .abs { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .gd { background: linear-gradient(100deg, #c98d3f 0%, #f0c27a 25%, #ffe3a8 42%, #fffaf0 50%, #ffe3a8 58%, #f0c27a 75%, #c98d3f 100%);
+    background-size: 300% 100%; background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #intro { top: 250px; font-family: 'Great Vibes', cursive; font-size: 120px; filter: drop-shadow(0 4px 20px rgba(0,0,0,.5)); }
+  #intro2 { top: 400px; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; letter-spacing: 14px; color: #ffeccc;
+    text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  #bism { top: 170px; font-family: 'Amiri', serif; font-size: 50px; direction: rtl; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
+  #heart { position: absolute; left: 230px; top: 270px; width: 620px; height: 580px; }
+  #heartPhoto { position: absolute; inset: 0; overflow: hidden;
+    clip-path: path('M310,566 C130,430 6,322 6,182 C6,78 88,6 182,6 C242,6 290,38 310,88 C330,38 378,6 438,6 C532,6 614,78 614,182 C614,322 490,430 310,566 Z'); }
+  #hp { position: absolute; left: -90px; top: -40px; width: 800px; height: 939px; }
+  #heartSvg { position: absolute; left: -20px; top: -20px; overflow: visible; filter: drop-shadow(0 0 14px rgba(255,190,100,.55)); }
+  #greet { top: 900px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 50px; color: #ffd796; }
+  .body { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 41px; color: #fff3e2; }
+  #names { top: 1140px; font-family: 'Marck Script', cursive; font-size: 98px; line-height: 1.2;
+    filter: drop-shadow(0 0 18px rgba(255,190,100,.35)); }
+  #info { position: absolute; left: 100px; top: 1350px; width: 880px; height: 190px; display: flex; gap: 26px; }
+  .card { flex: 1; border-radius: 28px; background: rgba(20,18,30,.5); border: 2px solid rgba(240,194,122,.75);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 30px rgba(255,200,120,.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff3e2; font-family: 'Cormorant Garamond', serif; }
+  .card svg { margin-bottom: 6px; }
+  .big { font-family: 'Forum', serif; font-size: 58px; line-height: 1; color: #ffd796; }
+  .small { font-size: 28px; font-weight: 600; letter-spacing: 2px; margin-top: 6px; }
+  .place { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 40px; line-height: 1.1; color: #ffd796; }
+  .closing { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 38px; color: #ffe2b3; }
+  #hearts2 { position: absolute; left: 490px; top: 1580px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="bg" src="fon-quyosh.jpg">
+  <div id="flare"></div>
+  <div id="veil"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+
+  <div id="intro" class="abs gd">Таклифнома</div>
+  <div id="intro2" class="abs">ТЕМУРБЕК &amp; МАЛИКА</div>
+
+  <div id="bism" class="abs gd">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+
+  <div id="heart">
+    <div id="heartPhoto"><img id="hp" src="juftlik2.jpg"></div>
+    <svg id="heartSvg" width="660" height="620">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c98d3f"/><stop offset=".5" stop-color="#fff0c8"/><stop offset="1" stop-color="#c98d3f"/>
+      </linearGradient></defs>
+      <path id="h1" transform="translate(20,20)" d="M310,566 C130,430 6,322 6,182 C6,78 88,6 182,6 C242,6 290,38 310,88 C330,38 378,6 438,6 C532,6 614,78 614,182 C614,322 490,430 310,566 Z"
+        fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+      <path id="h2" transform="translate(330,330) scale(1.045) translate(-310,-310)" d="M310,566 C130,430 6,322 6,182 C6,78 88,6 182,6 C242,6 290,38 310,88 C330,38 378,6 438,6 C532,6 614,78 614,182 C614,322 490,430 310,566 Z"
+        fill="none" stroke="#f0c27a" stroke-width="2" opacity=".8" stroke-dasharray="2 10" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div id="greet" class="abs">Азиз ва ҳурматли меҳмонлар!</div>
+  <div id="b1" class="abs body" style="top:976px">Ҳаётимизнинг энг бахтли кунида —</div>
+  <div id="b2" class="abs body" style="top:1024px">никоҳ тўйимизда Сиз азизларни</div>
+  <div id="b3" class="abs body" style="top:1072px">бирга бўлишга таклиф этамиз.</div>
+
+  <div id="names" class="abs gd">Темурбек ва Малика</div>
+
+  <div id="info">
+    <div class="card" id="c1">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div class="big">23</div><div class="small">ДЕКАБР 2026</div>
+    </div>
+    <div class="card" id="c2">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div class="big">18:00</div><div class="small">СОАТ</div>
+    </div>
+    <div class="card" id="c3">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f0c27a" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <div class="place">“Тожмаҳал”</div><div class="small" style="font-weight:500;letter-spacing:1px">тўйхонаси</div>
+    </div>
+  </div>
+
+  <svg id="hearts2" width="100" height="40" viewBox="0 0 100 40">
+    <path d="M0 20 H22 M78 20 H100" stroke="#f0c27a" stroke-width="2"/>
+    <path transform="translate(38,10) scale(.9)" d="M12 21 C5 16 1 12 1 7 A5 5 0 0 1 12 5 A5 5 0 0 1 23 7 C23 12 19 16 12 21Z" fill="#f0c27a"/>
+  </svg>
+  <div id="e1" class="abs closing" style="top:1630px">Ушбу қувончли кунимизда</div>
+  <div id="e2" class="abs closing" style="top:1676px">Сизларни ёнимизда кўришдан</div>
+  <div id="e3" class="abs closing" style="top:1722px">чексиз мамнун бўламиз!</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const easeBack = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const sh = k => `${100 - 100 * clamp(k)}% 0`;
+function rise(id, k, d = 36) { const e = $(id); e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * d}px)`; }
+
+// oltin uchqunlar va yurakchalar (deterministik)
+let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const P = Array.from({ length: 70 }, () => ({
+  x: rnd() * 1080, y: rnd() * 1920, s: 6 + rnd() * 18, sp: 20 + rnd() * 50, ph: rnd() * 6.28,
+  rot: (rnd() - .5) * .8, kind: rnd() < .3 ? 'heart' : 'spark', a: .3 + rnd() * .5, tw: 1 + rnd() * 2.5
+}));
+// yurak paydo bo'lganda otiladigan uchqunlar
+const B = Array.from({ length: 60 }, () => ({ ang: rnd() * 6.283, v: 250 + rnd() * 520, s: 2 + rnd() * 4, life: .9 + rnd() * .9 }));
+const ctx = $('fx').getContext('2d');
+function heartPath(s) {
+  ctx.beginPath(); ctx.moveTo(0, s * .35);
+  ctx.bezierCurveTo(-s * .9, -s * .25, -s * .45, -s * .95, 0, -s * .45);
+  ctx.bezierCurveTo(s * .45, -s * .95, s * .9, -s * .25, 0, s * .35); ctx.closePath();
+}
+function glow(x, y, r, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(255,244,214,${a})`); g.addColorStop(.35, `rgba(255,200,120,${a * .6})`); g.addColorStop(1, 'rgba(255,190,100,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
+}
+const L1 = $('h1').getTotalLength(); $('h1').style.strokeDasharray = L1;
+
+const TOTAL = 17;
+window.init = () => TOTAL;
+window.render = t => {
+  // 1) Kirish: quyoshli rasmga sekin yaqinlashish
+  $('stage').style.opacity = ease(prog(t, 0, .7));
+  const z = 1 + .14 * easeIO(prog(t, 0, 3.2)) + .04 * prog(t, 3.2, TOTAL);
+  $('bg').style.transform = `scale(${z})`;
+  const fl = 1 + .12 * Math.sin(t * 3.2);
+  $('flare').style.transform = `scale(${fl * (1 + .5 * prog(t, 2.2, 3.0))})`;
+  $('flare').style.opacity = (.75 + .25 * Math.sin(t * 2.1)) * (1 - .6 * ease(prog(t, 3.0, 4.0)));
+  $('veil').style.opacity = ease(prog(t, 2.8, 3.8));
+  // kirish yozuvi
+  const iIn = ease(prog(t, .5, 1.5)), iOut = ease(prog(t, 2.5, 3.1));
+  $('intro').style.opacity = iIn * (1 - iOut); $('intro').style.transform = `translateY(${(1 - iIn) * 40 - iOut * 30}px) scale(${1 + iOut * .08})`;
+  $('intro').style.backgroundPosition = sh(prog(t, .9, 2.6));
+  const i2 = ease(prog(t, 1.1, 2.0)); $('intro2').style.opacity = i2 * (1 - iOut);
+  $('intro2').style.letterSpacing = `${30 - 16 * i2}px`;
+
+  // uchqunlar
+  ctx.clearRect(0, 0, 1080, 1920);
+  const pa = ease(prog(t, .3, 1.8));
+  for (const p of P) {
+    const y = ((p.y - t * p.sp) % 2000 + 2000) % 2000 - 40;
+    const x = p.x + Math.sin(t * .8 + p.ph) * 26;
+    const a = p.a * pa * (.45 + .55 * (.5 + .5 * Math.sin(t * p.tw + p.ph)));
+    if (p.kind === 'spark') glow(x, y, p.s * .9, a);
+    else {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot + Math.sin(t + p.ph) * .3);
+      ctx.globalAlpha = a * .8; ctx.fillStyle = '#f5c27c'; heartPath(p.s * 1.3); ctx.fill(); ctx.restore();
+    }
+  }
+  // yurak to'lganda portlash
+  const bt = t - 3.6;
+  if (bt > 0 && bt < 2) for (const b of B) {
+    const k = bt / b.life; if (k >= 1) continue;
+    const d = b.v * (1 - Math.pow(1 - k, 2)) * .9;
+    glow(540 + Math.cos(b.ang) * d, 560 + Math.sin(b.ang) * d * .9, b.s * 3, (1 - k) * .9);
+  }
+
+  // 2) Yurak + 2-rasm
+  rise('bism', ease(prog(t, 3.1, 4.1)), 24);
+  $('bism').style.backgroundPosition = t > 13.2 ? sh(prog(t, 13.2, 15)) : sh(prog(t, 3.3, 5.3));
+  $('h1').style.strokeDashoffset = L1 * (1 - ease(prog(t, 2.9, 4.3)));
+  $('h1').style.opacity = clamp(prog(t, 2.9, 3.1));
+  $('h2').style.opacity = .8 * ease(prog(t, 4.1, 4.8));
+  const hp = ease(prog(t, 3.6, 4.6));
+  $('heartPhoto').style.opacity = hp;
+  $('hp').style.transform = `scale(${1.2 - .2 * hp - .04 * prog(t, 4.6, TOTAL)})`;
+  const beatT = Math.max(0, t - 4.6) % 1.6;
+  const beat = t > 4.6 ? 1 + .028 * Math.exp(-beatT * 5) * Math.sin(beatT * 18) * (beatT < .6 ? 1 : 0) : 1;
+  const pop = t < 4.6 ? .9 + .1 * easeBack(prog(t, 3.6, 4.6)) : 1;
+  $('heart').style.transform = `scale(${pop * beat})`;
+
+  // 3) Matnlar
+  rise('greet', ease(prog(t, 4.6, 5.4)));
+  rise('b1', ease(prog(t, 5.2, 6.0)), 28); rise('b2', ease(prog(t, 5.6, 6.4)), 28); rise('b3', ease(prog(t, 6.0, 6.8)), 28);
+  const nm = prog(t, 6.9, 8.7), n = $('names');
+  n.style.clipPath = `inset(-50px ${100 - ease(nm) * 100}% -50px 0)`;
+  n.style.opacity = clamp(nm * 3);
+  n.style.backgroundPosition = t > 12.5 ? sh(prog(t, 12.5, 14.3)) : sh(prog(t, 7.6, 9.4));
+  ['c1', 'c2', 'c3'].forEach((id, i) => {
+    const a = 8.9 + i * .3, k = easeBack(prog(t, a, a + .8));
+    $(id).style.opacity = clamp(prog(t, a, a + .4));
+    $(id).style.transform = `translateY(${(1 - k) * 60}px) scale(${.8 + .2 * k})`;
+  });
+  const d = ease(prog(t, 10.3, 11.0)); $('hearts2').style.opacity = d; $('hearts2').style.transform = `scale(${.5 + .5 * d})`;
+  rise('e1', ease(prog(t, 10.7, 11.5)), 24); rise('e2', ease(prog(t, 11.1, 11.9)), 24); rise('e3', ease(prog(t, 11.5, 12.3)), 24);
+};
+</script>
+</body>
+</html>

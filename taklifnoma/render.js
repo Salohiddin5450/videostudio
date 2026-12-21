@@ -1,4 +1,4 @@
-// Ishlatish: node taklifnoma/render.js [chiqish.mp4] [--tpl template2.html] [--frames 0,5,9,15]
+// Ishlatish: node taklifnoma/render.js [chiqish.mp4] [--tpl template2.html] [--audio audio3.wav] [--frames 0,5,9,15]
 // template.html ni 1080x1920 30fps MP4 ga aylantiradi (Instagram Stories).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
@@ -8,6 +8,8 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
   const stills = fi >= 0 ? args[fi + 1].split(',').map(Number) : null;
   const ti = args.indexOf('--tpl');
   const tpl = ti >= 0 ? args[ti + 1] : 'template.html';
+  const ai = args.indexOf('--audio');
+  const audioIn = ai >= 0 ? ['-i', path.resolve(args[ai + 1])] : ['-f', 'lavfi', '-t', String(0), '-i', 'anullsrc=r=44100:cl=stereo'];
   const out = (args[0] && !args[0].startsWith('--') ? args[0] : null) || path.join(__dirname, '..', 'output', 'taklifnoma-temurbek-malika.mp4');
   const FPS = 30;
   const browser = await chromium.launch();
@@ -33,8 +35,8 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
   await browser.close();
   fs.mkdirSync(path.dirname(out), { recursive: true });
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(tmp, 'f%05d.jpg'),
-    '-f', 'lavfi', '-t', String(total), '-i', 'anullsrc=r=44100:cl=stereo',
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', '-c:a', 'aac', '-shortest',
+    ...(ai >= 0 ? audioIn : ['-f', 'lavfi', '-t', String(total), '-i', 'anullsrc=r=44100:cl=stereo']),
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-shortest',
     '-movflags', '+faststart', out]);
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`\nTayyor: ${out} (${total}s)`);

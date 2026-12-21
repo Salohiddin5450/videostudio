@@ -1,4 +1,4 @@
-// Ishlatish: node taklifnoma/render.js [chiqish.mp4] [--frames 0,5,9,15]
+// Ishlatish: node taklifnoma/render.js [chiqish.mp4] [--tpl template2.html] [--frames 0,5,9,15]
 // template.html ni 1080x1920 30fps MP4 ga aylantiradi (Instagram Stories).
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
@@ -6,11 +6,13 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
   const args = process.argv.slice(2);
   const fi = args.indexOf('--frames');
   const stills = fi >= 0 ? args[fi + 1].split(',').map(Number) : null;
-  const out = (fi === 0 ? null : args[0]) || path.join(__dirname, '..', 'output', 'taklifnoma-temurbek-malika.mp4');
+  const ti = args.indexOf('--tpl');
+  const tpl = ti >= 0 ? args[ti + 1] : 'template.html';
+  const out = (args[0] && !args[0].startsWith('--') ? args[0] : null) || path.join(__dirname, '..', 'output', 'taklifnoma-temurbek-malika.mp4');
   const FPS = 30;
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'template.html'));
+  await page.goto('file://' + path.join(__dirname, tpl));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   const total = await page.evaluate(() => window.init());
